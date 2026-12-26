@@ -1,0 +1,68 @@
+==============================================================================================================
+check_rule: the rule for the light rays (Section 4)
+==============================================================================================================
+  m  slice positions   ends  launch   payment   crossing   failures   crossings where one ray gains weight
+  3               16      5      16       256        128          0           28
+  5               64     12     256      6144       4096          0          456
+  7              256     30    4096    131072      98304          0         7284
+  9             1024     77   65536   2621440    2097152          0       116512
+Controls (each must fail somewhere):
+  a ray that meets an opposite sign keeps no reserve   failures: {'launch': 136, 'crossing': 368}
+  any run counts, not only odd ones                    failures: {'payment': 86}
+  an even number of surfaces                           failures: {'payment': 2}
+RESULT check_rule: passed
+(9 s)
+
+==============================================================================================================
+check_cut: without the maximin formula the inequalities can fail (Section 6)
+==============================================================================================================
+tetrahedron, 4 ends, all horizons of length 8.00:  S(AB)+S(BC)+S(CA) >= S(A)+S(B)+S(C)+S(ABC)
+   whole spacetime                              S(A) =   8.00      32.81 >=   32.00   holds
+   one point of the geodesic for A cut away     S(A) =  18.94      32.81 >=   42.94   fails
+cube, 6 ends, all horizons of length 24.00:  S(ABC)+S(BCD)+S(CDE)+S(DEA)+S(EAB) >= S(AB)+S(BC)+S(CD)+S(DE)+S(EA)+S(ABCDE)
+   whole spacetime                              S(AB) =  36.01     204.06 >=  204.05   holds
+   one point of the geodesic for AB cut away    S(AB) =  48.00     204.06 >=  216.04   fails
+RESULT check_cut: passed
+(0 s)
+
+==============================================================================================================
+check_false_inequality: the method does not prove inequalities that are reported to fail (Section 7)
+==============================================================================================================
+Part 1. (I) has a contraction map, so it holds in every static state: True
+Part 1. (II) has a contraction map, so it holds in every static state: True
+Part 2. Rule of the paper, five regions, AB and ABCDE on one slice and the rest on another, kappa = 1:
+        values at the ends right, 66560 conditions, 0 fail
+Part 3. (I) with BCE on its own slice: 320 conditions add up to kappa >= 7/6; their words respect nesting: True
+Part 3. (II) with ADE on its own slice: 356 conditions add up to kappa >= 9/8; their words respect nesting: True
+RESULT check_false_inequality: passed
+(3 s)
+
+==============================================================================================================
+check_sphere: the construction on two explicit spacetimes (Section 5.9)
+==============================================================================================================
+Shares of the total area of the five surfaces
+  spacetime     size of the          used on      lost at      lost by  |  needed on the slices
+                time differences     the slices   crossings   focusing  |  by the wrong rule
+  time x S^2        1.0              0.9012       0.0813     0.0175  |       0.9988
+  time x S^2        1.0              0.8747       0.0894     0.0359  |       0.9551
+  time x S^2        0.5              0.9648       0.0303     0.0050  |       1.0746
+  time x S^2        0.5              0.9508       0.0430     0.0063  |       1.0535
+  time x S^2        0.1              0.9863       0.0133     0.0004  |       1.1168
+  time x S^2        0.1              0.9952       0.0047     0.0001  |       1.1152
+  time x S^3        1.0              0.7344       0.1708     0.0947  |       0.7669
+  time x S^3        1.0              0.8372       0.1205     0.0422  |       0.8880
+  time x S^3        0.5              0.9413       0.0497     0.0090  |       1.0342
+  time x S^3        0.5              0.9314       0.0586     0.0099  |       1.0363
+  time x S^3        0.1              0.9890       0.0106     0.0004  |       1.1139
+  time x S^3        0.1              0.9855       0.0140     0.0005  |       1.1054
+starting points 30000, four weights not adding up to 1: 0
+encounters with slices 359925, weight drop different from the jump: 0
+crossings with fronts 479995, sum of the two weights grows: 0
+encounters left out because another one is too close: 80
+loss at crossings counted on one ray or on both: differs by at most 0.0057
+area factor and area of sections in spacetime: differ by at most 2e-08
+wrong rule: weights too small at 8749 encounters with slices; more area needed than there is in 8 of 12 cases
+RESULT check_sphere: passed
+(25 s)
+
+ALL CHECKS PASSED

@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,array,graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Cyclic holographic entropy inequalities for whole boundaries in time-dependent spacetimes},pdfauthor={Eli Root}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\MM}{\mathcal M}                 % spacetime
+\newcommand{\MB}{\overline{\mathcal M}}      % with its boundary
+\newcommand{\bM}{\partial\mathcal M}
+\newcommand{\gb}{\bar g}
+\newcommand{\XX}{\mathcal X}                 % space
+\newcommand{\CC}{\mathcal C}                 % boundary slice
+\newcommand{\VV}{\mathcal V}                 % competing sets
+\newcommand{\Sl}{\Sigma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}[1]{[\,#1\,]}
+\newcommand{\Gt}{\widetilde G}
+\newcommand{\St}{\widetilde\Sigma}
+\newcommand{\ut}{\tilde u}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Cyclic holographic entropy inequalities for whole boundaries\\ in time-dependent spacetimes}
+\author{Eli Root\\ \normalsize Independent researcher}
+\date{December 26, 2026 \quad (version 1.3)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We prove that holographic (HRT) entropies obey the odd cyclic inequalities, including the one for five regions, when every region is a union of whole boundary components and the entropy of each region on the smaller side equals its maximin value. The bulk is classical, may depend on time, has any dimension from three up, and obeys the null energy condition. The maximin formula is an assumption here. Wall, and Marolf, Wall and Wang, derived such a formula under further conditions. These inequalities are known for static states. For time-dependent states the question is open in general. Light rays carry the areas of the extremal surfaces to a separate time slice for each term, and a parity rule decides which rays count. For two static inequalities that, according to preprints of Canli, fail in empty AdS$_4$, we show that no rule of this kind, in which the rays have no memory, exists once one particular term is read on a slice of its own.
+\end{abstract}
+
+\noindent{\small AI systems (Claude, by Anthropic, and Codex and ChatGPT, by OpenAI) found, wrote and checked the proof under the author's direction. No human expert has checked it yet.}
+
+%=====================================================================
+\section{Introduction}
+
+In a static holographic state the entropy of a boundary region is the area of a minimal surface on one time slice \cite{RT}. Such entropies obey linear inequalities that do not hold for general quantum states. The first is the monogamy of mutual information \cite{HHM}. For more regions there are infinitely many others \cite{BNOSSW}, and the simplest new one, for five regions, is cyclic:
+\begin{equation}\label{eq:five}
+\begin{split}
+S(ABC)&+S(BCD)+S(CDE)+S(DEA)+S(EAB)\\
+&\ge S(AB)+S(BC)+S(CD)+S(DE)+S(EA)+S(ABCDE).
+\end{split}
+\end{equation}
+In a time-dependent state the entropy is the area of an extremal surface, by the formula of Hubeny, Rangamani and Takayanagi (HRT) \cite{HRT}. Wall proved that strong subadditivity and monogamy survive \cite{Wall}. Whether the further inequalities survive is an open problem \cite{GH}. According to a recent preprint of Canli not all of them do: one fails for regions at different times in empty AdS$_4$ \cite{CanliBreak}. We found the same failure independently \cite{RootBreak}.
+
+We prove \eqref{eq:five}, and the cyclic inequality for every odd number of regions, when each region is a union of whole boundary components and the maximin formula \cite{Wall} holds for the regions on the smaller side. The bulk is then a wormhole, with at least six boundaries in the case of interest: with five the two sides of \eqref{eq:five} are equal. The maximin formula says that the entropy of a region is the largest value, over all time slices, of the least area on the slice. We take it as an assumption, (A4) below. The inequality between areas behind the result, Theorem~\ref{thm:main}, does not need it.
+
+The difficulty is that the surfaces on the two sides of \eqref{eq:five} lie at different times. Wall's proofs put all surfaces of the smaller side on one slice, where each of them has least area. That works when their regions are nested or disjoint. The pairs $AB$ and $BC$ overlap and are not nested, and for such pairs a common slice does not exist in general \cite{MS}. With one slice for all terms the method gives nothing new for five regions \cite{RW}. We give every term its own slice, and we let the light rays that leave the extremal surfaces at right angles carry the area to these slices. When rays from different surfaces cross, the bookkeeping has to change hands. A parity rule does this so that no area is used twice.
+
+Section~\ref{sec:setting} lists the assumptions. Section~\ref{sec:result} states the result and gives the idea. Sections~\ref{sec:rule} and \ref{sec:proof} contain the proof. Section~\ref{sec:maximin} discusses the maximin formula, and Section~\ref{sec:control} shows that no rule of the same kind proves two inequalities that are reported to fail. Section~\ref{sec:others} compares with earlier work.
+
+%=====================================================================
+\section{Assumptions and definitions}\label{sec:setting}
+
+Let $(\MM,g)$ be a classical spacetime of dimension $p+2$, $p\ge1$. We assume:
+\begin{itemize}
+\item[(A1)] \emph{Boundary.} $\MM$ has a conformal completion $\MB=\MM\cup\bM$, a smooth manifold with boundary. There is a smooth function $z$ on $\MB$ with $z>0$ in $\MM$, and $z=0$, $dz\ne0$ on $\bM$, such that $\gb=z^2g$ is a Lorentzian metric on $\MB$ that is smooth in $\MM$ and of class $C^2$ up to $\bM$. The boundary $\bM$ is timelike. It may have several components. Null geodesics of $\bM$ are null geodesics of $\MB$. (The last condition holds in every asymptotically locally AdS spacetime \cite[Sec.~4.1]{HHLR}.)
+\item[(A2)] \emph{Causality.} There is a splitting $\MB=\mathbb R\times\XX$, $\gb=-N^2dt^2+h_t$, with $\XX$ compact. So $\MB$ is globally hyperbolic with compact Cauchy slices. Conversely, if $\gb$ is smooth up to $\bM$, every globally hyperbolic $\MB$ with compact Cauchy slices has such splittings \cite[Thm.~1.1]{AFS}. The regions live on the boundary slice $\CC=\{0\}\times\partial\XX$.
+\item[(A3)] \emph{Energy.} $\Ric(\xi,\xi)\ge0$ for all null vectors $\xi$. In Einstein gravity this is the null energy condition.
+\item[(A4)] \emph{Maximin.} For the regions $R$ on the smaller side of the inequality, $S(R)=M(R)$. Both numbers are defined below. Only Corollary~\ref{cor:hrt} uses this.
+\end{itemize}
+The class $C^2$ in (A1) allows, for example, terms $z^d\log z$ with $d\ge3$ and terms $z^a$ with $a>2$ in the expansion of $\gb$ near $\bM$. Multiplying $\gb$ by a positive smooth function we can and do take $z$ independent of $t$. We use units with $4G_N=1$, so entropies are areas.
+
+Points of $\MB$ are called \emph{events}. Causal relations are those of $\MB$. Curves may be Lipschitz and may touch $\bM$: a future causal curve is a Lipschitz curve $t\mapsto(t,x(t))$ in $\MB$ with $|x'(t)|\le N$ in the norm of $h_t$ for almost every $t$. It is timelike if $|x'(t)|\le(1-\varepsilon)N$ with some $\varepsilon>0$. In $\MM$ this gives the usual relations. We write $I^\pm$ and $J^\pm$ for chronological and causal future and past.
+
+The connected components of $\CC$ are called \emph{ends}. A \emph{region} is a union of ends, and $R^c=\CC\setminus R$. We also regard regions as subsets of $\partial\XX$.
+
+A \emph{slice} is the graph $\Sl_u=\{(u(x),x)\}$ of a Lipschitz function $u:\XX\to\mathbb R$ with $u=0$ on $\partial\XX$, such that no two of its points are timelike related. It may have corners and null pieces.
+
+For a region $R$ let $\VV(R)$ be the collection of all sets $V\subset\XX$ of finite perimeter in the interior of $\XX$ that contain a neighborhood of $R$ and miss a neighborhood of $R^c$. Lift the reduced boundary of $V$ to $\Sl_u$ and let $|\partial V|_u$ be its area in the metric $g$, where null pieces count zero. Then
+\begin{equation}
+\mu(R,\Sl_u)=\inf_{V\in\VV(R)}|\partial V|_u,\qquad M(R)=\sup_{u}\mu(R,\Sl_u).
+\end{equation}
+$M(R)$ is the \emph{maximin value} of $R$.
+
+An \emph{extremal surface for $R$} is a compact smooth embedded spacelike surface $G\subset\MM$ of dimension $p$, without boundary and with vanishing mean curvature vector, that lies on some slice and separates $R$ from $R^c$ there. By this we mean the following. Let $\pi$ be the projection $\MB\to\XX$. Since $G$ is spacelike and lies on a graph, $\pi(G)$ is a smooth compact hypersurface without boundary in the interior of $\XX$. We require a set $V\in\VV(R)$ whose boundary in the interior of $\XX$ is $\pi(G)$ and that lies on exactly one side of $\pi(G)$ near each point of $\pi(G)$. The surface may have several components. For $R=\emptyset$ and $R=\CC$ it may be empty. The HRT entropy is $S(R)=\inf|G|$ over the extremal surfaces for $R$, and $S(R)=+\infty$ if there is none. Clearly $S(R^c)=S(R)$ and $M(R^c)=M(R)$.
+
+The condition on the sides excludes slits. If $V$ lay on both sides of a component of $\pi(G)$, or on neither, one could leave out this component of $G$, and what remains would be an extremal surface for $R$ with less area. So the condition does not change $S(R)$.
+
+For whole boundary components the time dependence is all in the bulk: $S(R)$ is the same for every boundary slice, as it should be if each boundary evolves unitarily by itself. Indeed, let $\CC'$ be the boundary slice of another splitting and $\Sl'$ a slice through it. By Lemma~\ref{lem:contact} below, $G$ has no causal contact with $\bM$. So the boundary of $I^+(G)\cup(I^+(\Sl')\setminus J^-(G))$ is a slice through $\CC'$ that contains $G$.
+
+%=====================================================================
+\section{Result and idea}\label{sec:result}
+
+\begin{theorem}\label{thm:main}
+Assume (A1)--(A3). Let $m\ge3$ be odd, let $U$ be a region, and let $D_0,\dots,D_{m-1}\subset U$ be regions with
+\[
+D_i\cap D_{i+1}=\emptyset\quad\text{for all }i\text{ modulo }m .
+\]
+Put $X_i=U\setminus D_i$. Then for all extremal surfaces $G_i$ for $X_i$ and all slices $\Sl_0,\dots,\Sl_{m-1},\Sl_*$
+\begin{equation}\label{eq:area}
+\mu(U,\Sl_*)+\sum_{i}\mu(D_i,\Sl_i)\ \le\ \sum_i|G_i| .
+\end{equation}
+Hence $M(U)+\sum_iM(D_i)\le\sum_iS(X_i)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:hrt}
+If also (A4) holds for $U$ and for each $D_i$, then $\sum_iS(X_i)\ge S(U)+\sum_iS(D_i)$. In particular, for $n=2\nu+1$ disjoint regions $A_1,\dots,A_n$, with indices modulo $n$,
+\begin{equation}\label{eq:cyclic}
+\sum_{i=1}^{n}S(A_iA_{i+1}\cdots A_{i+\nu})\ \ge\ \sum_{i=1}^{n}S(A_i\cdots A_{i+\nu-1})+S(A_1\cdots A_n).
+\end{equation}
+\end{corollary}
+
+\begin{proof}[Proof of \eqref{eq:cyclic} from the first statement]
+Let $D_i=A_{i\nu+1}\cdots A_{i\nu+\nu}$ for $i=0,\dots,n-1$. Neighbors are disjoint because $2\nu<n$. As $\gcd(\nu,n)=1$, every window of length $\nu$ occurs once. The rest of $U=A_1\cdots A_n$ is a window of length $\nu+1$.
+\end{proof}
+
+For $n=3$ this is monogamy. For $n=5$ it is \eqref{eq:five}, and the regions $D_0,\dots,D_4$ are $AB$, $CD$, $EA$, $BC$, $DE$. The other cyclic inequalities of \cite{BNOSSW} follow from \eqref{eq:cyclic} for groups of neighbors and from subadditivity \cite[App.~B]{BNOSSW}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/idea.pdf}
+\caption{The idea, for five regions. (a) A slice of a wormhole with six ends. $G_0$ and $G_1$ are extremal surfaces on the larger side of \eqref{eq:five}. (b) Between end $C$ and end $B$ only these two matter. Solid rays have weight 1, dashed rays weight 0. The ray that leaves $G_0$ with weight 1 meets a ray from $G_1$, and the weight moves over. The area is used where that ray meets the slice for $CD$. The unit that starts at $G_1$ goes to the past and is used on the slice for $AB$. The shaded parts are the trial regions. Their boundaries together have no more area than $G_0$ and $G_1$.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Idea.} On a single slice one cuts the surfaces $G_i$ along their intersections and glues the pieces to trial surfaces for the smaller side \cite{HHM,BNOSSW}. If the $G_i$ lie at different times, one can still move their area along light rays to a given slice. By (A3) the rays that leave an extremal surface at right angles never gain area \cite{Wall}. We use a different slice for each term of the smaller side, and we assign to each light ray a weight, 0 or 1, that says whether its area is to be used (Figure~\ref{fig:idea}). The weights have three properties.
+\begin{itemize}
+\item \emph{Launch.} Four rays leave each point of $G_i$: to the future and to the past, on either side. Their weights add up to 1.
+\item \emph{Payment.} When a ray of weight 1 reaches the slice whose trial surface has a piece there, it \emph{pays}: its area is used for this piece, and its weight drops to 0.
+\item \emph{Crossing.} When two rays cross, the weight can pass from one to the other, but the sum does not grow. At the crossing both rays carry the same element of area, so the exchange costs nothing.
+\end{itemize}
+Adding up, the $m+1$ trial surfaces have together at most the area $\sum|G_i|$. Each of them has at least the least area on its slice. This is \eqref{eq:area}.
+
+%=====================================================================
+\section{The rule for the light rays}\label{sec:rule}
+
+\subsection{Letters, outputs and weights}\label{sec:letters}
+
+Let $G_0,\dots,G_{m-1}$ be the surfaces of Theorem~\ref{thm:main}. Let $V_i\in\VV(X_i)$ be the set that $G_i$ bounds. An event $(t,x)$ is \emph{on the side of} $X_i$ if $x\in V_i$. The sets $\partial I^+(G_i)$ and $\partial I^-(G_i)$ are the \emph{light fronts} of $G_i$, or fronts for short. Give each event that is on no front of $G_i$ a letter $a_i$:
+\begin{center}
+\begin{tabular}{ll}
+$a_i=+$ or $-$ & in the chronological future or past of $G_i$,\\
+$a_i=0$ & otherwise, on the side of $X_i$,\\
+$a_i=1$ & otherwise, on the other side, the side of $D_i$ and $\CC\setminus U$.
+\end{tabular}
+\end{center}
+The word $a_0a_1\cdots a_{m-1}$ is read cyclically. A letter $0$, $+$ or $-$ is called a \emph{stop}. A \emph{run} is a maximal block of ones. From the word we read $m+1$ \emph{outputs} with values 0 and 1:
+\begin{itemize}
+\item[] $W_k=1$ if $a_{k+1}=0$ and the run of ones that ends at position $k$ has odd length; otherwise $W_k=0$;
+\item[] $W_*=0$ if all letters are 1; otherwise $W_*=1$.
+\end{itemize}
+The trial region for $D_k$ will be the part of $\Sl_k$ where $W_k=1$, and the trial region for $U$ the part of $\Sl_*$ where $W_*=1$.
+
+\begin{lemma}[Ends]\label{lem:ends}
+Near an end $Q\subset U$ on a slice, $W_k=1$ exactly if $Q\subset D_k$, and $W_*=1$. Near an end $Q\subset\CC\setminus U$ all outputs are 0.
+\end{lemma}
+\begin{proof}
+Near an end no letter is a sign (Lemma~\ref{lem:contact} and Section~\ref{sec:move}). If $Q\subset U$, then $a_i=1$ exactly if $Q\subset D_i$. Neighbors $D_i,D_{i+1}$ are disjoint, so no two neighboring letters are 1. Hence each 1 is a run of length one followed by 0, and $W_k=a_k$. If $Q\subset\CC\setminus U$, all letters are 1.
+\end{proof}
+For five regions with $(D_0,\dots,D_4)=(AB,CD,EA,BC,DE)$ and $O=\CC\setminus U$ the ends have the words $A:10100$, $B:10010$, $C:01010$, $D:01001$, $E:00101$ and $O:11111$.
+
+At a point of $G_i$ four light rays leave at right angles, one for each side $b\in\{0,1\}$ and each time direction $s\in\{+,-\}$. We call them rays $(i,b,s)$. A ray $(i,b,s)$ runs along the front $\partial I^s(G_i)$, between events with $a_i=b$ and events with $a_i=s$. Consider it at an event where the other letters are defined. Let $\ell$ be the number of consecutive ones directly before position $i$, with $\ell=m-1$ if all other letters are 1. The ray is \emph{idle} if $b+\ell$ is even, and then its weight is 0. If $b+\ell$ is odd it is \emph{active}, and its weight is as follows, where $\tr{\cdot}$ is 1 if the statement is true and 0 if not.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$b$ & first stop after position $i$ & weight of the active ray\\
+\midrule
+0 & (not needed) & $\tr{\Sl_{i-1}\text{ is ahead}}$\\
+1 & a zero, at position $k+1$ & $\tr{\Sl_{k}\text{ is ahead}}$\\
+1 & a sign $v$ & $\tr{v\ne s}$\\
+1 & none, all other letters are 1 & $\tr{\Sl_*\text{ is ahead}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A slice is \emph{ahead} of a ray if the ray has not crossed it yet: it lies above the event if $s=+$ and below it if $s=-$.
+
+In words: for $b=0$ the front of an active ray turns the zero that ends an odd run of ones into a sign, and the output read at this zero jumps. For $b=1$ it changes the parity of a run of ones. If the run ends at a zero, the output read there jumps, and if all other letters are 1, $W_*$ jumps. When an output jumps, the ray must pay on the slice where this output is read. If the run ends at a sign, no output jumps now. A ray to the future that sees the sign $-$ will leave that past later, and an output may jump then, so it keeps its unit in reserve. If it sees $+$, it will see $+$ from then on, and nothing is due.
+
+We use one simple fact, (C): \emph{at a given event the entry in the last column for $s=+$ and the entry for $s=-$ add up to 1.} An event off a slice has the slice either above or below it, and a sign is either $+$ or $-$.
+
+\begin{lemma}[Launch]\label{lem:launch}
+At a point of $G_i$ where the other letters are defined and that lies on no slice, the four rays have total weight 1.
+\end{lemma}
+\begin{proof}
+The number $\ell$ is the same for all four. So exactly one side $b$ is active, and its two rays have total weight 1 by (C).
+\end{proof}
+
+\begin{lemma}[Payment]\label{lem:pay}
+Let a ray $(i,b,s)$ cross the slice $\Sl_k$, $k\in\{0,\dots,m-1,*\}$, at an event where the other letters are defined. Its weight drops by $|\Delta W_k|$, where $\Delta W_k$ is the change of $W_k$ between $a_i=b$ and $a_i=s$.
+\end{lemma}
+\begin{proof}
+Compare the words with $a_i=b$ and $a_i=s$.
+
+Let $b=0$. Position $i$ is a stop in both words, so all runs are the same. Only $W_{i-1}$ asks whether $a_i$ is zero. It is $\tr{\ell\text{ odd}}$ for $a_i=0$ and $0$ for $a_i=s$. So $W_{i-1}$ jumps exactly if the ray is active, and no other output jumps.
+
+Let $b=1$. Now $W_{i-1}=0$ in both words. Suppose first that there is a stop after $i$, the first one at position $k'+1$, with $\ell'$ ones between. The run that ends at $k'$ has length $\ell+1+\ell'$ for $a_i=1$ and $\ell'$ for $a_i=s$. If $a_{k'+1}=0$, then $W_{k'}$ jumps exactly if $\ell+1$ is odd, that is, if the ray is active. If $a_{k'+1}$ is a sign, $W_{k'}=0$ in both words. No other output jumps. If there is no stop, $a_i=1$ gives the word of ones and $a_i=s$ does not, so $W_*$ jumps. The ray is active, since $\ell=m-1$ is even. No other output jumps, because neither word contains a zero.
+
+In every case the outputs that jump are exactly those whose slice appears in the weight. When the ray crosses that slice, $\tr{\Sl_k\text{ is ahead}}$ goes from 1 to 0. Crossing another slice changes nothing.
+\end{proof}
+
+\subsection{Crossing}
+
+Let rays $(i,b,s)$ and $(j,b',s')$ with $i\ne j$ cross at an event that lies on no slice and where all other letters are defined. A ray to the future can enter $I^+(G_j)$ and leave $I^-(G_j)$, but not the reverse. For rays to the past it is the other way round. So if $s=s'$, each ray sees the letter of the other surface change from definite ($b'$ or $b$) to signed ($s'$ or $s$). If $s\ne s'$, it changes from signed to definite.
+
+\begin{lemma}[Crossing]\label{lem:cross}
+At such an event the sum of the two weights after the crossing is at most the sum before.
+\end{lemma}
+\begin{proof}
+The weight $w_i$ of the ray of $G_i$ is a function of the letter $a_j$ that it sees, and the weight $w_j$ of the ray of $G_j$ is a function of $a_i$. We show that
+\begin{equation}\label{eq:drop}
+\begin{aligned}
+s=s':&\quad w_i(b')+w_j(b)-w_i(s')-w_j(s)\ge0,\\
+s\ne s':&\quad w_i(s')+w_j(s)-w_i(b')-w_j(b)\ge0 .
+\end{aligned}
+\end{equation}
+Say that $i$ \emph{looks at} $j$ if $b=1$ and all letters strictly between $i$ and $j$, going up from $i$, are 1. Likewise $j$ looks at $i$ if $b'=1$ and all letters strictly between $j$ and $i$, going up from $j$, are 1. The weight $w_i$ depends on $a_j$ in two ways only: through the first stop after $i$, if $i$ looks at $j$; and through the run before $i$, if $j$ looks at $i$. (If $b'=0$, position $j$ is a stop whether $a_j=b'$ or $a_j=s'$.)
+
+\emph{Neither looks at the other.} Then $w_i(b')=w_i(s')$ and $w_j(b)=w_j(s)$, and both sums are equal.
+
+\emph{Only one looks at the other, say $i$ at $j$.} The run before $i$ does not depend on $a_j$. Let $\alpha\in\{0,1\}$ say whether ray $i$ is active. Let $\beta\in\{0,1\}$ say whether ray $j$ is active when $a_i=s$. When $a_i=b=1$, the run before $j$ is longer by $1+\ell$, where $\ell$ is the run before $i$. This number is odd exactly if $\alpha=1$. So for $a_i=1$ ray $j$ is active if $\alpha+\beta$ is odd. If $\alpha=0$, then $w_i=0$ always, $w_j$ does not change, and both sums are equal. Let $\alpha=1$. Ray $j$ uses position $j$ itself (if $b'=0$) or a first stop after $j$ (if $b'=1$); this stop comes before position $i$, since $j$ does not look at $i$. For $a_j=b'$, ray $i$ uses the same slice or the same sign, because it sees only ones up to $j$. Let $e_s$ and $e_{s'}$ be the entries of the table for this slice or sign and the time directions $s$ and $s'$. Then
+\[
+w_i(b')=e_s,\qquad w_i(s')=\tr{s\ne s'},\qquad w_j(b)=(1-\beta)\,e_{s'},\qquad w_j(s)=\beta\,e_{s'} .
+\]
+If $s=s'$, the first line of \eqref{eq:drop} is $e_{s}+(1-\beta)e_{s}-0-\beta e_{s}=2(1-\beta)e_{s}\ge0$. If $s\ne s'$, then $e_s=1-e_{s'}$ by (C), and the second line is $1+\beta e_{s'}-(1-e_{s'})-(1-\beta)e_{s'}=2\beta e_{s'}\ge0$.
+
+\emph{Each looks at the other.} Then $b=b'=1$ and all other letters are 1. Let $\ell_1$ be the number of ones between $i$ and $j$, and $\ell_2$ the number between $j$ and $i$. Then $\ell_1+\ell_2=m-2$ is odd. For $a_j=1$, ray $i$ sees only ones, so $\ell=m-1$ is even, the ray is active, and $w_i(1)=e^*_s$, the entry for $\Sl_*$. In the same way $w_j(1)=e^*_{s'}$. For $a_j=s'$, ray $i$ has $\ell=\ell_2$, and its first stop is the sign $s'$. So $w_i(s')=\tr{\ell_2\text{ even}}\tr{s\ne s'}$, and $w_j(s)=\tr{\ell_1\text{ even}}\tr{s\ne s'}$. Exactly one of $\ell_1,\ell_2$ is even. If $s=s'$, the first line of \eqref{eq:drop} is $2e^*_s\ge0$. If $s\ne s'$, the second line is $1-(e^*_s+e^*_{s'})=0$ by (C).
+\end{proof}
+
+\paragraph{Example.} In Figure~\ref{fig:idea}(b) the letters $a_2,a_3,a_4$ are $0,1,0$, and between the surfaces $a_0=a_1=1$. The ray from $G_0$ is active and will pay on $\Sl_1$, the slice for $D_1=CD$. The ray from $G_1$ is idle, because the run before position 1 has length one. After the crossing $a_1=+$ stops the first ray, and $a_0=+$ shortens the run before position 1 to zero, so the second ray is active and now owes the payment on $\Sl_1$.
+
+\paragraph{Computer check.} The program \texttt{code/check\_rule.py} checks Lemmas~\ref{lem:ends} to \ref{lem:cross} for $m=3,5,7,9$, for all words and all positions of the slices, without using the cases of the proofs. It finds no failure, and it finds failures when the rule is changed on purpose.
+
+%=====================================================================
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+The rule of Section~\ref{sec:rule} applies when the slices are strictly spacelike and no two things happen at the same event. After a lemma on the boundary (Section~\ref{sec:contact}) we change the given slices and surfaces a little so that this holds (Sections~\ref{sec:tilt} to \ref{sec:generic}). Then we build the trial regions and add up (Sections~\ref{sec:trial} and \ref{sec:sum}), and at the end we undo the change. In this section $\HH^p$, $\HH^{p+1}$ and $\HH^{p+2}$ are Hausdorff measures of an auxiliary smooth Riemannian metric.
+
+\subsection{No contact with the boundary}\label{sec:contact}
+
+Here it matters that the regions are whole boundary components. Such a region has no edge, so its extremal surfaces are compact and do not touch $\bM$. Lemma~\ref{lem:contact} is a case of \cite[Thm.~11]{HHLR}. We include a proof, because all that follows rests on it. First we collect what we need about causal curves that may touch $\bM$.
+
+\begin{lemma}[Causality up to the boundary]\label{lem:causal}
+The following holds for events of $\MB$, and also with the direction of time reversed.
+\begin{itemize}
+\item[(a)] If $y_l\to y$, $q_l\to q$ and $q_l\in J^+(y_l)$, then $q\in J^+(y)$.
+\item[(b)] If $r\in I^+(y)$ and $q\in J^+(r)$, or if $r\in J^+(y)$ and $q\in I^+(r)$, then $q\in I^+(y)$.
+\item[(c)] If $(t,x)\in I^+(y)$, then $(t-\varepsilon,x)\in I^+(y)$ for all small $\varepsilon>0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+All events lie in a bounded time interval. There is $C_1$ with $|\partial_th_t|\le C_1h_t$ and $|\partial_tN^2|\le C_1N^2$ on it, and causal curves $x(t)$ are uniformly Lipschitz.
+
+(a) By the theorem of Arzel\`a and Ascoli a subsequence of the curves from $y_l$ to $q_l$ converges uniformly to a Lipschitz curve $x(t)$ from $y$ to $q$. In local coordinates each of them moves from $t$ to $t'$ by at most $(1+\varepsilon)N|t'-t|$ in the norm of $h_t$ at a fixed nearby point, where $\varepsilon\to0$ as $t'\to t$, uniformly in $l$. This passes to the limit, so $|x'|\le N$ almost everywhere.
+
+(b) Together the two curves form a curve $x(t)$, $t\in[t_1,t_2]$, from $y$ to $q$. One part of it is timelike, the other part causal. We go through the timelike part a little faster and through the causal part a little slower. For small $\kappa>0$ put $\hat x(t)=x(t+e(t))$ with a continuous function $e$ that vanishes at $t_1$ and $t_2$. At the times $t$ for which the event of $x$ at the time $t+e(t)$ lies on the causal part, let $e(t)=\kappa(e^{C_1(t_2-t)}-1)$ if it is the second part, and $e(t)=-\kappa(e^{C_1(t-t_1)}-1)$ if it is the first. In both cases $e'=-C_1(|e|+\kappa)$ there. The norms of $h$ and the values of $N$ at the times $t$ and $t+e$ differ at most by factors that together give $e^{C_1|e|}$. So on this part
+\[
+|\hat x'|\le(1-C_1|e|-C_1\kappa)\,e^{C_1|e|}\,N\le e^{-C_1\kappa}N .
+\]
+At the other times, when $\hat x$ runs through the timelike part, let $e$ be linear in $t$. There $e$ and $e'$ are of order $\kappa$, so $\hat x$ is timelike for small $\kappa$.
+
+(c) Go through the curve a little faster.
+\end{proof}
+
+\begin{lemma}\label{lem:contact}
+Assume (A1)--(A3) and let $G$ be an extremal surface for a region. Then $J^\pm(G)$ does not meet $\bM$.
+\end{lemma}
+\begin{proof}
+Suppose that $J^+(G)$ meets $\bM$; the other case is the same. By Lemma~\ref{lem:causal}(a) $J^+(G)$ is closed, and $t$ is bounded below on it. For $x\in\partial\XX$ let $q_x=(f(x),x)$ be the first event of the line $\mathbb R\times\{x\}$ in $J^+(G)$, if there is one. If $q_x$ exists, then $q_{x'}$ exists for all $x'$ near $x$, since one can go from $q_x$ along $\bM$ to the neighboring lines. So $q_x$ exists for all $x$ in a nonempty open set $Y\subset\partial\XX$.
+
+\emph{How $q_x$ is reached.} Since $q_x$ is the first event, $q_x\notin I^+(G)$ by Lemma~\ref{lem:causal}(c). So by (b) no event of a causal curve from $G$ to $q_x$ lies in $I^+(G)$. Let $q'$ be the first event of this curve on $\bM$. Up to $q'$ the curve is a null geodesic that leaves $G$ at a right angle and has no focal point before $q'$ \cite[Ch.~10]{ONeill}. It is not tangent to $\bM$ at $q'$: by the last condition in (A1) and the uniqueness of geodesics it would otherwise lie in $\bM$. So at $q'$ it points out of $\MB$. Suppose that the curve in $\MB$ goes on after $q'$. Take coordinates near $q'$ that consist of $t$ and of coordinates of $\XX$ in which $\XX$ is a half space. Let $v$ be the tangent of the geodesic at $q'$ with $dt(v)=1$, and let $q'+\tau w_\tau$ be the event of the curve at the time $\tau>0$ after $q'$. The vectors $w_\tau$ are bounded, they are causal up to an error that vanishes as $\tau\to0$, and they do not point out of $\MB$, but $v$ does. So they stay away from the direction of $v$, and $v+w_\tau$ is timelike, uniformly for small $\tau$. Hence the straight segment from the event of the geodesic at the time $\tau$ before $q'$ to $q'+\tau w_\tau$ is a timelike curve in $\MB$, and $q'+\tau w_\tau\in I^+(G)$ by (b). This was excluded. Hence $q'=q_x$.
+
+\emph{The map to the boundary.} We extend $\gb$ a little beyond $\bM$ as a $C^2$ metric. Its geodesic flow is of class $C^1$. For $y\in G$ follow the two null geodesics of $\gb$ that leave $G$ at $y$ at right angles to the future, and let $H(y)$ be the first event on $\bM$, if the geodesic crosses $\bM$ transversally there. This defines a $C^1$ map $H$ from an open subset of two copies of $G$ to $\bM$. By the previous step all $q_x$ with $x\in Y$ are values of $H$. So the map $y\mapsto x$ from $H(y)=(t,x)$, between spaces of dimension $p$, has the open set $Y$ in its image. By Sard's theorem, which for spaces of equal dimension needs only class $C^1$, there are $x\in Y$ and $y$ with $H(y)=q_x$ such that $dH_y$ has rank $p$.
+
+\emph{The rank is smaller.} Let $J$ be the factor by which the $p$-dimensional area element of the family of geodesics has grown in the metric $g$. There is no focal point before the end, so $J>0$ and $J'=\theta J$, where $\theta=0$ at the start. By Raychaudhuri's equation and (A3) $\theta'\le0$. So $J\le1$. In the metric $\gb=z^2g$ the area element is $z^pJ$ times a constant of the geodesic, and it tends to zero at $\bM$. Moving the starting point in a direction $v\in T_yG$ gives a vector field $\zeta_v$ along the geodesic that is orthogonal to its tangent $\xi$. Since the area element vanishes at the end, some $\zeta_v$ with $v\ne0$ is null there, so it is a multiple of $\xi$ or zero. Then $dH_y(v)$ is a multiple of $\xi$, too. It is tangent to $\bM$ and $\xi$ is not, so $dH_y(v)=0$. This contradicts the rank $p$.
+\end{proof}
+
+\subsection{Making the slices strictly spacelike}\label{sec:tilt}
+
+For a function $u$ on $\XX$ write $h_u=h_{t=u(x)}$ and $N_u=N(u(x),x)$. The graph has the induced metric $z^{-2}\gamma_u$ with $\gamma_u=h_u-N_u^2\,du\otimes du$. If the graph is a slice, then $\gamma_u\ge0$ at every point where $u$ is differentiable, since otherwise some of its points would be timelike related.
+
+\begin{lemma}\label{lem:tilt}
+Let finitely many slices $\Sl_u$ be given. There are constants $K,C_0>0$ such that for all small $\delta>0$ and all $|r|\le\delta^2$ the functions $\ut=u-\delta\sinh(Ku)+r z$ satisfy
+\[
+\gamma_{\ut}\ge(1-C_0\delta)\,\gamma_u+\tfrac{\delta}{2}h_u .
+\]
+Every graph $\Sl_{\ut}$ is a slice, every inextendible causal curve crosses it exactly once, and
+\[
+\mu(R,\Sl_{\ut})\ge(1-C_0\delta)^{p/2}\mu(R,\Sl_u)\qquad\text{for every region }R.
+\]
+\end{lemma}
+\begin{proof}
+Let $|u|\le t_0$ for all the given $u$. For $|t|\le t_0+1$ there is $C_1$ with $|\partial_th_t|\le C_1h_t$ and $|\partial_tN^2|\le C_1N^2$. Let $K=2C_1+1$, $\varphi(u)=u-\delta\sinh(Ku)$, $v=\varphi(u)$, and write $\varphi'$ for $\varphi'(u)=1-\delta K\cosh(Ku)$. Then
+\[
+\gamma_v-\varphi'\gamma_u=(h_v-\varphi' h_u)+\varphi'\,(N_u^2-\varphi' N_v^2)\,du\otimes du .
+\]
+Since $|v-u|=\delta\sinh(K|u|)$, for small $\delta$ we have $h_v\ge(1-C_1\delta\sinh K|u|)h_u$ and $N_v^2\le(1+2C_1\delta\sinh K|u|)N_u^2$. So $h_v-\varphi' h_u\ge\delta(K\cosh Ku-C_1\sinh K|u|)h_u\ge\delta h_u$, and $N_u^2-\varphi' N_v^2\ge\delta(K\cosh Ku-2C_1\sinh K|u|)N_u^2\ge0$. With $C_0=K\cosh Kt_0$ this gives $\gamma_v\ge(1-C_0\delta)\gamma_u+\delta h_u$. Adding $r z$ with $|r|\le\delta^2$ changes $\gamma_v$ by at most a constant times $\delta^2h_u$.
+
+\emph{Crossing once.} We have $N_{\ut}|d\ut|\le1-\varepsilon_0$ almost everywhere, with some $\varepsilon_0>0$ and the norm of $h_{\ut}$. Freeze $h$ and $N$ at a point $(\ut(x_0),x_0)$ and integrate $d\ut$ along almost all short parallel segments. By continuity $|\ut(x)-\ut(y)|\le(1-\varepsilon_1)|x-y|/N$ for $x,y$ near $x_0$, with $\varepsilon_1>0$. A causal curve moves at most $(1+\varepsilon)N\,dt$ in the frozen metric, with $\varepsilon\to0$ near the point. So $t-\ut(x)$ increases strictly along every future causal curve near the graph, at a rate bounded below, and the curve cannot come back. An inextendible one runs from $t=-\infty$ to $t=+\infty$, so it crosses once. In particular no two points of the graph are causally related.
+
+\emph{Areas.} Let $V\in\VV(R)$. Its reduced boundary is $p$-rectifiable, and $u$ restricted to it has a tangential derivative $d^\top u$ on almost every tangent plane $\Pi$. For $\tau\in\Pi$ we have $h_u(\tau,\tau)\ge N_u^2(d^\top u(\tau))^2$, since otherwise nearby points of the graph would be timelike related. So the computation above holds on the tangent planes, with $d^\top u$ in place of $du$, and gives $\gamma_{\ut}|_\Pi\ge(1-C_0\delta)\gamma_u|_\Pi$. Taking determinants, $|\partial V|_{\ut}\ge(1-C_0\delta)^{p/2}|\partial V|_u$, because the factor $z^{-p}$ is the same on both graphs. The sets $V$ that compete are the same for both slices. Take the infimum.
+\end{proof}
+
+\subsection{Moving the surfaces along}\label{sec:move}
+
+Fix surfaces $G_i$ and slices as in Theorem~\ref{thm:main}, and for each $G_i$ a slice that contains it. Apply Lemma~\ref{lem:tilt} to these $2m+1$ slices. For $|r|<\delta^2$ let
+\[
+\Phi_r(t,x)=(t-\delta\sinh(Kt)+r z(x),\,x).
+\]
+This is a smooth map that takes $\Sl_u$ to $\Sl_{\ut}$. Choose shifts $r_i$ for the surfaces and $\rho_k$ for the slices, and put $\Gt_i=\Phi_{r_i}(G_i)$ and $\St_k=\Phi_{\rho_k}(\Sl_k)$. Each $\Gt_i$ is a compact smooth spacelike surface on a strictly spacelike slice, so no two of its points are causally related. It has the same projection to $\XX$ as $G_i$, and it bounds the same set $V_i$. As $\delta\to0$, $\Phi_r\to\mathrm{id}$ in $C^2$ on bounded sets. Hence $|\Gt_i|\to|G_i|$. Let $\xi$ be the tangent of a light ray that leaves $\Gt_i$ at a right angle, normalized by $|dt(\xi)|=1$ at the start. The initial expansion of these rays is at most $\eta_\delta$, where $\eta_\delta\to0$, because it vanishes for an extremal surface.
+
+\emph{Distance from the boundary.} Let $t_1$ be such that all slices and surfaces above lie in $|t|<t_1$, for all small $\delta$, and let $\mathcal B=\{|t|\le t_1\}$. There is $z_1>0$ with $J^\pm(\Gt_i)\cap\mathcal B\subset\{z\ge z_1\}$ for all small $\delta$. Otherwise there would be events $q_l\in J^\pm(y_l)\cap\mathcal B$ with $y_l\in\Gt_i$, $\delta_l\to0$ and $z(q_l)\to0$. By compactness $y_l\to y\in G_i$ and $q_l\to q\in\bM$ along a subsequence. Then $q\in J^\pm(y)$ by Lemma~\ref{lem:causal}(a), against Lemma~\ref{lem:contact}. So on every $\St_k$ the letters near an end are 0 or 1, as used in Lemma~\ref{lem:ends}. Since $t$ is a time function, causal curves between events of $\mathcal B$ stay in $\mathcal B$.
+
+On the compact set $\mathcal B\cap\{z\ge z_1\}$ the null vectors $\xi$ with $|dt(\xi)|=1$ form a compact set, and $d\log|dt(\xi)|/dt=\Hess t(\xi,\xi)/dt(\xi)^2$ is bounded along rays. So $|dt(\xi)|$ stays between two positive constants, and the affine length of every ray inside $\mathcal B$ is at most some $\Lambda$ that does not depend on $\delta$.
+
+\subsection{Light fronts}\label{sec:fronts}
+
+Fix one surface $\Gt=\Gt_i$ and a time direction $s$. For $y\in\Gt$ and one of the two null normals in this time direction let $F(y,\lambda)$ be the affinely parametrized light ray. Let $c(y)$ be the supremum of all $\lambda$ for which $F(y,\cdot)$ stays in $\mathcal B$ and outside $I^s(\Gt)$ up to $\lambda$. We follow each ray only up to $c(y)$. The points $F(y,\lambda)$ with $0<\lambda<c(y)$ are called the \emph{regular} points of the front $\partial I^s(\Gt)$. Those on the rays $(i,b,s)$ form the \emph{sheet} $(i,b,s)$ of the front.
+
+\begin{lemma}\label{lem:front}
+\begin{itemize}
+\item[(a)] Every point of $\partial I^s(\Gt)\cap\mathcal B$ off $\Gt$ is $F(y,\lambda)$ for some $y$, one of the two normals, and some $0<\lambda\le c(y)$.
+\item[(b)] The regular points form a smooth null hypersurface, relatively open in $\partial I^s(\Gt)\cap\mathcal B$. Each lies on exactly one ray, and $F$ is a local parametrization there.
+\item[(c)] $\Gt$ and the points $F(y,c(y))$ together have $\HH^{p+1}$-measure zero.
+\item[(d)] One of the two rays starts on the side $a_i=0$ and the other on the side $a_i=1$. Next to its regular points, outside $I^s(\Gt)$, the letter $a_i$ keeps this value.
+\item[(e)] Let $J(y,\lambda)$ be the factor by which the $p$-dimensional area element of the family grows from the start to $\lambda$. Then $J(y,0)=1$, $J>0$ and $J'\le\eta_\delta J$ for $\lambda<c(y)$. Every Lipschitz section $\lambda=L(y)$ of the regular part, and every smooth $p$-surface in it that crosses the rays, has area element $J(y,L(y))\,dA(y)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) $J^s(\Gt)$ is closed and $I^s(\Gt)$ is open, so $\partial I^s(\Gt)=J^s(\Gt)\setminus I^s(\Gt)$. A causal curve from $\Gt$ to such a point stays in $\mathcal B$ and in $\{z\ge z_1\}$, and no point of it lies in $I^s(\Gt)$. So it is a null geodesic that leaves $\Gt$ at a right angle and has no focal point before its end \cite[Ch.~10]{ONeill}.
+
+(b) Let $q=F(y,\lambda)$ with $0<\lambda<c(y)$, and suppose that another ray from $y'$ also reaches $q$. If the directions at $q$ differ, the second ray followed by a piece of the first is a causal curve with a corner. Then $F(y,\lambda+\varepsilon)\in I^s(\Gt)$, against $\lambda<c(y)$. If they agree, $y$ and $y'$ lie on one light ray, so $y=y'$. So the ray is unique. There is no focal point at $\lambda<c(y)$, because beyond a focal point the ray is in $I^s(\Gt)$. So $F$ maps a neighborhood of $(y,\lambda)$ onto a smooth null hypersurface $\mathcal L$. Points of $\partial I^s(\Gt)$ close to $q$ lie on $\mathcal L$: otherwise rays from other starting points would, by compactness, converge to a second ray through $q$. The boundary of a future or past set is locally a Lipschitz graph over $\XX$ \cite[Ch.~14]{ONeill}, and so is $\mathcal L$. So the two agree near $q$.
+
+(c) The function $c$ is measurable, since $I^s(\Gt)$ is open. Its graph is a null set in the $(p+1)$-dimensional space of pairs $(y,\lambda)$, and $F$ is locally Lipschitz. $\Gt$ has dimension $p$.
+
+(d) A conormal of $\pi(\Gt)$ in $\XX$, pulled back to the normal plane of $\Gt$, vanishes on the normal part of $\partial_t$, which is timelike. The two null directions with time direction $s$ lie on opposite sides of a timelike line in this Lorentzian plane. So the rays start to opposite sides of $\pi(\Gt)$, and by the definition of an extremal surface $V_i$ lies on exactly one of these sides. A regular point never lies vertically above or below a point of $\Gt$, because it would then be in $I^s(\Gt)$, or $\Gt$ would have two causally related points. So the side does not change along the ray, nor in a neighborhood of a regular point.
+
+(e) The vectors $\partial_yF$ are orthogonal to the tangent $\xi=\partial_\lambda F$ at the start, and $\partial_\lambda g(\xi,\partial_yF)=\frac12\partial_yg(\xi,\xi)=0$, so they stay orthogonal. On a section the tangent vectors are $\partial_yF+\xi\,\partial_yL$, and the terms with $\xi$ drop out of their inner products. This gives the area element. By Raychaudhuri's equation, $J'=\theta J$ with $\theta'=-\theta^2/p-|\sigma|^2-\Ric(\xi,\xi)\le0$ and $\theta(0)\le\eta_\delta$.
+\end{proof}
+
+From (e), $J\le e^{\eta_\delta\Lambda}$, and $\int_0^{c(y)}\max(J',0)\,d\lambda\le e^{\eta_\delta\Lambda}-1$.
+
+\subsection{Generic shifts}\label{sec:generic}
+
+\begin{lemma}\label{lem:generic}
+For almost all shifts $(r_i)$ the following holds for all $i\ne j$ and almost every ray $(i,b,s)$, that is, for almost every starting point.
+\begin{itemize}
+\item[(a)] The starting point does not lie on $\partial I^\pm(\Gt_j)$.
+\item[(b)] Before its end the ray meets $\partial I^\pm(\Gt_j)$ only at regular points.
+\item[(c)] There the two fronts cross transversally. The regular parts of the fronts of $\Gt_i$ and $\Gt_j$ intersect in smooth spacelike $p$-surfaces.
+\item[(d)] The ray does not meet the fronts of two other surfaces at the same event.
+\end{itemize}
+For such $(r_i)$ and almost all $(\rho_k)$:
+\begin{itemize}
+\item[(e)] The set $\mathcal N$ of all non-regular points and all intersections of two fronts satisfies $\HH^p(\mathcal N\cap\St_k)=0$ for every $k$.
+\item[(f)] For almost every ray the starting point lies on no $\St_k$, and before its end the ray does not cross a slice at an event that lies on another slice or on another front.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\Psi_i(y,\lambda,r)$ be the point $F(y,\lambda)$ for the surface $\Phi_r(G_i)$. At a regular point $\Psi_i$ is a local diffeomorphism between $(p+2)$-dimensional spaces. The derivatives in $y$ and $\lambda$ span the null hyperplane orthogonal to $\xi$, since there is no focal point. The number $g(\xi,\partial_r\Psi_i)$ is constant along the ray, by the computation in the proof of Lemma~\ref{lem:front}(e). At the start it is $z\,g(\xi,\partial_t)\ne0$. So $\partial_r\Psi_i$ is not in the hyperplane.
+
+(a) When $r_i$ varies, the starting point moves on a timelike line and meets the achronal set $\partial I^\pm(\Gt_j)$ at most once. Use Fubini's theorem.
+
+(b) Consider the set $\mathcal Z_j$ of pairs $(q,r_j)$ where $q$ is a non-regular point for $\Phi_{r_j}(G_j)$. As in Lemma~\ref{lem:front}(c), it is the image of a null set in the $(p+2)$-dimensional space of $(y,\lambda,r_j)$ under a locally Lipschitz map, so $\HH^{p+2}(\mathcal Z_j)=0$. The map $(y,\lambda,r_i,r_j)\mapsto(\Psi_i(y,\lambda,r_i),r_j)$ is a local diffeomorphism between spaces of dimension $p+3$. So the preimage of $\mathcal Z_j$ has $\HH^{p+2}$-measure zero. Its projection to $(y,r_i,r_j)$, a space of dimension $p+2$, is a null set. By Fubini's theorem, for almost all $(r_i,r_j)$ only a null set of starting points $y$ is bad.
+
+(c), (d) Locally the inverse of $\Psi_i$ gives a smooth function $\hat r_i$ of the event, the value of the shift, and $d\hat r_i$ is nonzero and null. The regular front for the shift $r_i$ is $\{\hat r_i=r_i\}$. By Sard's theorem, applied to $(\hat r_i,\hat r_j)$ and to $(\hat r_i,\hat r_j,\hat r_l)$ on countably many charts, almost all shifts are regular values. Then the differentials are independent where fronts meet. So the null normals of two fronts are not parallel, they span a Lorentzian plane, and the intersection is spacelike of dimension $p$. Three fronts meet in dimension $p-1$ or not at all, and the rays through such points start on a null set.
+
+(e) By (c) and Lemma~\ref{lem:front}(c), $\HH^{p+1}(\mathcal N)=0$. On $\mathcal B\cap\{z\ge z_1\}$ the slice $\St_k$ is the level $\rho_k$ of the Lipschitz function $(t-\varphi(u_k(x)))/z(x)$. By Eilenberg's inequality \cite[2.10.25]{Federer}, almost every level of a Lipschitz function meets a set of $\HH^{p+1}$-measure zero in a set of $\HH^p$-measure zero.
+
+(f) For the starting points argue as in (a). Before its end a ray crosses $\St_k$ at most once, and the map from starting points to these crossing points is locally bi-Lipschitz (Section~\ref{sec:trial}). So by (e) almost no ray crosses $\St_k$ before its end on another front. (A ray may well end on $\St_k$. This is not a crossing, and it does not matter below.) To exclude two slices choose the $\rho_k$ one after the other, and add to $\mathcal N$ the sections of the fronts by the earlier slices. These have finite $\HH^p$-measure (Section~\ref{sec:trial}), so their $\HH^{p+1}$-measure is zero.
+\end{proof}
+
+\subsection{Trial regions}\label{sec:trial}
+
+Fix generic shifts. For $k\in\{0,\dots,m-1,*\}$ let $\Gamma_k$ be the part of $\St_k$ that lies on a front $\partial I^\pm(\Gt_i)$ for some $i$. It is compact and contained in $\{z\ge z_1\}$. Let $T_k\subset\XX$ be the set of all $x$ for which the event of $\St_k$ above $x$ is not in $\Gamma_k$ and $W_k=1$ there. Write $D_*=U$, and $|\partial T_k|$ for the area on $\St_k$.
+
+\begin{lemma}\label{lem:trial}
+$T_k\in\VV(D_k)$, and
+\begin{equation}\label{eq:per}
+|\partial T_k|=\sum_{(i,b,s)}\int|\Delta W_k|\,dA ,
+\end{equation}
+where the integral is over the points of the sheet $(i,b,s)$ on $\St_k$, and $\Delta W_k$ is the jump of $W_k$ when $a_i$ changes from $b$ to $s$.
+\end{lemma}
+\begin{proof}
+Along a ray $t-\ut_k(x)$ changes monotonically near $\St_k$ at a rate bounded below (Lemma~\ref{lem:tilt}). So before its end a ray crosses $\St_k$ at most once, and the parameter $L(y)<c(y)$ of the crossing is a locally Lipschitz function of $y$. The map $y\mapsto F(y,L(y))$ is then locally bi-Lipschitz, because $F$ is a local parametrization of the front. By Lemma~\ref{lem:front}(e) the regular part of $\Gamma_k$ has area at most $4e^{\eta_\delta\Lambda}\sum_i|\Gt_i|$. On a strictly spacelike slice in $\{z\ge z_1\}$ the area in $g$ and $\HH^p$ are comparable. With Lemma~\ref{lem:generic}(e), $\HH^p(\Gamma_k)<\infty$.
+
+Off $\Gamma_k$ all letters are locally constant on $\St_k$. For the signs this is clear. An event outside $J^\pm(\Gt_i)$ does not lie vertically above or below $\Gt_i$, so its side is locally constant. So the boundary of $T_k$ in the interior of $\XX$ lies in the projection of $\Gamma_k$, which has finite $\HH^p$-measure. A set with this property has finite perimeter \cite[4.5.11]{Federer}. Near the ends $T_k$ has the right values by Lemma~\ref{lem:ends}.
+
+By Lemma~\ref{lem:generic}(e), $\HH^p$-almost every point of $\Gamma_k$ is a regular point of exactly one front. There the front is a graph $t=f(x)$ with $f$ smooth and $N|df|=1$, while $\ut_k$ has slope strictly less. In the direction of steepest ascent of $f$ the function $f-\ut_k$ is strictly increasing, at a rate bounded below. So its zero set is a Lipschitz hypersurface of $\XX$ that separates the side $a_i=b$ from the side $a_i=s$. If $W_k$ has the same value on both sides, the point does not belong to the reduced boundary of $T_k$. If not, $T_k$ coincides locally, up to a null set, with one side, and the hypersurface is its reduced boundary up to an $\HH^p$-null set. Its lift to $\St_k$ is the section of the front, with the same tangent planes almost everywhere.
+\end{proof}
+
+\subsection{Adding up}\label{sec:sum}
+
+Follow a ray $(i,b,s)$ from its start at $y$ to its end at $c(y)$. By Lemma~\ref{lem:generic} almost every ray has only these encounters before its end: crossings with one slice, and transverse crossings with one regular front of another surface. A ray crosses each slice at most once, and each front $\partial I^\pm(\Gt_j)$ at most once, so there are at most $2(m-1)+(m+1)$ encounters. Between them the letters of the other surfaces and the positions of the slices do not change, so the weight $w$ is constant. For an encounter at the event $q$ let $w_q^-$ and $w_q^+$ be the weights before and after, and $J_q$ the value of $J$. Integrating $(wJ)'$ between the encounters gives
+\begin{equation}\label{eq:ray}
+w(0)=\lim_{\lambda\to c(y)}w J\;+\int_0^{c(y)}w\,(-J')\,d\lambda+\sum_qJ_q\,(w_q^--w_q^+).
+\end{equation}
+The first term on the right is not negative. The second is at least $-(e^{\eta_\delta\Lambda}-1)$. Integrate over $\Gt_i$ and sum over the four rays of each point and over $i$. By Lemma~\ref{lem:launch},
+\begin{equation}\label{eq:sum}
+\sum_{(i,b,s)}\int_{\Gt_i}\sum_qJ_q\,(w_q^--w_q^+)\,dA\ \le\ \bigl[1+4(e^{\eta_\delta\Lambda}-1)\bigr]\sum_i|\Gt_i| .
+\end{equation}
+Now collect the left side by the kind of encounter.
+
+\emph{Slices.} By Lemma~\ref{lem:pay} the weight drops by $|\Delta W_k|$ at $\St_k$. By Lemma~\ref{lem:front}(e), $J_q\,dA$ is the area element of the section of the front. So by \eqref{eq:per} the slices contribute $\sum_k|\partial T_k|$.
+
+\emph{Crossings.} Let $P$ be an intersection of the sheets $(i,b,s)$ and $(j,b',s')$ inside $\mathcal B$. Each point of $P$ lies on one ray of each family, before the end of both. The rays project $P$ locally diffeomorphically to $\Gt_i$ and to $\Gt_j$, and $dA_P=J_i\,dA_i=J_j\,dA_j$. So the two families together contribute the integral over $P$ of the drop of the sum of the two weights, which is not negative by Lemma~\ref{lem:cross}.
+
+Hence
+\begin{equation}\label{eq:trialsum}
+\sum_k|\partial T_k|\ \le\ \bigl[1+4(e^{\eta_\delta\Lambda}-1)\bigr]\sum_i|\Gt_i| .
+\end{equation}
+
+\subsection{End of the proof}
+
+By Lemma~\ref{lem:trial}, $\mu(D_k,\St_k)\le|\partial T_k|$. With Lemma~\ref{lem:tilt},
+\[
+(1-C_0\delta)^{p/2}\Bigl[\mu(U,\Sl_*)+\sum_i\mu(D_i,\Sl_i)\Bigr]\le\bigl[1+4(e^{\eta_\delta\Lambda}-1)\bigr]\sum_i|\Gt_i| .
+\]
+Let $\delta\to0$. Then $\eta_\delta\to0$ and $|\Gt_i|\to|G_i|$, while $C_0$ and $\Lambda$ are fixed. This is \eqref{eq:area}. The slices and the surfaces in \eqref{eq:area} are independent of each other, so we may take the supremum over each slice and the infimum over each $G_i$. \qed
+
+\subsection{A numerical test of the construction}\label{sec:sphere}
+
+The program \texttt{code/check\_sphere.py} runs the construction on two explicit spacetimes, time $\times$ the round two-sphere and time $\times$ the round three-sphere, where rays, areas and focal points are known in closed form. Six marked points play the role of the ends. The $G_i$ are five great spheres at five different times, and the six slices are random and wavy. The program follows 120,000 rays through all slices and fronts and reads the weights from the table in Section~\ref{sec:letters}. At every starting point the four weights add up to 1. At each of about 360,000 encounters with a slice the weight drops by the jump of the output, and at each of about 480,000 crossings the sum of the two weights does not grow (80 encounters too close to another one were left out). In twelve arrangements the six trial boundaries used between 73 and 99.5 percent of the total area of the $G_i$. The rest was lost at crossings and by focusing, and it goes to zero with the time differences. If the word ``odd'' is dropped from the rule, the weights no longer cover the jumps, and in eight of the twelve arrangements the trial boundaries need more area than there is.
+
+%=====================================================================
+\section{When the maximin value is the entropy}\label{sec:maximin}
+
+Theorem~\ref{thm:main} with $m=3$ and $(D_0,D_1,D_2)=(U,\emptyset,\emptyset)$ gives $2M(U)\le2S(U)$. So $M(R)\le S(R)$ always, and (A4) asks only for the opposite bound: for every $\varepsilon>0$ some slice on which every surface that separates $R$ from $R^c$ has area at least $S(R)-\varepsilon$.
+
+\emph{What is known.} Wall considers all slices through the edge of a region. The maximin surface is then the extremal surface of least area, if the null energy condition and a generic condition hold and a stable maximin surface exists \cite[Thm.~15]{Wall}. The same paper shows that maximin surfaces exist without horizons and with singularities of Kasner type. Marolf, Wall and Wang use slices through one fixed boundary slice, as we do. They find the same result under similar conditions if the maximin surface lies in a smooth region of the bulk, and they extend the existence result to generic charged and rotating black holes \cite[Sec.~2]{MWW}. Both papers assume stability in general. We have not found the case that we need, a region without an edge in a wormhole with many ends, spelled out in either of them. Also, they minimize over surfaces and we over sets of finite perimeter. We expect that their arguments carry over, but we do not prove this.
+
+So (A4) remains an assumption. It is an input of the same type as the one behind Wall's proofs of strong subadditivity and monogamy, which need in addition a common slice for several regions. For a general time-dependent wormhole with six or more ends (A4) is not known, and we have no time-dependent example in which we can show it. Without further assumptions (A4) is known if $\CC$ lies on a moment of time symmetry and the least-area surfaces on that slice are smooth, for example for $p\le6$, because they are then extremal in spacetime. In that case \eqref{eq:cyclic} is the static inequality.
+
+\emph{Where it fails.} If a piece of the spacetime is missing, (A4) can fail, and the inequalities \eqref{eq:cyclic} can fail with it. Take a wormhole of three-dimensional vacuum gravity with four ends $A,B,C,O$ and a moment of time symmetry. Let the slice of symmetry have the symmetry of a tetrahedron, and let the four horizons have length 8. The shortest closed geodesics that separate two ends from the other two have length 10.94. (For horizons of length $L_1$ and such geodesics of length $L_2$, the numbers $\omega_i=2\cosh(L_i/2)$ obey $\omega_2^3=3\omega_2^2+6\omega_1^2\omega_2+\omega_1^4+4\omega_1^2-4$.) So $S(AB)+S(BC)+S(CA)=32.81$ and $S(A)+S(B)+S(C)+S(ABC)=32$, in agreement with monogamy. Now keep only the part of the spacetime above a spacelike surface that passes just above one point of the horizon of $A$ and lies below the moment of symmetry away from this point. What is left still satisfies (A1)--(A3), but the horizon of $A$ is no longer in it. $S(A)$ jumps to $8+10.94=18.94$, since the next extremal curve for $A$ consists of another horizon and one of the geodesics that separate two ends from two, while $M(A)$ cannot grow, because every slice that is left was a slice before. The smaller side is now $42.94$, and monogamy fails. In the same way the five-region inequality \eqref{eq:five} fails for six ends with the symmetry of a cube, with $A$ on one face and $B,C,D,E$ around it, and horizons of length 24, when the geodesic for $AB$ is cut: the larger side is $204.06$ and the smaller one $216.04$. The program \texttt{code/check\_cut.py} computes both examples. Theorem~\ref{thm:main} stays true in these spacetimes. So (A4) cannot be dropped. It contains the statement that the best slices do not run into a place where the spacetime ends, such as a cut or a singularity.
+
+%=====================================================================
+\section{What the method does not prove}\label{sec:control}
+
+A method that proved too much would be worthless. Two inequalities hold in every static state,
+\begin{align}
+&\begin{aligned}\label{eq:canli}
+S(ABE)&+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\
+&\ge S(ABDE)+S(ACDE)+S(BCE)+S(AE)+S(DE),
+\end{aligned}\\[4pt]
+&\begin{aligned}\label{eq:eight}
+S(ABC)&+S(ABD)+S(ABE)+S(ACD)+S(ACE)+S(BC)+S(DE)\\
+&\ge S(AB)+S(AC)+S(B)+S(C)+S(D)+S(E)\\
+&\quad+S(ADE)+S(ABCD)+S(ABCE),
+\end{aligned}
+\end{align}
+and according to preprints of Canli they fail for regions at different times in empty AdS$_4$ \cite{CanliBreak,CanliMap}; for the first see also \cite{RootBreak}. The second is number 8 in the list of \cite[Table~1]{HC}. The regions in question share edges, so this does not contradict a proof for whole boundaries. But the rule of Section~\ref{sec:rule} sees only the letters around an event and knows nothing about edges. So we ask whether \eqref{eq:canli} or \eqref{eq:eight} has a rule of the same kind.
+
+\begin{definition}\label{def:local}
+Let $\sum_iS(X_i)\ge\sum_kS(Y_k)$ be an inequality, and let each term $Y_k$ be read on a given slice, where several terms may share a slice. A \emph{local rule} with constant $\kappa$ consists of
+\begin{itemize}
+\item functions $W_k$ with values in $[0,1]$ on the words in $0,1,+,-$, with one letter for each $X_i$, such that at each end $W_k$ is 1 if the end lies in $Y_k$ and 0 if not;
+\item a number $w\ge0$ for each ray $(i,b,s)$ that depends on the letters of the other surfaces and on which slices lie above the event, but not on the past of the ray.
+\end{itemize}
+The four rays from a point have total weight at most $\kappa$. When a ray crosses a slice, its weight drops by at least the sum of $|\Delta W_k|$ over the terms read on this slice. When two rays cross, the sum of their weights does not grow. These conditions hold for all words and all positions of the slices.
+\end{definition}
+
+Section~\ref{sec:proof} applies to every local rule with $\kappa=1$. (If $W_k$ takes values between 0 and 1, use the trial regions $\{W_k>\tau\}$ and average over $\tau$.) It gives $\sum_k\mu(Y_k,\Sl_{(k)})\le\sum_i|G_i|$ for all choices of the slices, where $\Sl_{(k)}$ is the slice on which $Y_k$ is read. If every term has its own slice, we can take the supremum over each slice separately. So a local rule with $\kappa=1$ \emph{and a separate slice for every term} proves the inequality for whole boundaries, under (A4) for the $Y_k$. If several terms share a slice, only the largest value of the sum of their least areas on one slice is bounded. This can be smaller than the sum of their maximin values, and the rule alone proves nothing about entropies. Section~\ref{sec:rule} gives a local rule with $\kappa=1$ for the cyclic inequalities, with every term on its own slice.
+
+If all terms are read on one common slice $\Sl$, every inequality with a contraction map \cite{BNOSSW} has a local rule with $\kappa=1$: give the two rays with $b=1$ the weight $\tr{\Sl\text{ is ahead}}$ and the two with $b=0$ the weight 0, and apply the contraction map with every sign read as 0. This is the known argument with Wall's projection to one slice. It proves the inequality only if one slice has least areas close to the maximin values for all terms at once, and in general there is no such slice \cite{MS}. The question is what happens on separate slices.
+
+\begin{proposition}\label{prop:none}
+(i) If $S(BCE)$ is read on one slice and the other terms of the smaller side of \eqref{eq:canli} on another, every local rule for \eqref{eq:canli} has $\kappa\ge\frac76$. (ii) If $S(ADE)$ is read on one slice and the other terms of the smaller side of \eqref{eq:eight} on another, every local rule for \eqref{eq:eight} has $\kappa\ge\frac98$.
+\end{proposition}
+\begin{proof}
+The conditions on a local rule are linear in $\kappa$, the weights and the values of the $W_k$. The file \texttt{code/false\_inequality\_certificates.json} lists 320 of them for (i) and 356 for (ii), with positive integer multipliers. In the weighted sum every weight appears with the sign that lets us drop it, because $w\ge0$. With $0\le W_k\le1$ and the values at the ends the sum gives the bounds. The program \texttt{code/check\_false\_inequality.py} builds each condition from Definition~\ref{def:local} and adds them up in integer arithmetic. We found the multipliers by linear programming.
+\end{proof}
+
+The program also confirms three related facts. Both inequalities have contraction maps, so they hold in every static state. The rule of Section~\ref{sec:rule}, for five regions with $AB$ and $ABCDE$ on one slice and the other terms on another, meets all conditions with $\kappa=1$. And the certificates use only words that respect the nesting of entanglement wedges: if $X_i\subset X_j$, the wedge of $X_i$ lies in that of $X_j$, and some pairs of letters cannot occur. So it would not help to ask for the conditions only on the words that nesting allows.
+
+The bounds also hold if the other terms are spread over more slices, because a local rule for the finer choice is one for the coarser choice.
+
+%=====================================================================
+\section{Relation to earlier work}\label{sec:others}
+
+\emph{Static states.} The cyclic inequalities and their static proof are due to Bao, Nezami, Ooguri, Stoica, Sully and Walter \cite{BNOSSW}. On words without signs our outputs are their contraction map \cite[App.~B]{BNOSSW}, read in the opposite direction.
+
+\emph{Light rays and separate slices.} Wall introduced maximin surfaces, moved extremal surfaces to a slice along light rays, and proved strong subadditivity and monogamy \cite{Wall}. Rota and Weinberg showed that this method, with one slice for all terms of the smaller side, gives nothing new for five regions \cite{RW}. Bousso and Kaya proved monogamy for generalized entanglement wedges with a separate slice for each region \cite{BK}. They follow areas along null geodesics, and where two of them meet, half of the area is charged to each. Mishra and Senthilkumar use a separate maximin slice for each term of the smaller side and follow areas along light rays, as we do \cite[Lemma~E]{MS}. Their lemma needs that along each ray the letters of the other surfaces are the same on all slices. Our weights remove this condition for the odd cyclic family.
+
+\emph{Any dimension, time-dependent.} Bao and Mezei argued that the static inequalities hold for large regions at late times in spacetimes with collapsing black branes, at leading order \cite{BM}. Mishra and Senthilkumar prove all static inequalities near a moment of time symmetry, for small regions, and for parallel strips, under assumptions on regularity and on maximin surfaces \cite{MS}. They also prove them for the case that the surfaces of the smaller side are pairwise disjoint or equal and have no causal contact, assuming a common maximin slice for such surfaces \cite[Theorem~C]{MS}. Graph models that would give all static inequalities exist if certain time-sheets cooperate \cite{GGHHminimax} or if every pair of extremal surfaces has an exposed region \cite{Zhao}. Zhao's weights also come from projections along light rays.
+
+\emph{Three bulk dimensions.} Here more is known. In vacuum there are the results of Czech and Dong \cite{CD} for simply connected bulks, of Grado-White, Grimaldi, Headrick and Hubeny \cite{GGHHtest} for a wormhole with two boundaries, and of Mishra and Senthilkumar \cite{MS} for all static inequalities and any topology. Canli has a second proof of the last result \cite{CanliGraph}. For five intervals on one boundary circle of a rotating wormhole with three boundaries Chen has posted a proof in Lean \cite{Chen}, which we have not checked. With matter, Mishra and Senthilkumar posted all static inequalities for whole boundaries on November 28, 2026, under assumptions of maximin type \cite[Theorem~3$'$-NEC]{MS}, and Canli has them under similar assumptions \cite{CanliGraph}. So in three dimensions these authors were first, and Corollary~\ref{cor:hrt} differs from their results only in what is assumed.
+
+\emph{Canli's work in four and more dimensions.} Canli reported the failure of \eqref{eq:canli} \cite{CanliBreak} and determined which inequalities fail in the same way near a null plane \cite{CanliMap}. The cyclic ones do not. For wedges of a disc in empty AdS$_4$ Canli proves the cyclic inequalities under explicit conditions on the angles and the slopes in time, for five equal wedges for slopes up to 0.90 \cite{CanliWedges}. The same is shown for small wedges of this kind in general states, where the size that is small enough is not known explicitly \cite{CanliSmall}, and in further cases under hypotheses on the surfaces or in bulks with rotation and mirror symmetry \cite{CanliMap,CanliPolygon,CanliWedges}. A violation of \eqref{eq:five} would need a causally connected group of surfaces with parts of all five \cite{CanliClusters}. Whether \eqref{eq:five} holds for general regions in four and more dimensions is left open there.
+
+We have found no earlier proof of \eqref{eq:five} for time-dependent bulks of four or more dimensions without a symmetry, a small parameter, or a limit of large regions and late times. Ours is for whole boundaries and assumes (A4). We searched OpenAlex and the web on December 25 and 26, 2026, and the public repositories of these authors on the evening of December 26.
+
+%=====================================================================
+\section{Discussion}
+
+Our argument rests on three things. The first is focusing: light rays that leave an extremal surface at right angles never gain area. The second is the crossing lemma, Lemma~\ref{lem:cross}. It is the place where separate slices could have led to double counting, and for \eqref{eq:canli} and \eqref{eq:eight} no weights without memory meet all the conditions once the term named in Proposition~\ref{prop:none} has its own slice. The third, for entropies, is the maximin formula (A4) for the regions on the smaller side. The first two are used for areas and need no assumption on the existence of maximin surfaces.
+
+The result covers classical bulks, at leading order in Newton's constant, and regions made of whole boundary components. Assumption (A2) needs a compact space, so planar black branes, for example, are not covered.
+
+Open questions:
+\begin{enumerate}
+\item Do the inequalities hold for regions that share an edge? For wedges of a disc in empty AdS$_4$ Canli proves the cyclic ones if the edges are not too steep in time \cite{CanliWedges}. In our approach the rule of Section~\ref{sec:rule} does not change. One has to show that no ray of weight 1 escapes near an edge or a corner. Along smooth edges in empty AdS$_4$ we expect this, because all extremal surfaces with the same edge agree there up to terms of order $z^3$. Corners need a separate argument.
+\item Does (A4) hold in every spacetime that obeys (A1)--(A3) and cannot be extended? If not, can the cyclic inequality fail there?
+\item Which other static inequalities have a local rule with $\kappa=1$ on separate slices? Is there one that has no local rule and still holds for all time-dependent states?
+\item With general quantum corrections the static inequalities fail, but they hold if the entropies of the bulk fields obey them \cite{AHR}. Does the rule survive in that setting, with quantum focusing in place of (A3)?
+\end{enumerate}
+
+\paragraph{Acknowledgments.} I thank Xin-Xiang Ju for pointing me to the question whether static and time-dependent holographic entropies obey the same inequalities, and for sharing his intuition about it.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{RT} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, \href{https://arxiv.org/abs/hep-th/0603001}{arXiv:hep-th/0603001}.
+\bibitem{HHM} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, \ax{1107.2940}.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, \ax{1505.07839}.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani and T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, \ax{0705.0016}.
+\bibitem{Wall} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, \ax{1211.3494}.
+\bibitem{GH} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities \& typical states, \ax{2610.33905} (2026).
+\bibitem{CanliBreak} A.~Canli, Holographic entropies of regions near a null plane violate a static entropy inequality, preprint, version 1.2, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}{github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.
+\bibitem{RootBreak} E.~Root, HRT breaks an RT inequality in AdS$_4$, version 9, December 2026, \href{https://github.com/eli-root/rt-hrt-4d-counterexample}{github.com/eli-root/rt-hrt-4d-counterexample}.
+\bibitem{RW} M.~Rota and S.~J.~Weinberg, New constraints for holographic entropy from maximin: a no-go theorem, Phys.\ Rev.\ D 97 (2018) 086013, \ax{1712.10004}.
+\bibitem{MS} A.~Mishra and A.~Senthilkumar, Time dependence does not enlarge the holographic entropy cone in three-dimensional vacuum gravity, draft of November 28, 2026, and research notes of the same date, \href{https://github.com/anshM123/MAJOR}{github.com/anshM123/MAJOR}. Lemma~E and Theorem~C are in \texttt{cone3d\_maximin/CONE3D\_MAXIMIN.md}, Theorem~3$'$-NEC is in \texttt{nonvacuum/NONVACUUM.md}.
+\bibitem{HHLR} M.~Headrick, V.~E.~Hubeny, A.~Lawrence and M.~Rangamani, Causality \& holographic entanglement entropy, JHEP 12 (2014) 162, \ax{1408.6300}.
+\bibitem{AFS} L.~Ak\'e Hau, J.~L.~Flores and M.~S\'anchez, Structure of globally hyperbolic spacetimes-with-timelike-boundary, Rev.\ Mat.\ Iberoam.\ 37 (2021) 45, \ax{1808.04412}.
+\bibitem{ONeill} B.~O'Neill, Semi-Riemannian geometry with applications to relativity, Academic Press, 1983.
+\bibitem{Federer} H.~Federer, Geometric measure theory, Springer, 1969.
+\bibitem{MWW} D.~Marolf, A.~C.~Wall and Z.~Wang, Restricted maximin surfaces and HRT in generic black hole spacetimes, JHEP 05 (2019) 127, \ax{1901.03879}.
+\bibitem{CanliMap} A.~Canli, Which static entropy inequalities fail for holographic entropies near a null plane?, preprint, version 1.4, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-inequality-map}{github.com/arhancanli/quantavane-hrt-inequality-map}.
+\bibitem{HC} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, Phys.\ Rev.\ D 100 (2019) 026004, \ax{1903.09148}.
+\bibitem{BK} R.~Bousso and S.~Kaya, Geometric quantum states beyond the AdS/CFT correspondence, Phys.\ Rev.\ D 110 (2024) 066017, \ax{2404.11644}.
+\bibitem{BM} N.~Bao and M.~Mezei, On the entropy cone for large regions at late times, \ax{1811.00019} (2018).
+\bibitem{GGHHminimax} B.~Grado-White, G.~Grimaldi, M.~Headrick and V.~E.~Hubeny, Minimax surfaces and the holographic entropy cone, JHEP 05 (2025) 104, \ax{2502.09894}.
+\bibitem{Zhao} B.~Zhao, Graph models for covariant holographic entropy I, \ax{2602.04888}v2 (2026).
+\bibitem{CD} B.~Czech and X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, \ax{1905.03787}.
+\bibitem{GGHHtest} B.~Grado-White, G.~Grimaldi, M.~Headrick and V.~E.~Hubeny, Testing holographic entropy inequalities in 2+1 dimensions, JHEP 01 (2025) 065, \ax{2407.07165}.
+\bibitem{CanliGraph} A.~Canli, A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes: a second proof, preprint, version 1.3, December 2026, \href{https://github.com/arhancanli/quantavane-covariant-entropy-graphs}{github.com/arhancanli/quantavane-covariant-entropy-graphs}.
+\bibitem{Chen} T.~Chen, Lean 4 proof of the registered five-region cyclic HRT inequality for rotating (3,0) three-boundary AdS$_3$ wormholes, submission to problem PC-38 of Physics Commons, December 24, 2026, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6776}{github.com/OpenRSI-Foundation/physics-commons/issues/6776}.
+\bibitem{CanliWedges} A.~Canli, The cyclic entropy inequality for five wedges of a disc at different times, preprint, version 4.0, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-five-wedges}{github.com/arhancanli/quantavane-hrt-five-wedges}.
+\bibitem{CanliPolygon} A.~Canli, Cyclic holographic entropy inequalities in time-dependent states with the symmetry of a regular polygon, preprint, version 2.0, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-polygon-symmetry}{github.com/arhancanli/quantavane-hrt-polygon-symmetry}.
+\bibitem{CanliSmall} A.~Canli, The cyclic entropy inequality for small wedges at different times in general holographic states, preprint, version 1.0, December 2026, \href{https://github.com/arhancanli/quantavane-entropy-inequality-small-regions}{github.com/arhancanli/quantavane-entropy-inequality-small-regions}.
+\bibitem{CanliClusters} A.~Canli, Where holographic entropy inequalities can fail: six kinds of regions around one causally connected group of surfaces, preprint, version 1.0, December 2026, \href{https://github.com/arhancanli/quantavane-entropy-inequality-clusters}{github.com/arhancanli/quantavane-entropy-inequality-clusters}.
+\bibitem{AHR} C.~Akers, S.~Hern\'andez-Cuenca and P.~Rath, Quantum extremal surfaces and the holographic entropy cone, JHEP 11 (2021) 177, \ax{2108.07280}.
+\end{thebibliography}
+\noindent{\small The repositories of Canli and of Mishra and Senthilkumar were last checked on December 26, 2026, at 22:10 UTC, the others on December 25, 2026, at 22:25 UTC.}
+
+\end{document}
