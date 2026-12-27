@@ -1,0 +1,7 @@
+monogamy m=3 sin slope .9 raw Q [1.74983324 1.74918903]
+monogamy m=3 cos slope .9 raw Q [1.89954085 1.89851759]
+monogamy m=3 twist+bump slope .8 raw Q [1.79715939 1.79632472]
+honest: raw Q [1.7574611] stationarity 1.3e-14
+planted time bump 0.1: raw Q [1.43280033] stationarity 1.0e-01
+planted time bump 0.3: raw Q [-1.30890339] stationarity 3.0e-01
+planted time bump 0.5: raw Q [-8.39261172] stationarity solver: not spacelike

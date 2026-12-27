@@ -1,0 +1,68 @@
+flat pair 1.0007 triple 0.9999 disc 0.9998
+sin wave 0.5 pair 0.5684 disc 0.9005
+sin wave 0.8 pair 0.3627 disc 0.8407
+sin wave 0.95 pair 0.2255 disc 0.8108
+cos wave 0.5 pair 0.6493 disc 1.0010
+cos wave 0.8 pair 0.3846 disc 1.0018
+cos wave 0.95 pair 0.1275 disc 0.9107
+0 pair 0.0281 disc 0.9870 covered
+1 pair 0.1703 disc 0.9998 covered
+2 pair 0.1919 disc 0.9998 covered
+3 pair 0.1527 disc 0.9998 covered
+4 pair 0.0030 disc 0.9998 covered
+5 pair 0.0630 disc 0.9998 covered
+6 pair 0.1455 disc 0.9988 covered
+7 pair 0.1072 disc 0.9998 covered
+8 pair 0.5119 disc 0.9971 covered
+9 pair 0.2264 disc 0.9888 covered
+10 pair 0.0162 disc 0.9754 covered
+11 pair 0.2360 disc 0.9446 covered
+12 pair 1.0008 disc 0.9998 covered
+13 pair 0.0851 disc 0.9998 covered
+14 pair 0.0384 disc 0.9281 covered
+15 pair 0.0540 disc 0.9998 covered
+16 pair 0.2562 disc 0.9794 covered
+17 pair 0.5436 disc 0.9996 covered
+18 pair 0.8706 disc 0.9911 covered
+19 pair 0.0971 disc 0.9929 covered
+20 pair 0.0338 disc 0.9775 covered
+21 pair 0.0653 disc 0.9982 covered
+22 pair 0.0648 disc 0.9998 covered
+23 pair 0.5615 disc 0.9650 covered
+24 pair 0.3107 disc 0.9998 covered
+25 pair -0.0000 disc 0.9998 -
+26 pair 0.0922 disc 0.9998 covered
+27 pair 0.0971 disc 0.9959 covered
+28 pair -0.0000 disc 0.9964 -
+29 pair 0.0703 disc 0.9998 covered
+30 pair -0.0000 disc 1.0004 -
+31 pair 0.2845 disc 0.9815 covered
+32 pair 0.1537 disc 0.9123 covered
+33 pair 0.2122 disc 0.9121 covered
+34 pair 0.0300 disc 0.9983 covered
+35 pair 0.5625 disc 0.9865 covered
+36 pair 0.7230 disc 0.9998 covered
+37 pair 0.5150 disc 0.9976 covered
+38 pair 0.3130 disc 0.9624 covered
+39 pair 0.1465 disc 0.9984 covered
+40 pair 0.1194 disc 0.9934 covered
+41 pair 0.0814 disc 0.9931 covered
+42 pair 0.1403 disc 0.9999 covered
+43 pair 0.0068 disc 0.9934 covered
+44 pair -0.0000 disc 0.9509 -
+45 pair 0.0857 disc 0.9692 covered
+46 pair 0.0363 disc 0.9997 covered
+47 pair 0.0765 disc 0.9994 covered
+48 pair 0.6980 disc 0.9870 covered
+49 pair 0.1984 disc 0.9998 covered
+50 pair 0.0045 disc 0.9995 covered
+51 pair 0.0787 disc 0.9998 covered
+52 pair 0.0233 disc 0.8142 covered
+53 pair 0.1744 disc 0.9840 covered
+54 pair 0.0988 disc 0.9647 covered
+55 pair 0.0472 disc 0.9844 covered
+56 pair 0.1897 disc 0.9668 covered
+57 pair 0.4756 disc 0.9998 covered
+58 pair 0.7907 disc 0.9759 covered
+59 pair 0.2289 disc 0.8995 covered
+covered 56 of 60

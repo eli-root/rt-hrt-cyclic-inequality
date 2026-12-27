@@ -1,0 +1,1021 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,array,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Cyclic holographic entropy inequalities for adjoining regions at different times in empty AdS4},pdfauthor={Eli Root}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\MB}{\overline{\mathcal M}}
+\newcommand{\bM}{\partial\mathcal M}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\WW}{\Lambda}
+\newcommand{\HS}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Sl}{\Sigma}
+\newcommand{\gb}{\bar g}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\II}{\mathrm{I\!I}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\tr}[1]{[\,#1\,]}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Cyclic holographic entropy inequalities for adjoining regions\\ at different times in empty AdS$_4$}
+\author{Eli Root\\ \normalsize Independent researcher}
+\date{December 26, 2026 \quad (version 9)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We prove that holographic (HRT) entropies in empty AdS$_4$ obey the odd cyclic inequalities, including the one for five regions, for adjoining pieces of a smooth boundary slice that need not be at one time. The conditions are that every region in the inequality is star-shaped in spacetime, up to a conformal map, and that at most two pieces meet at any point of the outer edge. We do not assume that the extremal surfaces exist. We show that each such region bounds exactly one, and we control it at edges and corners. The cuts may bend, with slopes in time that need not be small. For five equal wedges of a disc with straight cuts every slope up to 0.27 is allowed. Light rays carry the areas of the larger side of the inequality to separate time slices, and a counting rule makes sure that no area is used twice.
+\end{abstract}
+
+\noindent{\small AI systems (Claude, by Anthropic, and Codex and ChatGPT, by OpenAI) found, wrote and checked the proof under the author's direction. No human expert has checked it yet.}
+
+%=====================================================================
+\section{Introduction}
+
+In a static holographic state the entropy of a boundary region is the area of a minimal surface on one time slice \cite{RT}. Such entropies obey linear inequalities that do not hold for general quantum states. The first is the monogamy of mutual information \cite{HHM}. The simplest further one \cite{BNOSSW}, for five regions $A_1,\dots,A_5$, is cyclic:
+\begin{equation}\label{eq:five}
+\begin{split}
+S(A_1A_2A_3)&+S(A_2A_3A_4)+S(A_3A_4A_5)+S(A_4A_5A_1)+S(A_5A_1A_2)\\
+\ge\ S(A_1A_2)&+S(A_2A_3)+S(A_3A_4)+S(A_4A_5)+S(A_5A_1)+S(A_1A_2A_3A_4A_5).
+\end{split}
+\end{equation}
+We call the left side the larger side and the right side the smaller side. In a time-dependent state, or for regions at different times, the entropy is the area of an extremal surface \cite{HRT}. Strong subadditivity and monogamy survive this change \cite{Wall}. Whether the further inequalities do is an open problem \cite{GH}. According to a preprint of Canli not all of them survive: one fails in empty AdS$_4$ for regions near a null plane \cite{CanliBreak}. We found the same failure independently \cite{RootBreak}.
+
+We prove \eqref{eq:five}, and the cyclic inequality for every odd number of regions, for adjoining regions of a smooth boundary slice in empty AdS$_4$, if every region that occurs in the inequality is star-shaped in spacetime and at most two of the adjoining regions meet at any point of the outer edge. The slice need not be at one time. Star-shaped means that from some point of the region each direction meets its edge once, and that the cone over the edge is spacelike. Each region may first be mapped by its own conformal map. An example is a disc that is cut into five wedges along curves, where every point of the cuts has its own time.
+
+For wedges with straight cuts, and with the circle at one time, Canli has proved \eqref{eq:five} with strict sign for slopes in time up to 0.90 \cite[Thm.~Q]{CanliWedges}, and for small slopes also for bent cuts \cite{CanliMap}. Small changes of the edges are allowed, too \cite{CanliSmall}. Our result does not need that the cuts are nearly straight, the circle nearly at one time or the slopes small. It does need that cuts that meet at a point leave it in directions that lie in one spacelike plane, as they do on a smooth slice, and Canli's does not. The proofs are different. Section~\ref{sec:others} compares.
+
+The difficulty is that the surfaces on the two sides of \eqref{eq:five} lie at different times. Wall's proofs put all surfaces of the smaller side on one slice. The pairs $A_1A_2$ and $A_2A_3$ overlap and are not nested, and for such pairs a common slice does not exist in general \cite{RW}. We give every term of the smaller side its own slice, and let light rays carry the area there. Two things then have to be shown for regions that touch. No area may be lost near the common edges, where all areas are infinite. And the extremal surfaces have to exist and to behave well there.
+
+Section~\ref{sec:setting} lists the assumptions, and Section~\ref{sec:result} states the results and the idea. Sections~\ref{sec:rule} to \ref{sec:noescape} prove the inequality, given the surfaces. Section~\ref{sec:surfaces} proves that the surfaces exist and behave as needed, with three estimates in Appendix~\ref{sec:app}. Section~\ref{sec:tests} describes tests, and Section~\ref{sec:others} compares with earlier work.
+
+%=====================================================================
+\section{Setting and assumptions}\label{sec:setting}
+
+\paragraph{Space.} Global AdS$_4$ with unit radius is conformal to a cylinder over a half-sphere. Let
+\[
+\HS=\{y\in\R^4:|y|=1,\ y_4\ge0\},\qquad \zeta(y)=y_4,\qquad \MB=\R\times\HS\ni(T,y),
+\]
+\[
+g=\zeta^{-2}\gb,\qquad \gb=-dT^2+h,
+\]
+where $h$ is the round metric. The boundary is $\bM=\R\times\partial\HS$. We write $d$ for the distance on $\HS$ and $\pr(T,y)=y$. Around every boundary point there is a \emph{flat chart} $(x,t,z)$, $x\in\R^2$, $z\ge0$, in which $g=(dx^2+dz^2-dt^2)/z^2$ and $\bM=\{z=0\}$. In a flat chart $\zeta=\Omega z$ with a smooth function $\Omega>0$. Null geodesics are great arcs of $\HS$ run at unit speed in $T$, and straight null lines in a flat chart. Causal relations are those of $\MB$. A \emph{slice} of the bulk or of the boundary is the graph $T=u(y)$ of a function with Lipschitz constant less than 1 over $\HS$ or $\partial\HS$. Lengths and areas on $\HS$ and $\partial\HS$ are those of $h$. We use units with $4G_N=1$, so entropies are areas.
+
+\paragraph{Star-shaped regions.} Consider in the boundary of a flat chart a region $X$ whose edge $\partial X$ is one closed curve of finitely many smooth arcs. It is \emph{star-shaped about the point $0$} if
+\begin{equation}\label{eq:star}
+\partial X=\bigl\{e^{\rho_0(\psi)}(\cos\psi,\sin\psi,\tau_0(\psi))\bigr\}\quad\text{with}\quad \tau_0^2+(\tau_0')^2<1,
+\end{equation}
+where $\rho_0,\tau_0$ are continuous functions on the circle, smooth on finitely many closed arcs, and at the ends of the arcs the condition holds for both one-sided derivatives. The left side is the square of the slope of the cone $t=|x|\,\tau_0(\psi)$ over the edge. So the condition says that each direction from $0$ meets the edge once and that this cone is spacelike. A region of $\bM$ is \emph{conformally star-shaped} if a conformal map of $\bM$ takes it to a star-shaped one.
+
+\emph{A simple test.} Suppose that the projection of $\partial X$ to the plane is star-shaped about $0$, that sight lines from $0$ and edges meet at angles of at least $\beta$, and that the times of any two points of $\partial X$ differ by at most $s$ times their distance in the plane. If $s<\sin(\beta/2)$, then $X$ is star-shaped about a point above $0$. Indeed, the time of the edge extends to the plane as a function with the same Lipschitz constant, and we use its value at $0$ as the time of the center. At a point of the edge the tangent plane of the cone over the edge has slope at most $s$ along the sight line and along the edge. A linear function that has slopes at most $s$ in two directions at an angle $\beta'\in[\beta,\pi/2]$ has slope at most $s/\sin(\beta'/2)$.
+
+\paragraph{Assumptions.}
+\begin{itemize}
+\item[(A1)] \emph{Entropy.} The state is the vacuum, at leading order in Newton's constant, and $S(X)$ is the area of the extremal surface of least area with edge $\partial X$ that is homologous to $X$. By an extremal surface we mean a smooth, embedded, spacelike one that is compact together with its edge.
+\item[(A2)] \emph{Cut.} A slice $\CC$ of the boundary is divided into parties and one more region $O$, the purifier, by a net $\NN\subset\CC$ of finitely many smooth spacelike arcs that meet at \emph{vertices}. At each vertex the arcs leave in different directions, and all these directions lie in one spacelike plane. At a vertex on $\partial O$, besides $O$, which fills one sector, there are one or two parties, which fill one sector each.
+\item[(A3)] \emph{Inequality.} Let $m\ge3$ be odd, let $U$ be the union of all parties, and let $D_0,\dots,D_{m-1}\subset U$ be unions of parties with $D_i\cap D_{i+1}=\emptyset$, indices modulo $m$. Put $X_i=U\setminus D_i$. Every party that shares an arc with $O$ lies in exactly $(m-1)/2$ of the $D_i$.
+\item[(A4)] \emph{Shape.} $U$ and all non-empty $D_i$ and $X_i$ are conformally star-shaped, each with its own map.
+\end{itemize}
+Regions are taken without the arcs between their own parties. An empty region has the empty surface. By (A4) the edge of a region passes a vertex at most once, so at each vertex a region fills nothing, everything, or one sector. If the net lies on a smooth slice, the directions at each vertex lie in one spacelike plane. \eqref{eq:star} alone does not imply this.
+
+(A2) and (A3) hold for the odd cyclic inequalities, $n=2\nu+1$ parties $A_1,\dots,A_n$ and
+\begin{equation}\label{eq:cyclic}
+\sum_{i=1}^{n}S(A_iA_{i+1}\cdots A_{i+\nu})\ \ge\ \sum_{i=1}^{n}S(A_i\cdots A_{i+\nu-1})+S(A_1\cdots A_n),
+\end{equation}
+if the parties are wedges around one point in cyclic order, on a smooth slice. Take $m=n$ and $D_i=A_{i\nu+1}\cdots A_{i\nu+\nu}$. Neighbors are disjoint because $2\nu<n$, each window of length $\nu$ occurs once because $\gcd(\nu,n)=1$, and each party lies in $\nu=(m-1)/2$ windows. For five parties the $D_i$ are the pairs on the smaller side and the $X_i$ the triples on the larger side:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$i$ & 0 & 1 & 2 & 3 & 4\\
+\midrule
+$D_i$, with surface $M_i$ & $A_1A_2$ & $A_3A_4$ & $A_5A_1$ & $A_2A_3$ & $A_4A_5$\\
+$X_i$, with surface $G_i$ & $A_3A_4A_5$ & $A_5A_1A_2$ & $A_2A_3A_4$ & $A_4A_5A_1$ & $A_1A_2A_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The condition on $(m-1)/2$ makes the leading divergences cancel: an arc between a party $L$ and $O$ is an edge of $U$, of the $D_i$ that contain $L$, and of the $X_i$ for the other $i$.
+
+%=====================================================================
+\section{Results and idea}\label{sec:result}
+
+Areas are infinite at the boundary. For a surface $M$ let $|M|_\varepsilon$ be the area of its part in $\{\zeta>\varepsilon\}$.
+
+\begin{theorem}\label{thm:main}
+Assume (A1)--(A4). Let $G_i$, $M_k$ and $M_*$ be the extremal surfaces of $X_i$, $D_k$ and $U$ that Theorem~\ref{thm:surfaces} provides. Then
+\begin{equation}\label{eq:main}
+\liminf_{\varepsilon\to0}\Bigl[\ \sum_i|G_i|_\varepsilon-\sum_k|M_k|_\varepsilon-|M_*|_\varepsilon\ \Bigr]\ \ge\ 0 .
+\end{equation}
+So $\sum_iS(X_i)\ge\sum_kS(D_k)+S(U)$. In particular \eqref{eq:cyclic} holds if all its regions are conformally star-shaped.
+\end{theorem}
+
+All areas are cut off by the same function $\zeta$. If $\zeta$ is replaced by $e^\varphi\zeta$ with a smooth function $\varphi$ on $\MB$, the same for all surfaces, the bracket changes only by $o(1)$. We do not use this and only give the reason. By Theorem~\ref{thm:surfaces}(c) surfaces with a common edge approach each other fast enough, and at each vertex every tangent cone occurs equally often on both sides. Inside $U$ this is clear, since there $X_i$ and $D_i$ have the same cone. At a vertex on $\partial O$ with parties $L$ and $R$ let $n_\emptyset$, $n_L$, $n_R$, $n_{LR}$ count the $i$ for which $D_i$ contains neither, only $L$, only $R$, or both. By (A3) $n_L=n_R$ and $n_\emptyset=n_{LR}+1$, and this is what is needed.
+
+\begin{theorem}\label{thm:surfaces}
+Let $X$ be star-shaped about $0$ in a flat chart, and let the two directions of $\partial X$ at each vertex be opposite or span a spacelike plane.
+\begin{itemize}
+\item[(a)] There is exactly one smooth spacelike extremal surface $M$ for which $M\cup\partial X$ is compact.
+\item[(b)] $M=\{e^{\rho(\omega)}(\omega,\tau(\omega))\}$, where $\omega$ runs over the open unit half-sphere in $(x,z)$-space. The cone $\{\lambda M:\lambda>0\}$ is a graph $t=\sigma(x,z)$ with slope at most $\kappa<1$. The part $\{\lambda M:\lambda<1\}$ is bounded by $M$ and a disc in $\{z=0\}$ with the same edge as $X$, so $M$ is homologous to $X$.
+\item[(c)] \emph{Edges.} Let $e(s)$ be an arc of $\partial X$ in any flat chart, parametrized by its flat length $s$. Near the arc
+\[
+M=\bigl\{\bigl(e(s)+\tfrac12e''(s)\,z^2+q(s,z),\,z\bigr)\bigr\},\qquad |q|\le Cz^3,\quad |\partial q|\le Cz^2 .
+\]
+At distance $r$ from a vertex this holds for $z\le cr$ with $Cz^3/r^2$ and $Cz^2/r^2$ on the right.
+\item[(d)] \emph{Vertices.} Let $v$ be a vertex, in a flat chart centered at $v$ in which the two directions of $\partial X$ at $v$ lie in $\{t=0\}$. As $\lambda\to\infty$, $\lambda M$ tends to the minimal cone $K(A)$ in $\{t=0\}$ over the sector $A$ that $X$ fills at $v$. The convergence is smooth on compact sets in $\{z>0\}$, and uniform on compact sets away from the origin.
+\end{itemize}
+\end{theorem}
+The cone $K(A)$ is described in Section~\ref{sec:cones}.
+
+\paragraph{Examples.} Cut a disc into five equal wedges by straight radii, as seen from above, on a boundary slice $t=f(x)$ with a smooth function $f$ of slope at most $s$. For the pairs of neighbors, the triples and the disc the best centers give $\beta\approx42.3^\circ$, $32.5^\circ$ and $90^\circ$. So $s\le0.27$ is enough for all eleven regions. This bound is not sharp. If the circle lies at one time and the slopes along the radii are at most 0.90, then by a computation of Canli \cite[Sec.~11.6]{CanliWedges}, which we tested on random examples, every pair and every triple is conformally star-shaped for a different choice of map. So Theorem~\ref{thm:main} covers these cuts if (A2) holds, too. That is, the whole net lies on one slice, and the five directions at the center lie in one spacelike plane. The bound on the slopes along the radii does not imply the first of these conditions, since neighboring radii may bend to opposite times. By a numerical test the theorem also covers some bent cuts whose net has slope up to 0.93 (Section~\ref{sec:tests}).
+
+\definecolor{one}{HTML}{0B5FA5}
+\definecolor{two}{HTML}{C4511A}
+\definecolor{sab}{HTML}{6B4C9A}
+\definecolor{scd}{HTML}{1B7F6B}
+\definecolor{soft}{HTML}{6F7780}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,lab/.style={fill=white,inner sep=1pt}]
+% (a)
+\begin{scope}[shift={(0,.45)}]
+  \node[anchor=west] at (-1.9,2.6) {\textbf{(a)} The cut, seen from above};
+  \draw[line width=.9pt] (0,0) circle (1.6);
+  \foreach \a in {90,18,-54,-126,162} {\draw[line width=.7pt] (0,0) .. controls (\a+28:.6) and (\a+22:1.1) .. (\a:1.6);}
+  \foreach \n/\a in {1/144,2/72,3/0,4/-72,5/-144} \node at (\a-8:1.02) {$A_{\n}$};
+  \node at (1.62,1.35) {$O$};
+  \fill (30:1.0) circle (1.5pt); \node[anchor=west] at (27:1.72) {$e$}; \draw[soft,line width=.4pt] (30:1.05)--(27:1.72);
+  \node[anchor=north,align=center] at (0,-1.75) {$e$ is a point of the cut\\ between $A_2$ and $A_3$.};
+\end{scope}
+% (b)
+\begin{scope}[shift={(5.3,-.55)},x=.86cm,y=.86cm]
+  \node[anchor=west] at (-2.75,4.22) {\textbf{(b)} Spacetime above $e$, light rays at $45^\circ$};
+  \draw[->,soft,line width=.6pt] (-2.85,-1.15)--(-2.85,2.85) node[pos=.5,above,sloped] {time};
+  \foreach \x/\l in {-2.4/A_3,4.9/A_2} {\draw[line width=.6pt,densely dotted] (\x,-1.25)--(\x,2.95); \node[anchor=north] at (\x,-1.28) {to $\l$};}
+  \begin{scope}[densely dashed,line width=.5pt]
+    \draw[one!70] (0,0)--(-1.75,1.75) (0,0)--(-1.15,-1.15) (0,0)--(1.15,-1.15) (1.5,1.5)--(2.85,2.85);
+    \draw[two!70] (2.6,.4)--(1.5,1.5) (.7,2.3)--(.05,2.95) (2.6,.4)--(4.55,2.35) (2.6,.4)--(1.05,-1.15) (3.3,-.3)--(4.15,-1.15);
+  \end{scope}
+  \draw[scd,line width=3.4pt,opacity=.35] (-2.4,0) .. controls (-1.3,.93) and (-.15,1.98) .. (.7,2.3);
+  \draw[scd,line width=.9pt] (-2.4,0) .. controls (-1.3,.93) and (-.15,1.98) .. (.7,2.3) .. controls (1.4,2.563) and (3.6,1.2) .. (4.9,0);
+  \draw[sab,line width=3.4pt,opacity=.35] (3.3,-.3) .. controls (3.9,-.10) and (4.4,-.02) .. (4.9,0);
+  \draw[sab,line width=.9pt] (-2.4,0) .. controls (-.9,-.62) and (1.7,-.80) .. (3.3,-.3) .. controls (3.9,-.10) and (4.4,-.02) .. (4.9,0);
+  \node[lab,text=scd,anchor=west] at (2.72,2.28) {slice for $A_3A_4$};
+  \node[lab,text=sab,anchor=north] at (-.72,-.62) {slice for $A_1A_2$};
+  \draw[one,line width=2pt,->] (0,0)--(1.42,1.42);
+  \draw[two,line width=2pt,->] (1.5,1.5)--(.79,2.21);
+  \draw[two,line width=2pt,->] (2.6,.4)--(3.21,-.21);
+  \fill[one] (0,0) circle (2.4pt) node[anchor=east,xshift=-3pt] {$G_0$};
+  \fill[two] (2.6,.4) circle (2.4pt) node[anchor=west,xshift=4pt] {$G_1$};
+  \draw[fill=white,line width=.7pt] (1.5,1.5) circle (2.1pt);
+  \draw[fill=scd,line width=.5pt] ($(.7,2.3)+(-.07,-.07)$) rectangle ++(.14,.14);
+  \draw[fill=sab,line width=.5pt] ($(3.3,-.3)+(-.07,-.07)$) rectangle ++(.14,.14);
+  \node[anchor=south,align=center,text=scd!75!black] at (.7,2.95) {the ray pays here for the trial region of $A_3A_4$};
+  \node[lab,anchor=north,align=center,text=sab] at (3.3,-.55) {the ray pays here\\ for $A_1A_2$};
+\end{scope}
+% (c)
+\begin{scope}[shift={(11.9,-1.3)}]
+  \node[anchor=west] at (-1.0,4.3) {\textbf{(c)} Near $e$};
+  \draw[line width=.8pt] (-1.1,0)--(1.9,0); \node[anchor=north] at (-.6,0) {$A_3$}; \node[anchor=north] at (1.3,0) {$A_2$};
+  \fill (0,0) circle (1.6pt) node[anchor=north] {$e$};
+  \draw[->,soft,line width=.6pt] (-1.1,0)--(-1.1,3.6) node[pos=.9,left] {$z$};
+  \draw[one,line width=1.1pt] plot[domain=0:3.4,samples=40] ({.05*\x*\x},{\x});
+  \draw[scd,line width=1.1pt] plot[domain=0:3.4,samples=40] ({.05*\x*\x+.024*\x*\x*\x},{\x});
+  \foreach \h in {1.9,2.45,3.0} \draw[one,line width=1.1pt,-{Stealth[length=3.2pt,width=3.6pt]}] ({.05*\h*\h+.02},\h)--({.05*\h*\h+.024*\h*\h*\h-.02},\h);
+  \draw[densely dashed,line width=.6pt] (-1.1,.95)--(1.9,.95); \node[anchor=south west] at (1.0,.92) {$\zeta=\varepsilon$};
+  \node[text=one,anchor=south] at (.3,3.4) {$G_0$}; \node[text=scd,anchor=south] at (1.55,3.4) {$M_1$};
+  \node[anchor=west] at (.72,2.1) {$O(z^3)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The idea, for five regions. (a) A disc is cut along curves, and each point of the cuts has its own time. (b) On a path through the bulk above $e$, from the side of $A_3$ to that of $A_2$, only two surfaces of the larger side matter: $G_0$, for $A_3A_4A_5$, and $G_1$, for $A_5A_1A_2$. Solid rays have weight 1, dashed rays weight 0. The ray of weight 1 from $G_0$ meets a ray from $G_1$, and the weight moves over. The shaded parts are the trial regions. Their boundaries together have no more area than $G_0$ and $G_1$. (c) All surfaces that end on the cut near $e$ agree there up to $O(z^3)$. So a ray that carries weight is absorbed after a distance $O(z^3)$, and almost nothing crosses the cutoff.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Idea.} On a single slice one cuts the surfaces $G_i$ along their intersections and glues the pieces to trial surfaces for the smaller side \cite{HHM,BNOSSW}. For surfaces at different times we move area along light rays instead (Figure~\ref{fig:idea}).
+\begin{enumerate}
+\item \emph{Rule.} The light rays that leave an extremal surface at right angles never gain area \cite{Wall}. Each ray gets a weight, 0 or 1. The four rays from a point of $G_i$ have total weight 1. When a ray of weight 1 reaches the slice whose trial surface has a piece there, it pays: its area is used for this piece, and its weight drops to 0. When two rays cross, the weight can pass from one to the other, but the sum does not grow.
+\item \emph{Slices.} The slice for $D_k$ is the cone over $M_k$. Scaling is a symmetry of the bulk, so this cone is filled by extremal surfaces $\lambda M_k$. Hence $M_k$ has least area on it, and the trial surface for $D_k$ has at least the area $|M_k|$.
+\item \emph{No escape.} We count areas above $\zeta=\varepsilon$. Weight that comes up from below would spoil the count. A ray with weight runs between its source and the slice where it will pay, or another source. Near a cut these agree up to $O(z^3)$, so the ray is that short, and the area that comes up is $O(\varepsilon^3)/\varepsilon^2$. Near a vertex everything becomes static when scaled up. All surfaces turn into cones in one plane of constant time, and a ray that has risen above this plane is too far from the slices that could still take its weight.
+\item \emph{Surfaces.} In the polar form of Theorem~\ref{thm:surfaces}(b) the area is convex in $\nabla\rho$ and concave in $\nabla\tau$. A star-shaped region stays star-shaped when its center is moved a little in time, and a maximum principle turns this into a bound on all slopes. Then we deform a round circle into $\partial X$, and the surface follows.
+\end{enumerate}
+
+%=====================================================================
+\section{The rule for the light rays}\label{sec:rule}
+
+\subsection{Letters, outputs and weights}
+
+Let $G_i$ be the surface of $X_i$. The $G_i$ are our \emph{sources}. The set $G_i\cup\partial X_i$ lies on a slice (Lemma~\ref{lem:slices}(a) below), and $\pr G_i$ divides $\HS$ into the side of $X_i$ and the other side. The sets $\partial I^+(G_i)$ and $\partial I^-(G_i)$ are the \emph{fronts} of $G_i$. An event on no front of $G_i$ has a letter $a_i$:
+\begin{center}
+\begin{tabular}{ll}
+$a_i=+$ or $-$ & in the chronological future or past of $G_i$,\\
+$a_i=0$ & otherwise, on the side of $X_i$,\\
+$a_i=1$ & otherwise, on the other side.
+\end{tabular}
+\end{center}
+If $X_i=\emptyset$, then $a_i=1$ everywhere. The word $a_0a_1\cdots a_{m-1}$ is read cyclically. A letter $0$, $+$ or $-$ is called a \emph{stop}, and a \emph{run} is a maximal block of ones. From the word we read $m+1$ \emph{outputs}:
+\begin{itemize}
+\item[] $W_k=1$ if $a_{k+1}=0$ and the run of ones that ends at position $k$ has odd length; otherwise $W_k=0$;
+\item[] $W_*=0$ if all letters are 1; otherwise $W_*=1$.
+\end{itemize}
+The trial region for $D_k$ will be the part of its slice $\Sl_k$ where $W_k=1$, and the trial region for $U$ the part of $\Sl_*$ where $W_*=1$.
+
+\emph{Example.} Take five regions and the path of Figure~\ref{fig:idea}(b), and suppose that no letter is a sign. On the side of $A_3$ the word is $01010$, because $A_3$ lies in $D_1$ and $D_3$. Behind $G_0$ it is $11010$, and behind $G_1$, on the side of $A_2$, it is $10010$. The first word gives $W_1=W_3=1$ and the last $W_0=W_3=1$. In the middle word the ones at positions 0 and 1 form a run of length two, which is even. So $W_1=0$ there. Also $W_0=0$, because $a_1$ is not 0, and of $W_0,\dots,W_4$ only $W_3$ is 1. (In all three words $W_*=1$.) Hence only $W_1$ changes at $G_0$ and only $W_0$ at $G_1$, and each of the two surfaces pays for one trial region. Without the parity condition $W_1$ would still be 1 in the middle word. Then nothing would change at $G_0$, and $G_1$ would have to pay for two trial regions.
+
+Four light rays leave each point of $G_i$ at right angles, one for each side $b\in\{0,1\}$ and each time direction $s\in\{+,-\}$. The ray $(i,b,s)$ runs along the front $\partial I^s(G_i)$, between events with $a_i=b$ and events with $a_i=s$. The rays that start at a vertex of $\partial X_i$ (Section~\ref{sec:account}) are also of this kind, and all that follows uses only that a ray runs in a front between $a_i=b$ and $a_i=s$. Consider it at an event where the other letters are defined. Let $\ell$ be the number of consecutive ones directly before position $i$, with $\ell=m-1$ if all other letters are 1. If $b+\ell$ is even the ray is \emph{idle} and has weight 0. If $b+\ell$ is odd it is \emph{active}, and its weight is as follows, where $\tr\cdot$ is 1 if the statement is true and 0 if not.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$b$ & first stop after position $i$ & weight of the active ray\\
+\midrule
+0 & (not needed) & $\tr{\Sl_{i-1}\text{ is ahead}}$\\
+1 & a zero, at position $k+1$ & $\tr{\Sl_{k}\text{ is ahead}}$\\
+1 & a sign $v$ & $\tr{v\ne s}$\\
+1 & none, all other letters are 1 & $\tr{\Sl_*\text{ is ahead}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A slice is \emph{ahead} if the ray has not crossed it yet: it lies above the event if $s=+$ and below it if $s=-$. In words: an active ray is one whose front changes the parity of a run. If the run ends at a zero, an output jumps across the front, and the ray must pay when it meets the slice where this output is read. If the run ends at a sign, no output jumps now, but one may jump after the sign has gone. A sign opposite to $s$ can go, so the ray keeps its unit.
+
+We use one simple fact, (C): \emph{at a given event the entries in the last column for $s=+$ and for $s=-$ add up to 1.}
+
+\begin{lemma}[Launch]\label{lem:launch}
+At a point of $G_i$ where the other letters are defined and that lies on no slice, the four rays have total weight 1.
+\end{lemma}
+\begin{proof}
+The number $\ell$ is the same for all four. So exactly one side $b$ is active, and its two rays have total weight 1 by (C).
+\end{proof}
+
+\begin{lemma}[Payment]\label{lem:pay}
+Let a ray $(i,b,s)$ cross the slice $\Sl_k$, $k\in\{0,\dots,m-1,*\}$, at an event where the other letters are defined. Its weight drops by $|\Delta W_k|$, where $\Delta W_k$ is the change of $W_k$ between $a_i=b$ and $a_i=s$.
+\end{lemma}
+\begin{proof}
+Let $b=0$. Position $i$ is a stop in both words, so all runs are the same, and only $W_{i-1}$ asks whether $a_i$ is zero. It is $\tr{\ell\text{ odd}}$ for $a_i=0$ and $0$ for $a_i=s$. So $W_{i-1}$ jumps exactly if the ray is active, and no other output jumps.
+
+Let $b=1$. Now $W_{i-1}=0$ in both words. Suppose that there is a stop after $i$, the first one at position $k'+1$, with $\ell'$ ones between. The run that ends at $k'$ has length $\ell+1+\ell'$ for $a_i=1$ and $\ell'$ for $a_i=s$. If $a_{k'+1}=0$, then $W_{k'}$ jumps exactly if $\ell+1$ is odd, that is, if the ray is active. If $a_{k'+1}$ is a sign, $W_{k'}=0$ in both words. No other output jumps. If there is no stop, only $W_*$ jumps, and the ray is active, since $\ell=m-1$ is even.
+
+So the outputs that jump are exactly those whose slice appears in the weight. When the ray crosses that slice, $\tr{\Sl_k\text{ is ahead}}$ goes from 1 to 0. Crossing another slice changes nothing.
+\end{proof}
+
+\begin{lemma}[Crossing]\label{lem:cross}
+Let rays $(i,b,s)$ and $(j,b',s')$, $i\ne j$, cross at an event that lies on no slice and where all other letters are defined. The sum of the two weights after the crossing is at most the sum before.
+\end{lemma}
+\begin{proof}
+A ray to the future can enter $I^+(G_j)$ and leave $I^-(G_j)$, but not the reverse, and for rays to the past it is the other way round. So if $s=s'$, each ray sees the letter of the other surface change from definite ($b'$ or $b$) to signed ($s'$ or $s$). If $s\ne s'$, it changes from signed to definite. Write $w_i$ as a function of the letter $a_j$ that ray $i$ sees, and $w_j$ as a function of $a_i$. We have to show
+\begin{equation}\label{eq:drop}
+\begin{aligned}
+s=s':&\quad w_i(b')+w_j(b)-w_i(s')-w_j(s)\ge0,\\
+s\ne s':&\quad w_i(s')+w_j(s)-w_i(b')-w_j(b)\ge0 .
+\end{aligned}
+\end{equation}
+Say that $i$ \emph{looks at} $j$ if $b=1$ and all letters strictly between $i$ and $j$, going up from $i$, are 1. Likewise $j$ looks at $i$ if $b'=1$ and all letters strictly between $j$ and $i$, going up from $j$, are 1. The weight $w_i$ depends on $a_j$ in two ways only: through the first stop after $i$, if $i$ looks at $j$; and through the run before $i$, if $j$ looks at $i$.
+
+\emph{Neither looks at the other.} Then no weight changes.
+
+\emph{Only one looks at the other, say $i$ at $j$.} The run before $i$ does not depend on $a_j$. (If it reaches position $j$, then $b'=0$, since $j$ does not look at $i$, and $j$ is a stop for both values of $a_j$.) Let $\alpha\in\{0,1\}$ say whether ray $i$ is active, and $\beta\in\{0,1\}$ whether ray $j$ is active when $a_i=s$. When $a_i=b=1$, the run before $j$ is longer by $1+\ell$, where $\ell$ is the run before $i$. This number is odd exactly if $\alpha=1$. So for $a_i=1$ ray $j$ is active if $\alpha+\beta$ is odd. If $\alpha=0$, then $w_i=0$ always and $w_j$ does not change. Let $\alpha=1$. Ray $j$ uses position $j$ itself (if $b'=0$) or a first stop after $j$ (if $b'=1$), which comes before position $i$, since $j$ does not look at $i$. For $a_j=b'$, ray $i$ uses the same slice or the same sign, because it sees only ones up to $j$. Let $e_s$ and $e_{s'}$ be the entries of the table for this slice or sign and the time directions $s$ and $s'$. Then
+\[
+w_i(b')=e_s,\qquad w_i(s')=\tr{s\ne s'},\qquad w_j(b)=(1-\beta)\,e_{s'},\qquad w_j(s)=\beta\,e_{s'} .
+\]
+If $s=s'$, the first line of \eqref{eq:drop} is $e_{s}+(1-\beta)e_{s}-\beta e_{s}=2(1-\beta)e_{s}\ge0$. If $s\ne s'$, then $e_s=1-e_{s'}$ by (C), and the second line is $1+\beta e_{s'}-(1-e_{s'})-(1-\beta)e_{s'}=2\beta e_{s'}\ge0$.
+
+\emph{Each looks at the other.} Then $b=b'=1$ and all other letters are 1. Let $\ell_1$ and $\ell_2$ be the numbers of ones between $i$ and $j$ and between $j$ and $i$. Then $\ell_1+\ell_2=m-2$ is odd. For $a_j=1$ ray $i$ sees only ones, it is active, and $w_i(1)=e^*_s$, the entry for $\Sl_*$. In the same way $w_j(1)=e^*_{s'}$. For $a_j=s'$ ray $i$ has $\ell=\ell_2$, and its first stop is the sign $s'$. So $w_i(s')=\tr{\ell_2\text{ even}}\tr{s\ne s'}$, and $w_j(s)=\tr{\ell_1\text{ even}}\tr{s\ne s'}$. Exactly one of $\ell_1,\ell_2$ is even. If $s=s'$, the first line of \eqref{eq:drop} is $2e^*_s\ge0$. If $s\ne s'$, the second line is $1-(e^*_s+e^*_{s'})=0$ by (C).
+\end{proof}
+
+For the edges we also need that a ray with weight 1 still has something ahead of it, a slice or another source. This will keep such rays short.
+
+\begin{lemma}[Weighted events]\label{lem:weighted}
+Consider an event on a ray $(i,b,+)$ of weight 1. Then
+\begin{itemize}
+\item[($\alpha$)] a slice $\Sl_k$ lies above the event, and $W_k$ is not the same for $a_i=b$ and for $a_i=+$; or
+\item[($\beta$)] $a_j=-$ for some $j\ne i$.
+\end{itemize}
+For rays to the past the same holds with time reversed.
+\end{lemma}
+\begin{proof}
+This is the table, together with the list of jumping outputs in the proof of Lemma~\ref{lem:pay}.
+\end{proof}
+
+\subsection{Letters near the boundary}
+
+A party $L$ has the letters $a_i=1$ if $L\subset D_i$ and $a_i=0$ if not. The purifier $O$ has all letters 1. We say that a region, and also its surface, \emph{owns} an arc of $\NN$ if the arc belongs to the edge of the region.
+
+\begin{lemma}[Parties]\label{lem:parties}
+For the letters of a party $L$, $W_k=1$ exactly if $L\subset D_k$, and $W_*=1$. For the letters of $O$ all outputs are 0.
+\end{lemma}
+\begin{proof}
+Neighbors $D_i,D_{i+1}$ are disjoint, so no two neighboring letters of $L$ are 1. Hence each 1 is a run of length one followed by 0, and $W_k=a_k$. The rest is clear.
+\end{proof}
+
+\begin{lemma}[Parity]\label{lem:parity}
+Let $L$ be a party that shares an arc with $O$, and let $L\not\subset D_k$, $L\not\subset D_{k+1}$. If $a_j=1$ for all $j$ with $L\subset D_j$, then $W_k=0$, whatever the other letters are.
+\end{lemma}
+\begin{proof}
+$L$ lies in $(m-1)/2$ of the $D_j$, never in two neighbors, and not in $D_k$, $D_{k+1}$. So it lies exactly in $D_{k-1},D_{k-3},\dots,D_{k+2}$. The letters at these positions are 1. So the run that ends at $k$, if $a_k=1$, is stopped at one of the positions $k-2,k-4,\dots,k+1$, or nowhere. If it is stopped, its length is even. If it is not, all letters are 1 and $a_{k+1}\ne0$.
+\end{proof}
+
+\begin{lemma}[Arcs]\label{lem:arcs}
+Consider an arc of $\NN$. Give each source $G_i$ that owns the arc any letter in $\{0,1,+,-\}$, independently, and each other source the letter that it has on both sides of the arc. If $D_k$ does not own the arc, then $W_k$ is 1 if the arc runs inside $D_k$, and 0 if not. If $U$ does not own the arc, then $W_*=1$.
+\end{lemma}
+\begin{proof}
+\emph{An arc between parties $L$ and $R$.} Letter $i$ is fixed to 1 if $D_i$ contains both, fixed to 0 if it contains neither, and free otherwise. If $D_k$ contains both, then $D_{k\pm1}$ contain neither, so $a_{k\pm1}=0$ and $W_k=1$. If $D_k$ contains neither, then $a_k=0$ and $W_k=0$. If $W_*=0$ were possible, no letter would be fixed to 0. Then no letter is fixed to 1 either, since its neighbors would be fixed to 0. So every $D_i$ contains exactly one of $L$ and $R$, and neighbors contain different ones. This is impossible on a cycle of odd length.
+
+\emph{An arc between a party $L$ and $O$.} Letter $i$ is fixed to 1 if $L\subset D_i$, and free otherwise. Let $L\not\subset D_k$ and suppose $W_k=1$. Then $a_{k+1}=0$, so $L\not\subset D_{k+1}$. By Lemma~\ref{lem:parity} $W_k=0$, a contradiction.
+\end{proof}
+
+%=====================================================================
+\section{Slices, fronts and the account above a cutoff}\label{sec:account}
+
+\subsection{The slices}
+
+Put $D_*=U$. The index $k$ runs over $0,\dots,m-1,*$ unless we say otherwise.
+
+\begin{lemma}[Slices]\label{lem:slices}
+Let $X$ be a region as in Theorem~\ref{thm:surfaces}, after its conformal map, $M$ its surface, and $\Sl$ the closure in $\MB$ of the cone $\{\lambda M:\lambda>0\}$.
+\begin{itemize}
+\item[(a)] $\Sl$ is a slice $T=u(y)$. It contains $M\cup\partial X$, and $u$ is smooth in the interior of $\HS$.
+\item[(b)] Let $E_X\subset\HS$ be the side of $X$ of $\pr M$, and let $E\subset\HS$ have finite perimeter in $\{\zeta>\varepsilon\}$. Let $\partial^*E$ be its reduced boundary, the set of points where $E$ has a unit normal in the sense of measure. It does not change if $E$ changes by a set of volume zero. Then for almost every $\varepsilon$ the area of $\partial^*E$, lifted to $\Sl$, satisfies
+\[
+|\partial^*E|_\varepsilon\ \ge\ |M|_\varepsilon-\varepsilon^{-2}\,\mathcal H^2\bigl(\{\zeta=\varepsilon\}\cap(E\,\triangle\,E_X)\bigr),
+\]
+where $\mathcal H^2$ is the area in the metric $h$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) In the flat chart the cone is $t=\sigma(x,z)$ with $\sigma$ homogeneous of degree one and slope at most $\kappa<1$. The inversion $\mathsf X\mapsto\mathsf X/(\mathsf X\cdot\mathsf X)$, where $\mathsf X=(x,t,z)$ and $\mathsf X\cdot\mathsf X=|x|^2+z^2-t^2$, is an isometry. It maps the cone to itself and exchanges $0$ with infinity. So near both points the closure is uniformly spacelike, and by compactness it is so everywhere. It is a compact hypersurface with boundary on $\bM$, and its projection to $\HS$ is a proper local homeomorphism. Since $\HS$ is simply connected, the projection is one-to-one and onto. So the closure is a graph over $\HS$ with Lipschitz constant below 1. It is smooth in the open bulk because $M$ is.
+
+(b) The surfaces $\lambda M$ are extremal, because scaling is an isometry. So they are minimal inside $\Sl$, and their unit normal $\nu$ in $\Sl$, pointing out of the side of $X$, has divergence zero. Apply the divergence theorem to $\nu$ on $E$ and on $E_X$ above $\zeta=\varepsilon$ and subtract. The flux through $M$ is $|M|_\varepsilon$, the flux through $\partial^*E$ is at most $|\partial^*E|_\varepsilon$, and the flux through $\{\zeta=\varepsilon\}$ is at most the area of the part of $\Sl$ over $\{\zeta=\varepsilon\}\cap(E\triangle E_X)$. This area is at most $\varepsilon^{-2}\mathcal H^2$, since the metric induced by $\gb$ on a graph over a subset of $\HS$ is at most $h$.
+\end{proof}
+
+For non-empty $D_k$ let $\Sl_k=\{T=u_k(y)\}$ be the slice of Lemma~\ref{lem:slices} for $D_k$ and $M_k$, and $E_k$ the side of $D_k$. If $D_k=\emptyset$, let $\Sl_k=\Sl_*$. In the same way each source $G_i$ lies on a slice of its own.
+
+There are finitely many slices, and finitely many flat charts are enough to cover a neighborhood of the net $\NN$. So we can fix one $\gamma\in(0,1)$ such that all $u_k$ have Lipschitz constant at most $1-\gamma$, and such that in each of these charts all slices $\Sl_k$ and all slices that contain the $G_i$ have slope at most $1-\gamma$.
+
+\subsection{Causal contact with the boundary}
+
+\begin{lemma}\label{lem:causal}
+Let $G$ be the surface of Theorem~\ref{thm:surfaces} for a region $X$ and $\bar G=G\cup\partial X$. No two points of $\bar G$ are causally related. If a boundary event $b$ is not causally related to $\partial X$, then it is not causally related to $\bar G$.
+\end{lemma}
+\begin{proof}
+$\bar G$ lies on a slice. This gives the first statement. For the second, the points of the hyperboloid model of AdS$_4$ in $\R^{3,2}$ over $(T,y)$ are $(\cos T,\sin T,y_1,y_2,y_3)/\zeta$, and on an extremal surface of dimension two every linear function $F$ of them satisfies $\Delta F=2F$. Let $b=(T_b,y_b)$ and
+\begin{equation}\label{eq:fb}
+f_b=\zeta^{-1}\bigl(\cos(T-T_b)-y\cdot y_b\bigr)=\zeta^{-1}\bigl(\cos(T-T_b)-\cos d(y,y_b)\bigr).
+\end{equation}
+In a flat chart $f_b$ is a positive constant times $(|x-x_b|^2+z^2-(t-t_b)^2)/z$. At $\partial X$ the bracket is positive, so $f_b\to+\infty$ there. A function with $\Delta f=2f$ has no minimum that is $\le0$ inside $G$, unless it is constant. So $f_b>0$ on $G$. $G$ is connected and $|T-T_b|<d(y,y_b)$ holds near its edge, so it holds on all of $G$.
+\end{proof}
+
+\subsection{Fronts}
+
+Fix one source $G=G_i$ for $X=X_i\neq\emptyset$. For $y\in\HS$ let
+\[
+f^+(y)=\min_{q\in\bar G}\bigl(T_q+d(y,\pr q)\bigr),\qquad f^-(y)=\max_{q\in\bar G}\bigl(T_q-d(y,\pr q)\bigr).
+\]
+These functions have Lipschitz constant 1, and the fronts are their graphs. The half-sphere is convex: a shortest arc with an end inside $\HS$ meets $\partial\HS$ at most in its other end. The \emph{rays} to the future are the following arcs $T=T_q+\lambda$, $\lambda>0$. From each $q\in G$ two arcs leave at right angles to $G$. From each vertex $v$ of $\partial X$ an arc leaves in every direction into the interior of $\HS$, a \emph{corner ray}. A ray ends where it leaves the graph of $f^+$, or at $\partial\HS$. A corner ray keeps the side $b$ on which it starts.
+
+\begin{lemma}[Fronts]\label{lem:fronts}
+\begin{itemize}
+\item[(a)] Let $y$ be in the interior of $\HS$ and not in $\pr G$. The minimum in $f^+(y)$ is attained at a point of $G$, whose ray passes over $y$, or at a vertex of $\partial X$. It is not attained at any other point of $\partial X$.
+\item[(b)] Let $\HS^\circ$ be the interior of $\HS$. There is a set $Z\subset\HS^\circ$ of volume zero that contains $\pr G$, such that $\HS^\circ\setminus Z$ is open, $f^+$ is smooth on it with $|\nabla f^+|=1$, and exactly one ray of the front passes over each of its points. The rays and their length $\lambda$ are smooth local coordinates there. Except for a set of rays of measure zero, a ray meets $Z$ only where it starts and where it ends.
+\item[(c)] Measure the rays from $G$ by the area $dA$ of their starting points, and the corner rays from $v$ by $d\omega/\omega_z^2$, where $\omega$ is the direction in a flat chart centered at $v$. Then every surface in the front that crosses the rays transversally has area element $J\,dA$ or $J\,d\omega/\omega_z^2$, where $J$ does not increase along the rays. On rays from $G$, $J=1$ at the start, and on corner rays $J=1$ everywhere.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) At a minimum point in $G$ the arc is orthogonal to $G$ by the first variation. Let $e$ be a point of $\partial X$ that is not a vertex. By Theorem~\ref{thm:surfaces}(c), $G$ contains points $e_z$ at height $z$ with $T=T_e+O(z^2)$ whose projection is $e+\Omega(e)\,z\,\hat n+O(z^2)$, where $\hat n$ is the inner unit normal of $\partial\HS$. The factor $\Omega(e)>0$ is that of $\zeta=\Omega z$. An arc from $e$ to an interior point $y$ starts in a direction $\omega$ with $\omega\cdot\hat n>0$. So $T_{e_z}+d(y,\pr e_z)=T_e+d(y,e)-\Omega(e)\,z\,\omega\cdot\hat n+O(z^2)$ is smaller for small $z$.
+
+(b) Two points of $\bar G$ never lie on one null line (Lemma~\ref{lem:causal}). At a point $y$ where $f^+$ is differentiable, $\nabla f^+$ is the direction in which the arc from each minimum point arrives. So there is only one minimum point. By Rademacher's theorem this holds outside a set of volume zero. For a vertex $v$ let $\Delta_v$ be the set of all limits of null directions orthogonal to $G$ at points that tend to $v$. By Theorem~\ref{thm:surfaces}(c), (d) $\Delta_v$ consists of the null normals of $K(A)$ and their limits at its two edges. This is a compact set, a union of countably many smooth curves and points, so it has measure zero among the directions at $v$. Let $\HS^\circ\setminus Z$ be the set of all $y$ outside $\pr G$ with exactly one minimum point $q$, where either $q\in G$ and $y$ is not a focal point of the arc from $q$, or $q=v$ and the direction of the arc is not in $\Delta_v$. The set of focal points is the set of critical values of the smooth map from (starting point, $\lambda$) to $y$ between three-dimensional spaces, so it has volume zero by Sard's theorem. Together $Z$ has volume zero.
+
+Let $y_n\to y\in\HS\setminus Z$, with minimum points $q_n$. By compactness $q_n\to q$. If $q\in G$, then $q_n\in G$, and since $y$ is not focal, $f^+$ is given near $y$ by the smooth coordinates (starting point, $\lambda$). If $q=v$, then $q_n=v$ for large $n$, since by (a) other $q_n$ would lie in $G$ and their directions would tend to $\Delta_v$. So $f^+=T_v+d(\cdot,v)$ near $y$. This proves the first claims. Before its end a ray has only one minimum point at each of its points, since otherwise it could be shortened by cutting a corner, and it has no focal point. Corner rays have no focal point before they reach $\partial\HS$ at $\lambda=\pi$. So a ray whose direction is not in $\Delta_v$ meets $Z$ only at its ends.
+
+(c) The tangent $k$ of the rays is orthogonal to the front, so all surfaces in the front through one point that cross the rays have the same area element there. For a ray from $G$ with affine parameter $\mu$ the null second fundamental form of the family solves $\dot\beta=-\beta^2$, because AdS is conformally flat and Einstein. At the start it is trace-free, since $G$ is extremal. If its eigenvalues there are $\pm\beta_0$, then $J=1-\beta_0^2\mu^2$. For corner rays the area element at flat distance $r$ is $r^2d\omega/z^2=d\omega/\omega_z^2$.
+\end{proof}
+
+\subsection{Generic shifts}\label{sec:shifts}
+
+The rules of Section~\ref{sec:rule} apply when no two things happen at the same event. We give each source $G_i$ a shift $r_i$ in time and each slice $\Sl_k$, together with $M_k$, a shift $s_k$. Translations of $T$ are isometries of the bulk that preserve $\zeta$. So shifted surfaces are still extremal, have the same areas $|\cdot|_\varepsilon$, and Lemma~\ref{lem:slices} holds for the shifted slices. Write $\delta$ for the largest of all $|r_i|$, $|s_k|$.
+
+\begin{lemma}\label{lem:generic}
+For almost all shifts the following holds for almost all rays of each source $G_i$ and all $j\ne i$. The ray does not start on a front of $G_j$ or on a slice. Before its end it meets the fronts of $G_j$ only over the set $\HS^\circ\setminus Z$ of $G_j$, the two fronts cross there transversally, and it does not meet the fronts of two other sources, two slices, or a front and a slice, at the same event. On each shifted slice the points where a front of a source meets the slice over the set $Z$ of that source, and the points on the fronts of two sources, have area zero.
+\end{lemma}
+\begin{proof}
+Let $a$ label the rays of $G_i$, a two-parameter family, and let $y(a,\lambda)$ be the position after $\lambda$. A given starting point lies on a given front of $G_j$ only for one value of $r_i-r_j$. So by Fubini's theorem, for almost all shifts almost no ray starts on another front, and similarly for slices.
+
+Let $f_j$ be one of $f_j^\pm$ and $Z_j$ its set of volume zero. The set of pairs $(a,\lambda)$ with $y(a,\lambda)\in Z_j$ has measure zero, since $(a,\lambda)$ are local coordinates. The ray $a$ meets the shifted front over $Z_j$ only if $r_j-r_i=T_a+\lambda-f_j(y(a,\lambda))$ for such a pair (with $-\lambda$ for rays to the past). So the bad pairs $(a,r_j-r_i)$ form the image of a null set under a locally Lipschitz map between spaces of dimension three, which is a null set. By Fubini, for almost all shifts almost no ray is bad.
+
+Over points that are regular for both sources the fronts meet where $f_i-f_j=r_j-r_i$. By Sard's theorem, for almost all shifts this is a smooth surface on which $\nabla f_i\ne\nabla f_j$. So the null normals are not parallel, and the fronts cross transversally in a spacelike surface. In the same way three fronts meet along curves or not at all, and the rays through curves form a null set.
+
+A slice meets a front where $f_i-u_k=s_k-r_i$. The function $f_i-u_k$ is Lipschitz, and where $f_i$ is smooth its gradient has length at least $\gamma$. By Eilenberg's inequality \cite[2.10.25]{Federer} almost every level meets the null set $Z_i$ in a set of area zero.
+
+The fronts of $G_i$ and $G_j$ meet over a level set of $f_i-f_j$, and the front of $G_i$ meets another slice $\Sl_l$ over a level set of $f_i-u_l$. These functions are Lipschitz and $\HS$ has finite volume. So by the coarea formula \cite[3.2.11]{Federer} almost all their levels have finite area. Fix shifts $r_i$, $r_j$, $s_l$ for which this holds. The sets $\{f_i-u_k=s_k-r_i\}$ for different $s_k$ are disjoint, so at most countably many $s_k$ give a set that meets one of these level sets in positive area. We choose the $s_k$ one after the other and avoid these values. Then the points of $\Sl_k$ on the fronts of two sources, or on one front and another slice, have area zero.
+
+It remains to pass from points to rays. By Lemma~\ref{lem:fronts}(b) almost every ray of $G_i$ lies over $\HS^\circ\setminus Z_i$ between its start and its end. Let such a ray meet $\Sl_k$ over $y$. Near $y$ the rays and $\lambda$ are smooth local coordinates, and $T-u_k$ changes along each ray at a rate of at least $\gamma$, upward for rays to the future and downward for rays to the past. By the implicit function theorem the map from rays to their points on $\Sl_k$ is a local diffeomorphism there. So a set of points of area zero belongs to a set of rays of measure zero, first near $y$ and then, with countably many such neighborhoods, everywhere. So almost no ray meets a slice on another front or on another slice before its end.
+\end{proof}
+
+\subsection{The account}
+
+Fix generic shifts. Along a ray to the future $T-f_j^\pm$ and $T-u_k$ do not decrease, and the second increases strictly. So a ray meets each front of another source and each slice at most once. We call an event on a ray \emph{weighted} if it lies on no other front and no slice and the ray has weight 1 there. Let $E_k'\subset\HS$ be the trial region, the set of all $y$ for which $W_k=1$ at the event of the shifted slice $\Sl_k$ over $y$. Letters are not defined on the fronts, so $E_k'$ is defined up to volume zero, and only its reduced boundary has a meaning: a front on which $W_k$ does not jump is no boundary.
+
+\begin{proposition}\label{prop:account}
+For almost all shifts and almost all $\varepsilon>0$
+\begin{equation}\label{eq:account}
+\sum_{k}|\partial^*E_k'|_\varepsilon\ \le\ \sum_i|G_i|_\varepsilon+\text{\rm leak},\qquad
+\text{\rm leak}=2m\,\varepsilon^{-2}\,\mathcal H^2\bigl(\{\zeta=\varepsilon\}\cap\pr(\text{\rm weighted events})\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Trial regions.} The letters change only on fronts. So the boundary of $E_k'$ in $\{\zeta>\varepsilon\}$ lies in finitely many level sets of the Lipschitz functions $f_i^\pm-u_k$. By the coarea formula almost every level has finite area there. So $E_k'$ has finite perimeter. By Lemma~\ref{lem:generic} almost every point of $\Sl_k$ on a front lies on one front only, and this front is smooth there. If $W_k$ has the same value on both sides, the point is not in $\partial^*E_k'$. So $\partial^*E_k'$ consists, up to area zero, of the points where $W_k$ jumps.
+
+\emph{Rays above the cutoff.} Along a great arc $\zeta$ is a multiple of $\sin(\lambda+\lambda_0)$. So the part of a ray in $\{\zeta>\varepsilon\}$ is a single interval. It begins where the ray starts, or where it crosses $\{\zeta=\varepsilon\}$ upward. Follow the number $w J$, weight times area factor, along this interval. $J$ does not increase. At a slice $w$ drops by $|\Delta W_k|$ (Lemma~\ref{lem:pay}). At the end $wJ\ge0$. So for almost every ray
+\[
+(wJ)_{\text{begin}}\ \ge\ \sum_{\text{slices}}J\,|\Delta W_k|+\sum_{\text{crossings}}J\,(w_{\text{before}}-w_{\text{after}}) .
+\]
+Integrate over all rays with the measures of Lemma~\ref{lem:fronts}(c) and sum over the sources. The rays that begin above the cutoff contribute $\sum_i|G_i|_\varepsilon$ on the left, by Lemma~\ref{lem:launch}. The rays that cross $\{\zeta=\varepsilon\}$ upward with weight 1 contribute the area of the set of these crossing points. On each of the $2m$ fronts this set is a graph over its projection, so its area is at most $\varepsilon^{-2}$ times the area of the projection. On the right the slices give $\sum_k|\partial^*E_k'|_\varepsilon$. The crossings contribute a number that is not negative, as we show next. All integrals converge. The rays that begin above the cutoff have finite total area, and so have those that cross $\{\zeta=\varepsilon\}$ upward, since they do so in a graph over this set. Each ray has at most $3m-1$ slices and crossings. For almost every $\varepsilon$ the starting points, crossings and payments at height $\zeta=\varepsilon$ have area zero, because these surfaces have locally finite area, so only countably many levels can carry a positive part of it.
+
+\emph{Crossings.} Let $C$ be the surface in which a front of $G_i$ and a front of $G_j$ cross, over points that are regular for both. Exactly one ray of each front passes through a point of $C$. We claim that the rays of either source are smooth local coordinates on $C$. Let $f_i$, $f_j$ be the functions of the two fronts. Near a point of $C$ the rays of $G_i$ and $\lambda$ are smooth coordinates. Along a ray the position moves at unit speed in the direction $\pm\nabla f_i$ and $T$ changes at the rate $\pm1$, with $+$ for rays to the future. So $T-f_j$ changes at the rate $\pm(1-\nabla f_i\cdot\nabla f_j)$. This is not zero, since at a transversal crossing $\nabla f_i$ and $\nabla f_j$ are different unit vectors. So by the implicit function theorem $C=\{T=f_j\}$ is locally a graph $\lambda=\lambda(\text{ray})$, which is the claim for $G_i$, and for $G_j$ it follows in the same way.
+
+So a set of rays of measure zero, of either source, meets $C$ in a set of area zero. By Lemma~\ref{lem:generic} we may therefore leave out all exceptional rays of both sources, and through almost every point of $C$ there passes one ray of each, for which Lemma~\ref{lem:cross} holds. By Lemma~\ref{lem:fronts}(c) $J$ times the measure of the rays is the area element of $C$, for both sources. So the crossing terms of the two sources on $C$ add up to the integral over $C$ of the sum of the two weights before the crossing minus the sum after it. By Lemma~\ref{lem:cross} this is not negative.
+\end{proof}
+
+%=====================================================================
+\section{No escape at edges and corners}\label{sec:noescape}
+
+\subsection{Limits of weighted events}
+
+We now find the places where area could leak through the cutoff, and show that they are too small to matter. We first let the shifts go to zero at a fixed cutoff, and the cutoff to zero afterwards. Let $\WW$ be the set of all limits in $\MB$ of weighted events, for generic shifts that tend to zero. It is compact, because fronts are graphs over $\HS$ of bounded functions. A word is \emph{allowed} at an event $P\in\MB$ if it is the word at events $P_n\to P$, for shifts that tend to zero. A letter is allowed for $G_j$ at $P$ if it occurs in an allowed word. Since causal relations are closed and chronological relations are open:
+\begin{itemize}
+\item[(i)] if $+$ is allowed for $G_j$ at $P$, then $P\in J^+(\bar G_j)$, and if $-$ is allowed, then $P\in J^-(\bar G_j)$;
+\item[(ii)] if $0$ or $1$ is allowed for $G_j$ at $P$, then $P\notin I^\pm(\bar G_j)$;
+\item[(iii)] if $P\in\WW$ is a limit of events on future fronts of $G_i$, there is $Q\in\bar G_i$ with $T_P=T_Q+d(\pr P,\pr Q)$, and one of two cases holds. ($\alpha$) For some $k$, $P$ is not above $\Sl_k$, and there are two allowed words at $P$ that differ only in letter $i$ and give different values of $W_k$. ($\beta$) $P\in J^-(\bar G_j)$ for some $j\ne i$.
+\end{itemize}
+We call $Q$ the \emph{source point} of $P$. For past fronts reverse the time. In what follows we treat future fronts only. No shifts appear any more: $\bar G_i$ and $\Sl_k$ are the original surfaces.
+
+For the trial regions we need a second set. For a point $P\in\Sl_k$ in the open bulk, not on $M_k$, the \emph{right} value of $W_k$ is 1 on the side of $D_k$ and 0 on the other side. Let $\WW_k\subset\Sl_k$ be the set of those $P$ at which some allowed word gives $W_k$ the wrong value. For small shifts the points of $\{\zeta=\varepsilon\}\cap(E_k'\triangle E_k)$ are close to $\pr\WW_k$ or to $\pr M_k$. If $D_k=\emptyset$ we need no trial region, and we put $\WW_k=\emptyset$.
+
+Areas of neighborhoods of a compact set tend to the area of the set. So for fixed $\varepsilon$, with $\WW'=\WW\cup\bigcup_k\cl\WW_k$,
+\begin{equation}\label{eq:Theta}
+\begin{gathered}
+\limsup_{\delta\to0}\,(\text{leak})\le 2m\,\varepsilon^{-2}\,\Theta(\varepsilon),\qquad
+\limsup_{\delta\to0}\,\mathcal H^2\bigl(\{\zeta=\varepsilon\}\cap(E_k'\triangle E_k)\bigr)\le \Theta(\varepsilon),\\
+\Theta(\varepsilon)=\mathcal H^2\bigl(\{\zeta=\varepsilon\}\cap\pr\WW'\bigr).
+\end{gathered}
+\end{equation}
+
+\begin{proposition}\label{prop:Theta}
+$\varepsilon^{-2}\Theta(\varepsilon)\to0$ as $\varepsilon\to0$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:Theta}]
+By Lemma~\ref{lem:slices}(b) and \eqref{eq:account}, for almost all shifts and almost all $\varepsilon$,
+\[
+\sum_{k:\,D_k\ne\emptyset}|M_k|_\varepsilon-\varepsilon^{-2}\sum_{k:\,D_k\ne\emptyset}\mathcal H^2\bigl(\{\zeta=\varepsilon\}\cap(E_k'\triangle E_k)\bigr)\ \le\ \sum_i|G_i|_\varepsilon+\text{leak}.
+\]
+Let the shifts tend to zero at fixed $\varepsilon$, and then $\varepsilon\to0$. For small $\varepsilon$ all areas are continuous in $\varepsilon$, since the surfaces cross $\{\zeta=\varepsilon\}$ transversally, so the exceptional values of $\varepsilon$ do not matter.
+\end{proof}
+
+The rest of this section proves Proposition~\ref{prop:Theta}.
+
+\subsection{Away from the net}
+
+\begin{lemma}\label{lem:away}
+$\WW'\cap\bM\subset\NN$.
+\end{lemma}
+\begin{proof}
+\emph{Outputs near the boundary.} Let $b\in\bM\setminus\NN$ be not causally related to $\partial D_k$. We claim that all allowed words at $b$ give $W_k$ the same value, 1 if $b$ is on the side of $D_k$ and 0 if not. If $b$ is above $\CC$, let $V=I^-(b)\cap\CC$; below $\CC$ use $I^+(b)$; if $b\in\CC$ let $V$ be a small neighborhood of $b$ in $\CC$, inside one party or $O$. By (ii) and the definition of the sides,
+\begin{equation}\label{eq:V}
+\text{if $0$ is allowed for $G_j$ at $b$, then $V\subset X_j$; if $1$ is allowed, then $V\cap X_j=\emptyset$.}
+\end{equation}
+Indeed, $V$ is connected, because $\CC$ has slope below 1. If $V$ contained a point of $\partial X_j$, all events near $b$ would be in the chronological future or past of $G_j$. So $V$ lies in $X_j$ or outside, and the side of an event near $b$ is the side of the points of $\CC$ below or above it. In the same way $V\subset D_k$ or $V\cap D_k=\emptyset$, since $b$ is not causally related to $\partial D_k$.
+
+If $V\subset D_k$, then $b$ is not causally related to any point of $\CC\setminus D_k$. The edges of $X_k$ and of $X_{k\pm1}\supset D_k$ lie there. So by Lemma~\ref{lem:causal} only the letters $a_k=1$ and $a_{k\pm1}=0$ are allowed, and $W_k=1$. If $V\cap D_k=\emptyset$, suppose that $W_k=1$ for an allowed word. Then $a_k=1$ and $a_{k+1}=0$, so by \eqref{eq:V} $V\subset X_{k+1}\subset U$ and $V\cap X_k=\emptyset$. So the open set $V$ meets $D_k$, a contradiction. For $W_*$ let first $V\subset U$. If all letters are 1, then $V$ meets no $X_j$, so it lies in the closures of the disjoint regions $D_0$ and $D_1$, a contradiction. If $V\subset O$, all letters are 1.
+
+\emph{$\WW$.} Let $b\in\WW\cap\bM$ with source point $Q\in\bar G_i$. By Lemma~\ref{lem:causal} $b$ is causally related to a point $e\in\partial X_i$. It is in the future of $e$, since otherwise $e\in J^+(b)\subset J^+(Q)$, and then $e=Q=b$. In case ($\beta$) $b$ is in the same way in the past of a point $e'\in\partial X_j$. Then $e,b,e'$ are in causal order, and since no two points of $\CC$ are causally related, $b=e\in\NN$. In case ($\alpha$) $b$ is not above $\Sl_k$, whose boundary contains $\partial D_k$. If $b$ is in the future of a point $e''\in\partial D_k$, then $b=e''$, because $\Sl_k$ is a slice. If $b$ is in the past of $e''\in\partial D_k$, then $e,b,e''$ are in causal order and $b=e$. Otherwise $b$ is not causally related to $\partial D_k$, and if $b\notin\NN$, all allowed words give the same $W_k$, against ($\alpha$).
+
+\emph{$\WW_k$.} Let $b\in\bM\setminus\NN$ be a limit of points of $\WW_k$. Then $b\in\Sl_k$ is not causally related to $\partial D_k$, so the allowed values of $W_k$ near $b$ are right.
+\end{proof}
+
+\subsection{Along the arcs}
+
+\begin{lemma}[Edge estimate]\label{lem:edge}
+In a flat chart let $P=(x_P,t_P)$, where $x_P$ denotes the position in $(x,z)$-space, and let all slices below have slope at most $1-\gamma$ in a convex neighborhood that contains all points in question.
+\begin{itemize}
+\item[(a)] Let $P\in\WW$ have the source point $Q$. In case ($\alpha$) let $Q_1$ be a point of $\Sl_k$, and in case ($\beta$) a point of $\bar G_j$. If $Q_1$ differs from $Q$ by at most $E$ in position and in time, then $|x_P-x_Q|=t_P-t_Q\le2E/\gamma$.
+\item[(b)] Let $P$ and $Q_1$ be points of $\Sl_k$, and let $P$ be causally related to an event $Q$ that differs from $Q_1$ by at most $E$ in position and in time. Then $|x_P-x_Q|\le2E/\gamma$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $l=t_P-t_Q=|x_P-x_Q|$. In case ($\alpha$) $P$ is not above $\Sl_k\ni Q_1$, so $l\le E+(1-\gamma)|x_P-x_{Q_1}|\le E+(1-\gamma)(l+E)$. In case ($\beta$) let $Q'\in\bar G_j$ be in the future of $P$, and $l'=|x_{Q'}-x_P|$. Then $t_P+l'\le t_{Q'}$, and since $\bar G_j$ lies on a slice, $l+l'\le E+(1-\gamma)(l'+l+E)$. In both cases $\gamma l\le2E$.
+
+(b) $|x_P-x_Q|\le|t_P-t_Q|\le E+(1-\gamma)(|x_P-x_Q|+E)$.
+\end{proof}
+
+\begin{lemma}[Arcs]\label{lem:strips}
+Let $e_0$ be a point of $\NN$ that is not a vertex. There are a neighborhood of $e_0$ and a constant $C$ such that every point of $\WW'$ in this neighborhood at height $z$ lies within $Cz^3$ of one of the surfaces $G_i$, $M_k$ that own the arc.
+\end{lemma}
+\begin{proof}
+Sources that do not own the arc are not causally related to $e_0$ (Lemma~\ref{lem:causal}), so near $e_0$ they have a fixed letter, the one that they have on both sides of the arc.
+
+Let $P\in\WW$ be close to $e_0$, with source point $Q$. When $P\to e_0$, also $Q\to e_0$, because a limit of $Q$ is a point of $\bar G_i$ that is causally related to $e_0$. So $G_i$ owns the arc, and $e_0$ is the only such point. In case ($\beta$) the same holds for $\bar G_j$ and its point $Q'$. In case ($\alpha$) $D_k$ owns the arc, by Lemma~\ref{lem:arcs}. By Theorem~\ref{thm:surfaces}(c) all surfaces that own the arc have the same first two terms. So there is a point $Q_1$ of $G_j$ or $M_k$ with $E=Cz_Q^3$, and Lemma~\ref{lem:edge}(a) gives $|x_P-x_Q|\le Cz_Q^3$. In particular $z_Q\le2z_P$ if $z_P$ is small, and the claim follows.
+
+Let $P\in\WW_k$ be close to $e_0$. If $D_k$ does not own the arc, then $W_k$ has the right value near $e_0$ by Lemma~\ref{lem:arcs}. So $D_k$ owns the arc. Suppose first that a sign is allowed at $P$ for some source $G_j$ that owns the arc. Let $Q\in\bar G_j$ be causally related to $P$. As before $Q\to e_0$ when $P\to e_0$, and Lemma~\ref{lem:edge}(b) with $E=Cz_Q^3$ shows that $P$ is within $Cz_Q^3$ of $M_k$. Now suppose that no sign is allowed, and that the distance of $P$ from $M_k$ is more than $C_1z_P^3$. If $C_1$ is large, all surfaces that own the arc lie on the same side of $P$. So all letters are those of the party, or of $O$, on whose side $P$ lies, and $W_k$ has the right value by Lemma~\ref{lem:parties}.
+\end{proof}
+
+\subsection{Static cones}\label{sec:cones}
+
+In the half-space $\{t=0,\ z>0\}$ use $x=z\varrho(\cos\varphi,\sin\varphi)$. A cone given by a curve $\varrho(\varphi)$ has the area element $\sqrt{\varrho'^2+f(\varrho)^2}\,d\varphi\,d\lambda/\lambda$ with $f(\varrho)=\varrho\sqrt{1+\varrho^2}$, where $\lambda$ is the distance from $0$. So minimal cones correspond to geodesics of $d\varrho^2+f(\varrho)^2d\varphi^2$. A geodesic with smallest value $\varrho=c>0$ runs on both sides to $\varrho=\infty$. At $\varrho$ its angle differs from its limit by
+\[
+I_c(\varrho)=\int_\varrho^\infty\frac{f(c)\,du}{f(u)\sqrt{f(u)^2-f(c)^2}},\qquad \varrho\ge c .
+\]
+With $f(u)=f(c)/\cos v$ one finds $I_c(c)=\int_0^{\pi/2}dv/f'(u)$. Since $f'$ grows from 1 to $\infty$, $2I_c(c)$ decreases from $\pi$ to $0$ as $c$ grows from $0$ to $\infty$.
+
+Let $A$ be a sector of the plane with opening $\alpha\in(0,2\pi)$. If $\alpha<\pi$, take $c$ with $2I_c(c)=\alpha$ and let $[A]$ be the set of points with $\varrho>c$ whose angle $\varphi$ lies in $A$ and is more than $I_c(\varrho)$ away from both ends. If $\alpha=\pi$ let $[A]=A\times\{z>0\}$. If $\alpha>\pi$ let $[A]$ be the complement in $\{z>0\}$ of the closure of $[A^c]$. In all cases $K(A)$ is the boundary of $[A]$ in $\{z>0\}$, and $\cl K(A)$ contains in addition the two edges of $A$ and the origin. For the empty sector and the whole plane, $[A]$ is empty or everything and there is no cone. We also say that a point of the plane $\{z=0\}$ is in $[A]$ if it is in the open sector $A$.
+
+\begin{lemma}[Nesting]\label{lem:nest}
+If $A\subset A'$ are different sectors, the closure of $[A]$ in $\{z>0\}$ lies in $[A']$. If $A$ and $A'$ are disjoint, then $[A]\cap[A']=\emptyset$, and their closures in $\{z>0\}$ are disjoint unless $A'=A^c$.
+\end{lemma}
+\begin{proof}
+At fixed $\varrho$ the set $[A]$ is the sector $A$ with a margin removed at both ends if $\alpha<\pi$, and with a margin added if $\alpha>\pi$ (or it is empty, or everything). The margin $I_c(\varrho)$ grows with $c$ at fixed $\varrho$, and $c$ is larger for the smaller opening. So if $\alpha<\alpha'\le\pi$, $[A]$ has larger margins removed. If $\alpha\le\pi\le\alpha'$, nothing is added at $A$, nothing is removed at $A'$, and one of the margins is not zero. If $\pi\le\alpha<\alpha'$, pass to complements. The second statement is the first for $A\subset(A')^c$.
+\end{proof}
+
+\subsection{Corners}
+
+Let $v$ be a vertex, in a flat chart centered at $v$ in which the directions of the arcs at $v$ lie in $\{t=0\}$. Let $\hat D_k$ be the sector that $D_k$ fills at $v$, and $\hat X_i=\hat D_*\setminus\hat D_i$ that of $X_i$. Each of them is empty, everything, or one sector.
+
+\paragraph{Scaling up.} Let $P_n\in\WW\cup\WW_k$ be in the open bulk, $P_n\to v$, and let $r_n$ be the distance of $P_n$ from $v$ in the chart. Let $Q_n\in\bar G_j$ be causally related to $P_n$. We claim that $Q_n$ stays within $Cr_n$ of $v$. A limit of $Q_n$ is a point of $\bar G_j$ that is causally related to $v$. By Lemma~\ref{lem:causal} this is impossible for large $n$ if $v\notin\partial X_j$, and otherwise the limit is $v$. If the distance $r_n'$ of $Q_n$ from $v$ were not bounded by a multiple of $r_n$, scale by $1/r_n'$. By Theorem~\ref{thm:surfaces}(d) $Q_n$ tends, along a subsequence, to a point of the half-space $\{t=0,z\ge0\}$ at distance 1 from the origin, and $P_n$ tends to the origin. These two are not causally related, a contradiction.
+
+Now scale by $1/r_n$ and pass to a subsequence. $P_n$ tends to a point $(\xi,\eta)$ with position $\xi$, $z(\xi)\ge0$, time $\eta$, and $|\xi|^2+\eta^2=1$. The sources $G_j$ with $v\in\partial X_j$ tend to $K(\hat X_j)$. If $v\in\partial D_k$, the slices $\Sl_k$ tend to the graph of a function of slope at most $1-\gamma$ that vanishes on $\cl K(\hat D_k)$. Let $Y$ be the closed ball of radius $|\eta|$ around $\xi$ in the half-space $\{z\ge0\}$. The words allowed at $P_n$ have the following properties for large $n$.
+\begin{itemize}
+\item[(S1)] A sign can be allowed for $G_j$ only if $Y$ meets $\cl K(\hat X_j)$. If $\eta>0$ only $+$ can be allowed, if $\eta<0$ only $-$.
+\item[(S2)] Let $\eta\ne0$, and let $w$ be an interior point of $Y$ with $z(w)>0$ on none of the cones. If $0$ or $1$ is allowed for $G_j$, then it is $0$ if $w\in[\hat X_j]$ and $1$ if not.
+\item[(S3)] Let $\eta=0$. If $\xi\notin\cl K(\hat X_j)$, only one letter is allowed for $G_j$: it is $0$ if $\xi\in[\hat X_j]$ and $1$ if not.
+\end{itemize}
+(S1) holds because the points $Q_n$ have a limit after scaling, which lies in $\{t=0\}$ and is causally related to $(\xi,\eta)$. For (S2) let $\eta>0$. The event $(w,0)$ is in the chronological past of $(\xi,\eta)$. If $P_n$ is not in the future of $\bar G_j$, neither is any event on the straight line from $P_n$ down to $(w,0)$ (all in scaled coordinates). For large $n$ no event on this line is in the past of $\bar G_j$ either, since in the limit $\bar G_j$ lies in $\{t=0\}$ and $w$ is not on it. So the letter does not change along the line, and at the lower end it is the side of $w$. The same reasoning with $w=\xi$ gives (S3). If $v\notin\partial X_j$, then $\hat X_j$ is empty or everything, and only the letter 1 or only the letter 0 is allowed.
+
+\begin{lemma}[Corners]\label{lem:corner}
+Assume that $D_k$ has no edge at $v$, or that $Y$ does not meet $\cl K(\hat D_k)$ (for $\eta=0$: that $\xi\notin\cl K(\hat D_k)$). Then for large $n$ all allowed words at $P_n$ give $W_k$ the same value. It is $1$ if $\xi\in[\hat D_k]$, and $0$ if not. \end{lemma}
+\begin{proof}
+Write $w$ for the point of (S2) if $\eta\ne0$. If $Y$ does not meet $\cl K(\hat D_k)$, then $w\in[\hat D_k]$ exactly if $\xi\in[\hat D_k]$, and then $Y\subset[\hat D_k]$. We use Lemma~\ref{lem:nest} without further mention.
+
+\emph{Case 1: $v$ is not on $\partial O$.} Then $\hat X_j=\hat D_j^c$, and $K(\hat X_j)=K(\hat D_j)$. Let first $k\ne*$. If $\hat D_k$ is empty, then $a_k=0$ and $W_k=0$. If $\hat D_k$ is everything, then $a_k=1$, $\hat D_{k\pm1}$ are empty, $a_{k\pm1}=0$ and $W_k=1$. Otherwise $a_k$ is definite, by (S1) or (S3), and it is 1 exactly if $\xi\in[\hat D_k]$. If it is 0, $W_k=0$. If it is 1, then $Y$ (or $\xi$) lies in $[\hat D_k]$. The sectors $\hat D_{k\pm1}$ are disjoint from $\hat D_k$, so $[\hat D_{k\pm1}]$ and their cones do not meet $[\hat D_k]$. So $a_{k\pm1}=0$ and $W_k=1$. (If $z(\xi)=0$ use Lemmas~\ref{lem:parties} and \ref{lem:arcs}.)
+
+For $W_*$ we have to exclude that all letters are 1. If they are, no $\hat D_j$ is empty, and none is everything, because then its neighbors are empty. For $\eta\ne0$, $w$ lies in $[\hat D_0]$ and in $[\hat D_1]$, which are disjoint. For $\eta=0$ and $z(\xi)>0$, $\xi$ lies in the closure of every $[\hat D_j]$. Neighbors are disjoint, so $\hat D_{j+1}=\hat D_j^c$ for all $j$. This is impossible on a cycle of odd length. For $z(\xi)=0$ use Lemmas~\ref{lem:parties} and \ref{lem:arcs}.
+
+\emph{Case 2: $v$ is on $\partial O$, and two parties $L$ and $R$ meet there.} We write $L$, $R$ and $LR$ also for the sectors that they fill, alone and together. For $\hat D_i=\emptyset$, $L$ or $R$ the cone of $G_i$ is $K(LR)$, $K(R)$ or $K(L)$, and we say that $a_i$ has the \emph{type} $LR$, $R$ or $L$. For $\hat D_i=LR$ there is no cone, and $a_i=1$. A letter of type $A$ that is not a sign is 0 if $w\in[A]$, and 1 if not. If $Y$ does not meet $\cl K(A)$, no letter of type $A$ is a sign. By (A3) each of $L$ and $R$ lies in $(m-1)/2$ of the $D_i$.
+
+First let $\eta\ne0$.
+\begin{itemize}
+\item $\hat D_k=LR$. Then $a_k=1$, and $a_{k\pm1}$ have type $LR$. If $\xi\in[LR]$, all letters of type $LR$ are 0 and $W_k=1$. If not, $Y$ lies outside the closure of $[LR]$, so it does not meet the cones of $L$ and $R$. Then all letters are 1 and $W_k=0$.
+\item $W_*$. Some letter has type $LR$, because at most $m-1$ of the $D_i$ contain $L$ or $R$. So $W_*=1$ if $\xi\in[LR]$. If not, all letters are 1 as before and $W_*=0$.
+\item $\hat D_k=R$. Then $a_k$ has type $L$. If $\xi\in[R]$, then $Y\subset[R]$ does not meet the cones of $L$ and $LR$. So letters of type $L$ are 1, and those of types $LR$ and $R$ are 0. $\hat D_{k\pm1}$ is $\emptyset$ or $L$, so $a_{k\pm1}=0$ and $W_k=1$. If $\xi\notin[R]$, all letters of type $R$ are 1. Suppose $W_k=1$. Then $a_{k+1}=0$, so $\hat D_{k+1}$ is not $L$, hence it is empty. So neither $D_k$ nor $D_{k+1}$ contains $L$. If $D_j$ contains $L$, then $a_j$ has type $R$ or $\hat D_j=LR$, so $a_j=1$. By Lemma~\ref{lem:parity} $W_k=0$, a contradiction.
+\item $\hat D_k=L$. Exchange $L$ and $R$.
+\item $\hat D_k=\emptyset$. If $W_k=1$, then $a_k=1$, so $w\notin[LR]$. Then $w\notin[L]$ and $w\notin[R]$, so no letter is 0, a contradiction.
+\end{itemize}
+
+Now let $\eta=0$. If $z(\xi)=0$, then $\xi\ne0$ lies in a party, in $O$ or on one of the three arcs, and the claim is Lemma~\ref{lem:parties} or \ref{lem:arcs}. If $z(\xi)>0$, $\xi$ lies on at most one of the cones $K(L)$, $K(R)$, $K(LR)$, and only letters of the type of this cone are free. For $\hat D_k=LR$, $L$, $R$ and for $W_*$ the arguments above apply with $\xi$ in place of $w$ and $Y$: they use only letters of cones that do not contain $\xi$. Let $\hat D_k=\emptyset$ and suppose $W_k=1$. Then $a_k=1$, so $\xi\notin[LR]$, and $\xi$ is not in the closure of $[L]$ or $[R]$. So all letters of types $L$ and $R$ are 1. Since $a_{k+1}=0$, $a_{k+1}$ has type $LR$ and $\hat D_{k+1}=\emptyset$. By Lemma~\ref{lem:parity} $W_k=0$, a contradiction.
+
+\emph{Case 3: $v$ is on $\partial O$, with one party $L$.} This is case 2 without $R$. A letter has type $L$ if $\hat D_i=\emptyset$, and is 1 if $\hat D_i=L$. The arguments for $\hat D_k=LR$, $W_*$ and $\hat D_k=\emptyset$ apply with $L$ in place of $LR$.
+\end{proof}
+
+\begin{lemma}\label{lem:cornerstrip}
+There are $c,C>0$ and a function $\theta(r)\to0$ ($r\to0$) such that each point of $\WW'$ in the open bulk at distance $r$ from $v$ lies within $\theta(r)\,r$ of one of the surfaces $G_i$, $M_k$. If its height is $z\le cr$, it lies within $Cz^3/r^2$ of one of them.
+\end{lemma}
+\begin{proof}
+\emph{First claim, for $\WW$.} If it fails, there are $P_n\in\WW$ with $P_n\to v$ and distance at least $\theta r_n$ from all $G_i$, for some $\theta>0$. Scale as above. The source points $Q_n\in\bar G_i$ of $P_n$, for a fixed $i$, tend to a point $q\in\cl K(\hat X_i)$ with $\eta=|\xi-q|\ge0$. If $\eta=0$, then $\xi=q$, a contradiction. Let $\eta>0$. In case ($\beta$) $P_n$ is in the past of a source, against (S1). In case ($\alpha$) $P_n$ is not above $\Sl_k$, and two allowed words give different $W_k$. If $D_k$ has an edge at $v$, then in the limit
+\[
+\eta\le(1-\gamma)\dist(\xi,K(\hat D_k)),\qquad\text{so}\qquad \dist(\xi,K(\hat D_k))\ge\eta/(1-\gamma)>\eta .
+\]
+So $Y$ does not meet $\cl K(\hat D_k)$, and Lemma~\ref{lem:corner} says that $W_k$ has only one value. This is a contradiction. So $\eta=0$ always.
+
+\emph{First claim, for $\WW_k$.} Let $P_n\in\WW_k$ with $P_n\to v$ and distance at least $\theta r_n$ from $M_k$. If $D_k$ has an edge at $v$, then $|\eta|\le(1-\gamma)\dist(\xi,K(\hat D_k))$. If $\xi\in\cl K(\hat D_k)$, then $\eta=0$, a contradiction. Otherwise $Y$ does not meet $\cl K(\hat D_k)$. By Lemma~\ref{lem:corner} all allowed words give $W_k$ the value 1 if $\xi\in[\hat D_k]$ and 0 if not, which is the right value. This is a contradiction. If $D_k$ has no edge at $v$, Lemma~\ref{lem:corner} gives the right value again.
+
+\emph{Second claim.} If it fails, there are $P_n\in\WW'$ with $z_n/r_n\to0$ and distance more than $nz_n^3/r_n^2$ from all these surfaces. Scale as above. By the first claim $\eta=0$ and $\xi$ lies on one of the closed cones. Since $z(\xi)=0$ and $|\xi|=1$, $\xi$ is a point of an arc at $v$, scaled up. The proof of Lemma~\ref{lem:strips} applies near $\xi$ in the scaled picture: letters of sources that do not own this arc are fixed by (S3); source points and other causal partners of $P_n$ tend to $\xi$, because $\eta=0$; and by Theorem~\ref{thm:surfaces}(c) the surfaces that own the arc differ, before scaling, by at most $E=Cz^3/r_n^2$ at height $z$ near $\xi$. So $P_n$ is within $Cz_n^3/r_n^2$ of one of them, a contradiction for large $n$.
+\end{proof}
+
+In particular, near a vertex $v$ no point of $\WW$ in the open bulk has $v$ as its source point, since its scaled limit would have $\eta=|\xi|>0$. This is a statement about the limit. For shifts that are not zero, a corner ray may carry weight close to its shifted vertex.
+
+\subsection{The area that comes up}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Theta}]
+Lengths and areas on $\{\zeta=\varepsilon\}$ are those of $h$. Let $r_0>0$ be small. By Lemma~\ref{lem:away}, for small $\varepsilon$ the points of $\WW'$ with $\zeta=\varepsilon$ are close to $\NN$. In flat charts $\zeta=\Omega z$, and the surfaces $G_i$, $M_k$ cross $\{\zeta=\varepsilon\}$ near $\NN$ in curves.
+
+\emph{Outside the balls of radius $r_0$ around the vertices} these curves have bounded length, and by Lemma~\ref{lem:strips} $\pr\WW'$ lies within $C\varepsilon^3$ of them. The area is at most $C\varepsilon^3$.
+
+\emph{In the ball around a vertex, at distances $r\ge\varepsilon/c$,} by Lemma~\ref{lem:cornerstrip} $\pr\WW'$ lies in strips of width $C\varepsilon^3/r^2$ along these curves. The area is at most $C\int_{\varepsilon/c}^{r_0}\varepsilon^3r^{-2}\,dr\le Cc\,\varepsilon^2$.
+
+\emph{At distances $r\le\varepsilon/c$} scale by $1/\varepsilon$. The curves tend to compact parts of the curves in which the cones meet a plane $z=\text{const}$, and by Lemma~\ref{lem:cornerstrip} the set lies in a neighborhood of them whose width tends to zero. The area is $o(1)\,\varepsilon^2$ at fixed $c$.
+
+So $\limsup_{\varepsilon\to0}\varepsilon^{-2}\Theta(\varepsilon)\le Cc$. Here $c$ can be taken as small as we like, with the same $C$.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}, given Theorem~\ref{thm:surfaces}.
+
+%=====================================================================
+\section{The surfaces: proof of Theorem \ref{thm:surfaces}}\label{sec:surfaces}
+
+Standard theorems are quoted from \cite{GT} for scalar equations and from \cite{GM,DN} for systems. We work in the flat chart in which $X$ is star-shaped about $0$. Points are $(x,t,z)$, $\mathsf X\cdot\mathsf Y$ is the flat Lorentz product, and $r=\sqrt{|x|^2+z^2}$.
+
+\subsection{Polar form}\label{sec:polar}
+
+Let $S_+$ be the open unit half-sphere $\{\omega:|\omega|=1,\ \omega_z>0\}$ in $(x,z)$-space. For $M=\{e^{\rho(\omega)}(\omega,\tau(\omega))\}$ put $a=\nabla\rho$ and $b=\nabla\tau$. The induced flat metric is $e^{2\rho}(1+aa^T-cc^T)$ with $c=\tau a+b$. So the area of $M$ is
+\begin{equation}\label{eq:F}
+\int_{S_+}F\,\frac{d\omega}{\omega_z^2},\qquad F^2=1+|a|^2-|\tau a+b|^2-(a\times b)^2 ,
+\end{equation}
+and $\rho$ itself does not occur. The cone over $M$ is $t=r\,\tau(\omega)$, its slope is $(\tau^2+|b|^2)^{1/2}$. Where this is less than 1, $F^2$ is a positive definite quadratic polynomial in $a$, with coefficients $1-\tau^2$ along $b$ and $1-\tau^2-|b|^2$ across $b$, and with minimum $(1-\tau^2-|b|^2)/(1-\tau^2)>0$. So $F$ is strictly convex in $a$. In $(\tau,b)$, $F^2$ is a constant minus a non-negative quadratic form, so $F$ is concave, and strictly concave in $b$.
+
+\begin{definition}
+$\GG(X)$ is the set of all smooth extremal surfaces $M=\{e^\rho(\omega,\tau)\}$ over $S_+$ such that $\rho,\tau$ extend continuously to the equator with the values $\rho_0,\tau_0$ of \eqref{eq:star}, $\sup|\nabla\rho|<\infty$, and $\sup(\tau^2+|\nabla\tau|^2)<1$.
+\end{definition}
+
+We need a family of regions. For $0\le\mu\le1$ let $X_\mu$ have the data $(\mu\rho_0,0)$, and for $1\le\mu\le2$ the data $(\rho_0,(\mu-1)\tau_0)$. So $X_0$ is the unit disc at $t=0$ and $X_2=X$. All $X_\mu$ are star-shaped, and their edges lie on cones $t=|x|\tau(\psi)$ with a common bound $\kappa_0<1$ on the slope. At a vertex the two directions of $\partial X_\mu$ are opposite or span a spacelike plane for every $\mu$: for $\mu\le1$ there is no time, and for $\mu\ge1$ the times are multiplied by a factor in $[0,1]$. In this section $C$ and $c$ are positive constants that depend on $X$ only and hold for all $X_\mu$.
+
+\begin{lemma}[Size]\label{lem:size}
+On every $M\in\GG(X_\mu)$ we have $c+|t|\le r\le C$.
+\end{lemma}
+\begin{proof}
+The functions $1/z$, $x_i/z$, $t/z$, $\mathsf X\cdot\mathsf X/z$ on AdS$_4$ are linear functions on the hyperboloid, so on extremal surfaces they satisfy $\Delta f=2f$. If such an $f$ is positive near the edge, it is positive (see the proof of Lemma~\ref{lem:causal}). For $|t_1|\le c$ the function $(r^2-(t-t_1)^2)/z$ is positive near $\partial X_\mu$, because the edge is spacelike to $0$. So $r>|t|+c$. For large $C$ also $(C-\mathsf X\cdot\mathsf X)/z$ is positive, so $(r-|t|)(r+|t|)<C$, and $r\le C/c$.
+\end{proof}
+
+\subsection{Interior estimates}
+
+\begin{lemma}\label{lem:interior}
+Let $M\in\GG(X_\mu)$ with $|\nabla\rho|\le K$ and $\tau^2+|\nabla\tau|^2\le1-1/K$. Then $M$ is uniformly smooth near each of its points, in units of the height of the point. More precisely, let $q\in M$ have the direction $\omega_0\in S_+$, and let $h$ be the $z$-component of $\omega_0$. For $p\in\R^2$, $|p|<\frac12$, let $\omega(p)\in S_+$ be the point that one reaches from $\omega_0$ along a great arc of length $h|p|$ in the direction of $p$, and let $Y(p)$ be the point of $M$ in the direction $\omega(p)$, after the translation and the scaling that take $q$ to $(x,t,z)=(0,0,1)$. Then for $|p|\le\frac14$ all derivatives of $Y$ are bounded, $z$ is bounded below by a positive constant, and so is the metric that $Y$ induces, all by constants that depend only on $K$.
+\end{lemma}
+We call $Y$ the \emph{standard chart} of $M$ at $q$. The proof is in Appendix~\ref{sec:appint}. The disc $|p|\le\frac14$ contains a disc of fixed intrinsic radius around $q$ and lies in one of fixed intrinsic radius. So near each of its points, on the scale of the hyperbolic metric, $M$ is a graph over its tangent plane with uniform bounds on all derivatives.
+
+\subsection{Killing fields and a maximum principle}
+
+Let $M$ be a spacelike extremal surface. Choose future null normal fields $k,l$ with $\br{k,l}=-1$, let $\varpi$ be the connection form with $D^\perp k=\varpi k$, $D^\perp l=-\varpi l$, and write the second fundamental form as $\II=\phi\,k+\phi'\,l$. For a normal field $W=\alpha k-\beta l$ the linearized equation of extremal surfaces is $\LL W=0$, where
+\begin{equation}\label{eq:L}
+\begin{aligned}
+\LL_1(\alpha,\beta)&=\bigl(-(\nabla+\varpi)^2+2+\phi\cdot\phi'\bigr)\alpha-|\phi|^2\beta,\\
+\LL_2(\alpha,\beta)&=\bigl(-(\nabla-\varpi)^2+2+\phi\cdot\phi'\bigr)\beta-|\phi'|^2\alpha .
+\end{aligned}
+\end{equation}
+This is the normal Jacobi equation $-\Delta^\perp W+2W-\sum\br{\II_{ij},W}\II_{ij}=0$ in components \cite{EF}, \cite[eq.~(42)]{CanliMap}. $\phi$ and $\phi'$ are real symmetric tensors on a spacelike surface, so $|\phi|^2,|\phi'|^2\ge0$, and the two equations help each other. The normal part of a Killing field solves $\LL W=0$. It is spacelike exactly if $\alpha\beta>0$.
+
+\begin{lemma}\label{lem:max}
+Let $M$ be connected and let $\Phi=(\Phi_1,\Phi_2)$ have $\Phi_1,\Phi_2>0$ and $\LL_1\Phi,\LL_2\Phi\ge0$. Let $\LL(\alpha,\beta)=0$. If the lower limits of $\alpha/\Phi_1$ and $\beta/\Phi_2$ at the ends of $M$ are $\ge0$, then $\alpha,\beta\ge0$. If they are positive, then $\alpha,\beta>0$.
+\end{lemma}
+\begin{proof}
+For $r_1=\alpha/\Phi_1$ and $r_2=\beta/\Phi_2$, \eqref{eq:L} gives
+\[
+-\Delta r_1-\frac{2}{\Phi_1}\br{(\nabla+\varpi)\Phi_1,\nabla r_1}+\frac{\LL_1\Phi}{\Phi_1}\,r_1=|\phi|^2\frac{\Phi_2}{\Phi_1}\,(r_2-r_1),
+\]
+and the same with 1 and 2 exchanged. Suppose that the smaller of the two infima is $c_0<0$. It is attained inside, say $r_1=c_0$ at a point. Then $f=r_1-c_0\ge0$ satisfies $-\Delta f+(\text{first order})+g f\ge0$ with $g\ge0$, because $r_2\ge c_0$ and $c_0<0$. By the strong maximum principle $f\equiv0$, against the behavior at the ends. So $\alpha,\beta\ge0$. If the lower limits are positive and one of the ratios vanishes at a point, the same argument with $c_0=0$ gives a contradiction.
+\end{proof}
+
+We use two consequences. (i) If $\Phi_1,\Phi_2$ tend to infinity at all ends and $\LL W=0$ with $W$ bounded, then $W=0$. Apply the lemma to $\pm W$. Here components refer to a normal frame in which $W$ is bounded. (ii) The scaling field $\mathcal Z=x\,\partial_x+t\,\partial_t+z\,\partial_z$ has positive $\alpha,\beta$ on each $M\in\GG(X_\mu)$ for the right order of $k,l$, because the cone over $M$ is spacelike. We take $k$ to be the normal with $\alpha=-\br{\mathcal Z,l}>0$ and $\beta=\br{\mathcal Z,k}>0$.
+
+\subsection{Behavior at the edge}
+
+\begin{lemma}\label{lem:normal}
+Let $A$ be a sector with opening in $(0,2\pi)$ in the plane $\{t=0,z=0\}$ and $N$ the unit normal of $K(A)$ in $\{t=0\}$ that points out of $[A]$. Let $V$ be a constant vector without $z$-component, $V^t$ its time component. If $N\cdot V>|V^t|$ in the limit at both edges of $K(A)$, then $N\cdot V\ge(1+c)|V^t|$ and $N\cdot V\ge c$ on $K(A)$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+Let $\alpha<\pi$ first, and let $V_0$ be the constant unit vector in $\{t=0\}$ that points from $A$ along the bisector to the opposite side, and $f_0=N\cdot V_0$. At height $z$ the cone is the curve $\varrho(\varphi)$ of Section~\ref{sec:cones}. Going out from the bisector, both $\varrho$ and the angle to the bisector grow, so the distance from the bisector grows. So $K(A)$ is a graph over the plane orthogonal to $V_0$, and $f_0>0$, also in the limit at the edges, where $f_0=\sin(\alpha/2)$. For $\alpha>\pi$ use the cone of $A^c$ and change the sign of $V_0$, and for $\alpha=\pi$ let $V_0=N$. Let $f=N\cdot V$. The functions $f/z$ and $f_0/z$ are normal parts of Killing fields of hyperbolic space, so they solve $(-\Delta+2-|\II|^2)u=0$. The ratio $f/f_0$ is constant along rays from the origin, so it is a function on a compact arc. It satisfies an elliptic equation without zeroth-order term, so it has no minimum inside the arc unless it is constant. At the ends it is positive. So $f\ge c>0$. Next, $\Delta(1/z)=2/z$ gives $(-\Delta+2-|\II|^2)\bigl((f-|V^t|)/z\bigr)=|\II|^2|V^t|/z\ge0$. Divide by $f/z$: the ratio $(f-|V^t|)/f$ is again a function on the arc, it has no minimum inside, and it is positive at the ends.
+\end{proof}
+
+\begin{lemma}\label{lem:blowup}
+Let $M_n\in\GG(X_{\mu_n})$ satisfy the bounds of Lemma~\ref{lem:interior} with a common $K$. Let $e_n\in\partial X_{\mu_n}$ and $\lambda_n\to\infty$. A subsequence of $\lambda_n(M_n-e_n)$ converges, smoothly on compact sets in $\{z>0\}$ and uniformly on compact sets in $\{z\ge0\}$, to an extremal surface $M_\infty$. Its edge is either a spacelike line, and then $M_\infty$ is the vertical half-plane over it; or it consists of two rays that span a spacelike plane, and then in the chart in which this plane is $\{t=0\}$ and the corner is at $0$, $M_\infty=K(A)$ for the sector $A$ between them.
+\end{lemma}
+\begin{proof}
+Let $e_n=e^{\rho_0}(\omega_n,\tau_0)$, and let $\Pi_n$ be the half-plane orthogonal to $\omega_n$ in $(x,z)$-space. The point of $M_n$ in the direction $\omega$ has the position $e^{\rho(\omega)}\omega$ in $(x,z)$-space. Let $P(\omega)$ be the orthogonal projection of this position to $\Pi_n$. For a unit tangent vector $w$ at $\omega$ the derivative of $P$ is $e^\rho$ times the projection of $w+(\nabla\rho\cdot w)\,\omega$, and this differs from $w$ by at most $(1+K)|\omega-\omega_n|$. Use the projection of $\omega$ to $\Pi_n$ as coordinates on a small cap $|\omega-\omega_n|\le c_K$. The cap is then a half-disc, which is convex, and the symmetric part of the matrix $DP$ is bounded below by a positive constant if $c_K$ is small. So $P$ is one-to-one on the cap with Lipschitz inverse. It maps the equator to $z=0$ and $\omega_n$ to $0$, so its image contains a half-disc of radius $c_K'$ around $0$. The points of $M_n$ with $|\omega-\omega_n|\ge c_K$ have distance at least $c_K''$ from $e_n$, since $r\ge c$. So the points of $M_n$ at distance less than $\min(c_K',c_K'')$ from $e_n$ form one sheet, the graph over a part of $\Pi_n$ of two functions, the position along $\omega_n$ and the time, with Lipschitz constants at most $C(K)$. After scaling by $\lambda_n\to\infty$ this sheet covers every bounded part of $\Pi_n$, and no other part of $M_n$ stays in a bounded set. This and Lemma~\ref{lem:interior} give the convergence to a surface $M_\infty$ that is such a graph over a whole half-plane, and whose edge is the limit of the scaled edges.
+
+These edges are arcs of bounded curvature with finitely many vertices. The vertices have different fixed angles $\psi$, so at most one of them stays at a bounded distance after scaling. So the limit is a line, or a pair of rays whose corner is some finite point. The directions at the vertices stay in a compact set of pairs that are opposite or span a spacelike plane, because for $\mu\ge1$ this plane has $\mu-1$ times the slope of the one for $X$, and for $\mu\le1$ there is no time. (For $\mu_n\to0$ a pair can become opposite in the limit.)
+
+\emph{A line.} Let $s$ be the length along the line and $(n,t')$ flat orthonormal coordinates orthogonal to it. A boundary point $b=(s_0,n_0,t_0)$ with $|n_0|>|t_0|$ is spacelike to the line. Scaled back it is spacelike to $\partial X_{\mu_n}$ for large $n$: near $e_n$ because of the convergence, and at scaled distances larger than a constant times $|b|$ because two points of $\partial X_{\mu_n}$ have time difference at most $\kappa_0$ times their distance. So the function $f_b$ of \eqref{eq:fb} is positive on $M_n$ (proof of Lemma~\ref{lem:causal}), and in the limit
+\[
+(s-s_0)^2+(n-n_0)^2+z^2-(t'-t_0)^2\ge0\qquad\text{on }M_\infty .
+\]
+Take $s_0=s$ and, by continuity, $n_0=\pm c$, $t_0=\pm c$ with all four choices of signs. For $c\to\infty$ this gives $\pm n\pm t'\le0$ for all signs, so $n=t'=0$.
+
+\emph{Two rays.} $M_n$ and its edge lie on the cone $t=r\tau$, which has slope at most $(1-1/K)^{1/2}$. Its limit is a slice that contains $M_\infty$ and the corner $0$. So $r^2-t^2\ge c(r^2+t^2)$ on $M_\infty$. The functions $t/z$ and $g=(1+r^2-t^2)/z$ satisfy $\Delta f=2f$, so $\operatorname{div}\bigl(g^2\nabla\frac{t}{1+r^2-t^2}\bigr)=0$. The function $t/(1+r^2-t^2)$ tends to 0 at the two rays, at $0$ and at infinity. So it is zero, and $M_\infty$ is a minimal surface in the hyperbolic space $\{t=0\}$.
+
+It remains to show that $K(A)$ is the only such surface with this edge. Passing to $A^c$ if necessary, let the opening of $A$ be at most $\pi$. An inversion about a point of the opposite sector maps $A$ to a convex lens (or a disc) $A_1$, and $K(A)$ and $M_\infty$ to minimal surfaces $K_1$ and $M_1$ whose union with $\partial A_1$ is compact. Let $0$ be inside $A_1$. For small $\lambda$ the surface $\lambda K_1$ does not meet $M_1$. Suppose there is a first $\lambda<1$ at which it does. The edges $\lambda\partial A_1$ and $\partial A_1$ are disjoint, so the contact is at an interior point, and by the strong maximum principle $\lambda K_1\subset M_1$. But $\lambda\partial A_1$ is not in the closure of $M_1$. So there is no contact for $\lambda<1$, and in the same way, coming from $\lambda=\infty$, none for $\lambda>1$. Every point of the half-space lies on some $\lambda K_1$, so $M_1\subset K_1$, and $M_1=K_1$.
+\end{proof}
+
+\subsection{The slope bound}
+
+\begin{proposition}\label{prop:slope}
+There is a constant $K$ that depends only on $X$ such that $|\nabla\rho|\le K$ and $\tau^2+|\nabla\tau|^2\le1-1/K$ for all $M\in\GG(X_\mu)$, $0\le\mu\le2$.
+\end{proposition}
+\begin{proof}
+Let $n$ and $u$ be the outward and the future unit normal of $\partial X_\mu$ in the boundary, orthogonal to each other. That $X_\mu$ is star-shaped means that $\mathcal Z\cdot(n\pm u)>0$ along the edge, with both one-sided normals at a vertex. By compactness there is a number $c_1>0$ such that for all $\mu$ the two Killing fields $V=\mathcal Z\pm c_1\partial_t$ satisfy
+\begin{equation}\label{eq:V2}
+V\cdot(n+u)\ge c\quad\text{and}\quad V\cdot(n-u)\ge c\qquad\text{along }\partial X_\mu .
+\end{equation}
+
+\emph{Step 1. For $M\in\GG(X_\mu)$ the components $\alpha_V,\beta_V$ of the normal part of $V$ are positive.} We use Lemma~\ref{lem:max} with $\Phi=(\alpha_{\mathcal Z},\beta_{\mathcal Z})$. Let $q_n\in M$ tend to an end, that is, to a point $e$ of $\partial X_\mu$. The surface $M$ has some bound $K_M$ as in Lemma~\ref{lem:interior}. So by Lemma~\ref{lem:blowup}, scaling by $1/z(q_n)$, the tangent planes of $M$ at $q_n$ tend, along a subsequence, to a tangent plane of a vertical half-plane or of a cone $K(A)$. The fields $V$ and $\mathcal Z$ at $q_n$ tend to the constant vectors $V(e)$ and $\mathcal Z(e)$, in flat components. So the ratio $\alpha_V/\alpha_{\mathcal Z}=(V\cdot l)/(\mathcal Z\cdot l)$ tends to the corresponding ratio for the limits. For a vertical half-plane the null normals are multiples of $n\pm u$, and by \eqref{eq:V2} numerator and denominator have the same strict sign. For a cone $K(A)$ at a vertex the null normals are multiples of $N\pm\partial_t$, and by \eqref{eq:V2} and Lemma~\ref{lem:normal} the same holds. The ratio for $\beta$ is treated in the same way. So all lower limits are positive, and Lemma~\ref{lem:max} applies.
+
+\emph{Step 2.} Since both signs are allowed in $V$, the normal part of $Y=c_1\partial_t$ satisfies $|\alpha_Y|<\alpha_{\mathcal Z}$ and $|\beta_Y|<\beta_{\mathcal Z}$. Let $\hat k=(\hat\kappa,1)$ and $\hat l=(\hat\lambda,1)$ be the null normals of $M$ with time component 1, where $\hat\kappa,\hat\lambda$ are unit vectors in $(x,z)$-space. Since $\partial_t\cdot\hat k=\partial_t\cdot\hat l=-1$,
+\[
+\mathsf A:=\mathcal Z\cdot\hat k\ \ge\ c_1,\qquad \mathsf B:=-\mathcal Z\cdot\hat l\ \ge\ c_1 .
+\]
+By Lemma~\ref{lem:size} $\mathsf A,\mathsf B\le C$. With $\mathcal Z=(r\omega,t)$ we have $\mathsf A+\mathsf B=r\,\omega\cdot(\hat\kappa-\hat\lambda)$, so $|\hat\kappa-\hat\lambda|\ge c$. The vector $\hat\kappa-\hat\lambda$ is normal to the projection of $M$ to $(x,z)$-space, the surface $r=e^{\rho(\omega)}$. So
+\[
+\frac1{\sqrt{1+|\nabla\rho|^2}}=\frac{\omega\cdot(\hat\kappa-\hat\lambda)}{|\hat\kappa-\hat\lambda|}=\frac{\mathsf A+\mathsf B}{r\,|\hat\kappa-\hat\lambda|}\ \ge\ c .
+\]
+The normal of the cone over $M$ is the combination of $\hat k$ and $\hat l$ that is orthogonal to $\mathcal Z$, that is, $(\mathsf B\hat k+\mathsf A\hat l)/(\mathsf A+\mathsf B)$. Its spatial part is the gradient of $r\tau$, so
+\[
+1-\tau^2-|\nabla\tau|^2=1-\frac{|\mathsf B\hat\kappa+\mathsf A\hat\lambda|^2}{(\mathsf A+\mathsf B)^2}=\frac{\mathsf A\mathsf B\,|\hat\kappa-\hat\lambda|^2}{(\mathsf A+\mathsf B)^2}\ \ge\ c .\qedhere
+\]
+\end{proof}
+
+From now on Lemmas~\ref{lem:interior} and \ref{lem:blowup} hold for all $M\in\GG(X_\mu)$ with constants that depend on $X$ only.
+
+\subsection{The linearized equation}
+
+Let $C^{k,\alpha}$ be the H\"older spaces of normal fields on $M$, with a fixed exponent $0<\alpha<1$, given by the components in the normal frame $E_1=\partial_t^\perp/|\partial_t^\perp|$ and $E_2$, a unit normal orthogonal to $E_1$ that depends continuously on the point. The norm is that of the two component functions. It is the supremum over $q\in M$ of the norm on the disc $|p|\le\frac14$ of the standard chart at $q$. By Lemma~\ref{lem:interior} the frame and its connection form have bounded derivatives of all orders in these charts.
+
+\begin{lemma}\label{lem:linear}
+There is a constant $C$ that depends only on $X$ with $\|W\|_{2,\alpha}\le C\|\LL W\|_{0,\alpha}$ for all bounded $W$ on all $M\in\GG(X_\mu)$, $0\le\mu\le2$.
+\end{lemma}
+\begin{proof}
+By the interior Schauder estimates for systems \cite{DN} it is enough to bound $\sup|W|$. Suppose that this fails. Then there are $M_n\in\GG(X_{\mu_n})$ and $W_n$ with $\sup|W_n|=1$, $\|\LL W_n\|_{0,\alpha}\to0$ and $|W_n(q_n)|\ge\frac12$. If $z(q_n)$ stays away from 0, a subsequence of $M_n$ converges to some $M\in\GG(X_\mu)$, by Proposition~\ref{prop:slope} and Lemma~\ref{lem:interior}. If $z(q_n)\to0$, scale by $1/z(q_n)$ around the nearest point of the edge, which is at a distance of at most $Cz(q_n)$ from $q_n$. By Lemma~\ref{lem:blowup} a subsequence converges to a vertical half-plane or a cone $K(A)$. In each case $W_n$ converges on this surface to a bounded $W\ne0$ with $\LL W=0$. Now each of these surfaces has a $\Phi$ as in Lemma~\ref{lem:max} that tends to infinity at all ends, so $W=0$, a contradiction. For $M\in\GG(X_\mu)$ take the normal part of $\mathcal Z$: its components in the hyperbolic normalization are $\mathsf A$ and $\mathsf B$ divided by $z$, up to bounded factors. For the half-plane $\{x_1=0\}$, where $\II=0$, take $\Phi_1=\Phi_2=(1+x_2^2+z^2)/z$. For $K(A)$ take $\Phi_1=\Phi_2=(1+r^2)f_0/z$ with $f_0$ and $V_0$ from the proof of Lemma~\ref{lem:normal}. This is the normal part of the Killing field $V_0+r^2V_0-2(V_0\cdot\mathsf X)\mathsf X$ of the hyperbolic space $\{t=0\}$, since $\mathsf X$ is tangent to the cone. It is positive and tends to infinity at the edges, at the origin and at infinity. For surfaces in $\{t=0\}$ the normal part of a Killing field of this space has $\Phi_1=\Phi_2$ and solves $\LL\Phi=0$.
+\end{proof}
+
+\subsection{Existence}
+
+\begin{proposition}\label{prop:exist}
+$\GG(X)$ is not empty.
+\end{proposition}
+\begin{proof}
+Let $I$ be the set of all $\mu\in[0,2]$ for which there is an $M\in\GG(X_\mu)$ with $\LL:C^{2,\alpha}\to C^{0,\alpha}$ an isomorphism. For $\mu=0$ the half-sphere $r=1$, $t=0$ is extremal. It is a hyperbolic plane with $\II=0$ and flat normal bundle, so $\LL=-\Delta+2$ on each of two components, which is an isomorphism by Lemma~\ref{lem:weights} with $a=0$. So $0\in I$. We show that there is a number $\eta_*>0$ such that $\mu\in I$ implies $\mu'\in I$ for all $\mu'\in[0,2]$ with $|\mu'-\mu|\le\eta_*$, where $\mu,\mu'$ both lie in $[0,1]$ or both in $[1,2]$. Then finitely many steps lead from 0 to 2.
+
+\emph{Moving the edge.} Let $M\in\GG(X_\mu)$ be as in the definition of $I$ and $\eta=\mu'-\mu$. The map $\mathsf X\mapsto\mathsf X+\mathsf D(x)$ takes $\partial X_\mu$ to $\partial X_{\mu'}$, where at $x=|x|(\cos\psi,\sin\psi)$
+\[
+\mathsf D(x)=\bigl((e^{\eta\rho_0(\psi)}-1)\,x,\ 0\bigr)\ \text{ if }\mu,\mu'\le1,\qquad
+\mathsf D(x)=\bigl(0,\ \eta\,|x|\,\tau_0(\psi)\bigr)\ \text{ if }\mu,\mu'\ge1 .
+\]
+$\mathsf D$ is homogeneous of degree one, vanishes at 0, and has Lipschitz constant at most $C|\eta|$. Smooth it at the scale $z$: let $\hat{\mathsf D}(x,z)=\int\chi(y)\,\mathsf D(x-zy)\,d^2y$ with a smooth function $\chi$ of integral 1 and compact support. Then $\hat{\mathsf D}(x,0)=\mathsf D(x)$, $|\hat{\mathsf D}(x,z)-\mathsf D(x)|\le C|\eta|z$, and $|\partial^j\hat{\mathsf D}|\le C_j|\eta|z^{1-j}$ for $j\ge1$. The map $\Psi(x,t,z)=((x,t)+\hat{\mathsf D}(x,z),\,z)$ is close to an isometry near each point $q$: compose it with the translation and scaling that take $q$ to $(0,0,1)$ and with those that take $\Psi(q)$ to $(0,0,1)$. The result is $\mathsf X\mapsto\mathsf X+z_q^{-1}\bigl(\hat{\mathsf D}(x_q+z_qx,\,z_qz)-\hat{\mathsf D}(x_q,z_q)\bigr)$, where $x_q$, $z_q$ belong to $q$. On each compact subset of $\{z>0\}$ it differs from the identity by at most $C_j|\eta|$ in $C^j$, for all $j$, with $C_j$ independent of $q$. So the standard charts of $M$, followed by $\Psi$, are charts of $\Psi(M)$ that differ from those of $M$ by $C_j|\eta|$.
+
+\emph{Solving.} We use the graphs $S_W$ over $S=\Psi(M)$ and the map $P_S$ of Lemma~\ref{lem:graph} in the appendix. $W$ consists of two functions on $S$. We identify functions on $S$ and on $M$ by comparing their values at $\Psi(\mathsf X)$ and $\mathsf X$. The graph $S_W$ is extremal exactly if $P_S(W)=0$. By Lemma~\ref{lem:linear} $\|\LL^{-1}\|\le C$, with a constant that does not depend on $\mu$ and $M$. So by Lemma~\ref{lem:graph}(d) $P_M'(0)$ is an isomorphism from $C^{2,\alpha}$ to $C^{0,\alpha}$ whose inverse is bounded by $C$. By part (c) the same holds for $\mathsf T=P_S'(0)$ with the bound $2C$, if $|\eta|\le\eta_*$ and $\eta_*$ is small. The equation $P_S(W)=0$ is the same as
+\[
+W=-\mathsf T^{-1}\bigl(P_S(0)+[P_S(W)-P_S(0)-\mathsf TW]\bigr).
+\]
+By parts (b) and (c) the right side maps the ball $\|W\|_{2,\alpha}\le C_1|\eta|$ to itself and contracts it by the factor $\frac12$, if $C_1$ is large and then $\eta_*$ is small. So there is a solution $W$ with $\|W\|_{2,\alpha}\le C_1|\eta|$. It need not decay at the vertices, where the tangent cone of $\Psi(M)$ need not be that of the surface we look for. This is why it is enough that $\mathsf D$ is Lipschitz. Let $\widetilde M=S_W$. All constants depend on $X$ only, so one $\eta_*$ serves for all $\mu$.
+
+\emph{$\widetilde M\in\GG(X_{\mu'})$.} $P_S(W)=0$ is an elliptic system: after a change of sign in the second component, its terms of second order are a small perturbation of $-\gamma^{ij}\partial_i\partial_jW^A$, where $\gamma$ is the metric of $S$. So its Schauder estimates bound all derivatives of $W$ in the standard charts, and $\widetilde M$ is smooth. The displacement by $W$ has flat size at most $C|\eta|z$, so $\widetilde M$ extends continuously to the edge $\partial X_{\mu'}$. Positions and flat tangent planes of $\widetilde M$ differ from those of $M$ by at most $C|\eta|$. So for small $\eta_*$ the projection of $\widetilde M$ to $(x,z)$-space is transversal to the rays from $0$, with a uniform angle, and the cone over $\widetilde M$ is spacelike with a uniform bound. The map from $M\cong S_+$ to $\widetilde M$ and on to the directions in $S_+$ is a local diffeomorphism. It extends continuously to the equator as the identity, because $\mathsf D$ does not change the angle $\psi$. So it is proper, and since $S_+$ is simply connected it is a diffeomorphism. So $\widetilde M$ has the polar form with bounded $\nabla\rho$ and $\sup(\tau^2+|\nabla\tau|^2)<1$.
+
+\emph{Two systems of charts on $\widetilde M$.} By Proposition~\ref{prop:slope} and Lemma~\ref{lem:interior} $\widetilde M$ now has standard charts of its own, with bounds that depend on $X$ only. The standard charts of $M$, followed by $\Psi$ and the displacement by $W$ and normalized again, are a second system of charts. All their derivatives are bounded, too, and so are the metrics that they induce, from above and below. We claim that both systems define the same H\"older spaces, with norms that differ at most by a constant factor. Let $\tilde q\in\widetilde M$ have the direction $\tilde\omega$ and let $\tilde h$ be the $z$-component of $\tilde\omega$. Let $\tilde Y(p)$ be the chart of the second system at $\tilde q$, and $\hat Y(p)$ the difference of $\tilde Y(p)$ and $\tilde Y(0)$, without its $t$-component. The point $\tilde Y(p)$ of $\widetilde M$ has the direction
+\[
+\omega=\frac{\tilde\omega+\tilde h\,\hat Y(p)}{|\tilde\omega+\tilde h\,\hat Y(p)|},
+\]
+and its coordinate $p'$ in the standard chart at $\tilde q$ is $\tilde h^{-1}$ times the vector in the tangent plane at $\tilde\omega$ that the exponential map of the sphere takes to $\omega$. For $|p|\le c$ this is a smooth function of $\hat Y(p)$ with bounds that do not depend on $\tilde h\le1$. So all derivatives of $p\mapsto p'$ are bounded. The metric of $\widetilde M$ is bounded from above and below in both charts, so the determinant of $dp'/dp$ is bounded below, and the inverse map has bounded derivatives, too. By the same formula, charts of the same system with nearby centers differ by maps with bounded derivatives. Finitely many such small discs, whose number does not depend on $\tilde q$, cover the disc on which a norm is taken. This proves the claim.
+
+\emph{The operator of $\widetilde M$.} By part (c) $P_S'(W)$ is an isomorphism from $C^{2,\alpha}$ to $C^{0,\alpha}$ if $\eta_*$ is small. The part normal to $\widetilde M$ of $V=V^AE_A$ depends on $V$ by a matrix, in the frames of $S$ and of $\widetilde M$, and so do the products of a normal vector of $\widetilde M$ with $E_1$ and $E_2$. The entries of both matrices have bounded derivatives of all orders. Their determinants are bounded away from zero, because the normal plane of $\widetilde M$ is close to the span of $E_1$ and $E_2$. So both matrices define isomorphisms of $C^{2,\alpha}$ and of $C^{0,\alpha}$, and by part (d) $\LL:C^{2,\alpha}\to C^{0,\alpha}$ is an isomorphism on $\widetilde M$. Hence $\mu'\in I$. Lemma~\ref{lem:linear} bounds the inverse of this operator by the same constant $C$ as before the step. So no loss builds up, and the next step can have the same size.
+\end{proof}
+
+Let $M\in\GG(X)$. It has the properties in Theorem~\ref{thm:surfaces}(b), and (d) is Lemma~\ref{lem:blowup} for $\mu_n=2$ and $e_n=v$.
+
+\subsection{The rate at the edges}\label{sec:rate}
+
+We prove Theorem~\ref{thm:surfaces}(c). Take an arc $e(s)$, parametrized by flat length, so that $e'\cdot e'=1$ in the flat Lorentz product, in any flat chart, and the model surface $M_0=\{(e(s)+\frac12e''(s)z^2,\,z)\}$. For a surface with flat mean curvature vector $\bar H$ the mean curvature vector in $g$ is $z^2(\bar H+2\,\partial_z^\perp/z)$. On $M_0$ the first term in the bracket is $2e''-2(e''\cdot e'')z\,\partial_z+O(z^2)$ and the second is $-2e''+2(e''\cdot e'')z\,\partial_z+O(z^2)$, with the flat product. They cancel up to $O(z^2)$. So the mean curvature vector of $M_0$ in $g$ has flat components $z^4$ times smooth functions of $(s,z)$, and length $O(z^3)$.
+
+By Lemma~\ref{lem:blowup} $M$ becomes a vertical half-plane when it is scaled up at a point of the arc, and this does not depend on the chart. The convergence is uniform along the arc away from its ends. The same holds for $M_0$.
+
+\emph{One graph.} We claim that near the arc $M$ is the graph over $M_0$ of one pair of functions $W$, in the sense of Lemma~\ref{lem:graph}, and that the $C^{2,\alpha}$ norm of $W$ in the hyperbolic unit ball $B_1(q)$ around $q\in M_0$ tends to 0 as $z(q)\to0$. Take $q$ to $(0,0,1)$ by a translation and a scaling, let $Y_0(p)$ be a chart of $M_0$ at $q$ with uniform bounds, as in Lemma~\ref{lem:graph}, and consider the map
+\[
+(p,w^1,w^2)\ \mapsto\ Y_0(p)+w^AE_A(p)
+\]
+from $\R^4$ to $(x,t,z)$-space. At $w=0$ its derivative is invertible with a uniform bound, because the tangent plane and the normal plane of a uniformly spacelike surface span the space uniformly. So by the inverse function theorem $(p,w)$ are coordinates on a neighborhood of $q$ of a fixed size, with uniform bounds. As $z(q)\to0$, $M_0$ and $M$ tend smoothly to the same half-plane. In the proof of Lemma~\ref{lem:blowup} we saw that $M$ has only one sheet there. So in these coordinates $M$ is one sheet that tends smoothly to $\{w=0\}$. For small $z(q)$ its projection to $p$ is then close to the identity with its derivative. So it is one-to-one and covers a disc of fixed size, and $M$ is there a graph $w=W(p)$ with $W\to0$ smoothly. Over each point of $M_0$ near the arc there is thus exactly one point of $M$ with small $w$. Conversely, a point of $M$ near the arc at height $z$ is at a distance of at most $Cz$ from the arc, because $\nabla\rho$ and $\nabla\tau$ are bounded. So after scaling by $1/z$ it stays in a compact set, where $M$ and $M_0$ tend to the same half-plane, and it lies in one of these neighborhoods, with small $w$. Hence the graphs for different $q$ agree where both are defined, and they form one graph. The convergence is uniform in $q$, since otherwise a sequence of points $q$ would contradict Lemma~\ref{lem:blowup}.
+
+\emph{The equation for $W$.} Use $(s,z)$ as coordinates on $M_0$ and compare with the hyperbolic plane $\mathbb H=\{(s,z)\}$. Since $M$ is extremal,
+\[
+0=P_{M_0}(W)=P_{M_0}(0)+\int_0^1P_{M_0}'(\theta W)\,W\,d\theta .
+\]
+Scaled to height 1, $M_0$ differs near $q$ from a vertical half-plane by $O(z(q))$ with all derivatives, and for the half-plane $P'(0)W=(LW^1,-LW^2)$ with $L=-\Delta_{\mathbb H}+2$. So, after a change of sign in the second component, by the smooth dependence in the proof of Lemma~\ref{lem:graph},
+\begin{equation}\label{eq:W}
+(L+\mathcal E)W=g_0,\qquad \|g_0\|_{C^{0,\alpha}(B_1(q))}\le Cz(q)^3,\qquad \|\mathcal Eu\|_{C^{0,\alpha}(B_1(q))}\le C\varkappa(q)\,\|u\|_{C^{2,\alpha}(B_1(q))},
+\end{equation}
+where $\mathcal E$ is a linear operator of second order, which depends on $W$, and $\varkappa(q)=z(q)+\|W\|_{C^{2,\alpha}(B_1(q))}$.
+
+\emph{Barriers.} Fix a point $s_1$ of the arc and a small $l>0$. Let $d$ be the hyperbolic distance from the geodesic $(s-s_1)^2+z^2=l^2$, positive inside, and $\beta_a=(\cosh d)^{-a}$. On functions of $d$ the Laplacian is $\partial_d^2+\tanh d\,\partial_d$, so
+\[
+L\beta_a=\bigl(2-a(a-1)+a^2\sech^2d\bigr)\beta_a .
+\]
+In the half-disc $z/l\le C/\cosh d$, and in the half-disc of radius $l/2$ also $1/\cosh d\le Cz/l$. For $0\le a<2$ let $C^{k,\alpha}_a$ be the space of functions on $\mathbb H$ for which the norm in $C^{k,\alpha}(B_1(q))$ is at most a constant times $\beta_a(q)$. By Lemma~\ref{lem:weights} $L:C^{2,\alpha}_a\to C^{0,\alpha}_a$ is an isomorphism.
+
+\emph{First step.} Let $j(d)$ be a smooth function that is 0 for $d\le0$ and 1 for $d\ge1$. Put $\mathcal E'=j(d+1)\,\mathcal E$. It agrees with $\mathcal E$ for $d\ge0$ and is 0 for $d\le-1$. The points with $d\ge-1$ lie in the half-disc of radius $3l$ around $(s_1,0)$. So for small $l$ the operator $\mathcal E'$ is defined on all of $\mathbb H$, and $\varkappa$ is as small as we like where $\mathcal E'\ne0$. The weight $\beta_a$ changes only by a bounded factor in a unit ball. So by \eqref{eq:W} the norm of $\mathcal E'$ from $C^{2,\alpha}_a$ to $C^{0,\alpha}_a$ is small, both for $a=0$ and for $a=\frac32$, and $L+\mathcal E'$ is an isomorphism for both values of $a$. Now $(L+\mathcal E')(jW)$ is $g_0$ for $d\ge1$, it is 0 for $d\le0$, and it is bounded in between, with its H\"older norm. Since $z^3\le C\beta_{3/2}$ in the half-disc, it lies in $C^{0,\alpha}_{3/2}$. So the equation $(L+\mathcal E')u=(L+\mathcal E')(jW)$ has a solution $u\in C^{2,\alpha}_{3/2}$. The function $jW$ is another solution in $C^{2,\alpha}_0$, and there the solution is unique. So $jW=u$, and $\|W\|_{C^{2,\alpha}(B_1(q))}\le Cz(q)^{3/2}$ near the arc, with $C$ depending on $l$.
+
+\emph{Second step.} Now $\varkappa=O(z)$, so $LW=g_0-\mathcal EW=O(z^{5/2})$. With a new, smaller $l$, $L(jW)$ is bounded by $C\beta_{5/2}$. From the formula for $L\beta_a$,
+\[
+L\bigl(\beta_2-\tfrac12\beta_{5/2}\bigr)=4\sech^2\!d\,\beta_2+\tfrac78\beta_{5/2}-\tfrac{25}8\sech^2\!d\,\beta_{5/2}\ \ge\ \tfrac78\,\beta_{5/2}.
+\]
+Here $\beta_{5/2}\le\beta_2$ was used. So a multiple of $\beta_2-\frac12\beta_{5/2}$ plus or minus a component of $jW$ is a bounded function on which $L$ is not negative. By the maximum principle in Lemma~\ref{lem:weights} it is not negative, so $|jW|\le C\beta_2$, and $|W|\le Cz^2$ near the arc. By the Schauder estimates for $L$ the same holds for the $C^{2,\alpha}$ norm in unit balls. In flat units the displacement is $O(z^3)$ and its first derivatives are $O(z^2)$. The flat components of the frame vectors $E_A$ of $M_0$ are $O(z)$ along $x$ and $t$, and $O(z^2)$ along $z$. So $M$ is still a graph over $(s,z)$, and the error term $q(s,z)$ of Theorem~\ref{thm:surfaces}(c), which has nothing to do with the point $q$ above, has the same bounds. This proves (c) away from the vertices.
+
+\emph{Near a vertex} let $r$ be the distance from the vertex, and scale by $1/r$. Near points at distance 1 the scaled arcs have bounded derivatives, uniformly in $r$. As above, the scaled $M$ is there one graph over the scaled $M_0$, and $W$ is small at heights $z\le c$, uniformly in $r$. Otherwise there would be $r_n$, $z_n\to0$ and points at distance $r_n$ and scaled height $z_n$ where this fails. But Lemma~\ref{lem:blowup} with $\lambda_n=1/(r_nz_n)$ gives a half-plane in the limit, because the vertex is at the distance $\lambda_nr_n\to\infty$. So the two steps apply with one $l$ for all $r$. Scaling back gives the displacement $r\cdot O((z/r)^3)$ and its first derivatives $O((z/r)^2)$. This proves (c).
+
+\subsection{Uniqueness}
+
+It remains to prove that $M\in\GG(X)$ is the only smooth spacelike extremal surface $M'$ with $M'\cup\partial X$ compact. $M'$ may have several sheets or handles, and we do not assume that it lies on a slice. The idea is to move $M$ inward and outward by scaling and to show that it cannot touch $M'$ before it is back in place.
+
+\emph{No closed components.} On an extremal surface the tangential part of a Killing field has divergence zero. For $\partial_T$ this reads $\operatorname{div}(\zeta^{-2}\nabla T)=0$. Multiply by $T$ and integrate: on a compact extremal surface without edge $T$ is constant. Then $\Delta(1/\zeta)=2/\zeta$, because $\cos T/\zeta$ and $\sin T/\zeta$ solve $\Delta f=2f$. This contradicts $\int\Delta(1/\zeta)=0$. So every component of $M'$ has points near $\partial X$.
+
+\emph{Position of $M'$.} The function $1/z$ is linear on the hyperboloid and positive near $\partial X$, so it is positive on $M'$ (proof of Lemma~\ref{lem:causal}), and $M'$ lies in the flat chart. In the same way $f_b>0$ on $M'$ for each boundary event $b$ that is spacelike to $\partial X$. For $b=0$ this and compactness show that $M'$ is spacelike to a neighborhood of $0$ in $\MB$. The point at infinity is treated in the same way, using $1/z$.
+
+\emph{Contracting $M$.} Let $\Sl$ be the slice of Lemma~\ref{lem:slices} for $M$. It contains $M^\lambda=\lambda M$ for all $\lambda>0$, with the edges $\lambda\partial X$, which are spacelike to each other. For $\lambda<1$ let $\mathcal O_\lambda$ be the set of all points of $\MB$ that are not causally related to $M^\lambda\cup\lambda\partial X$ and project to the outer side of $M^\lambda$. It is open. For small $\lambda$ it contains $M'\cup\partial X$. Let $\lambda_0$ be the supremum of all $\lambda\le1$ such that this holds up to $\lambda$, and suppose $\lambda_0<1$. Write $N=M^{\lambda_0}$ and $\bar N=N\cup\lambda_0\partial X$. By compactness some point $q$ of $M'\cup\partial X$ lies in the boundary of $\mathcal O_{\lambda_0}$, and all points lie in the closure. So $q\in J^+(\bar N)\setminus I^+(\bar N)$, or the same with the past, which is treated in the same way. $q$ is not in $\partial X$, which is spacelike to $\bar N$ by $\Sl$. And $q\in M'$ is not causally related to a point $b\in\lambda_0\partial X$, since $f_b>0$ on $M'$. So $q$ lies on a null geodesic that leaves $N$ at a right angle at a point $y_0$, without focal points between $y_0$ and $q$, or $q=y_0$.
+
+Let $\mathcal S$ be the null hypersurface formed by the null geodesics near this one that leave $N$ at right angles, with future tangent $k$ and expansion $\theta_k$. For $q=y_0$ take those that leave to the outer side. Below, heights and vertical projections refer to the global time $T$, because the projection $\pr$, by which the outer side is defined, does not change along $\partial_T$.
+
+(1) \emph{$q$ is not a focal point.} Then $\mathcal S$ is smooth near $q$, and $\theta_k\le0$ on it, because $N$ is extremal (proof of Lemma~\ref{lem:fronts}(c)). If $q=y_0$, extend $\mathcal S$ a little to the past of $N$. Near $q$ the null hypersurface $\mathcal S$ is a graph $T=f(y)$. Points of $M'$ near $q$ are not in the chronological future of $N$, so they lie on or below $\mathcal S$. They have the form $(f(y)-\varphi,\,y)$ with a function $\varphi\ge0$ on $M'$, and $(f(y),y)$ is the point of $\mathcal S$ above them. If $q=y_0$, then $y$ lies on the outer side of $\pr N$ or on $\pr N$. Over these $y$ the hypersurface $\mathcal S$ consists of $N$ and of the null geodesics after they have left $N$, so $\theta_k\le0$ at the point above. Compare $M'$ with its vertical projection to $\mathcal S$, with null normals that have the same product with $\partial_T$. The expansion of $M'$ in the direction of its null normal is 0, and that of the projection is $\theta_k\le0$. The second minus the first is a positive multiple of $\Delta\varphi$, up to terms of first and zeroth order in $\varphi$, since translations in $T$ are isometries. So
+\[
+\Delta\varphi+(\text{first order})+(\text{bounded})\,\varphi\le0,\qquad\varphi\ge0,\qquad\varphi(q)=0 .
+\]
+By the strong maximum principle \cite[Thm.~3.5]{GT}, which holds for any bounded zeroth-order term because the minimum is 0, $\varphi\equiv0$ near $q$: near $q$, $M'$ lies in $\mathcal S$ and so in $J^+(\bar N)\setminus I^+(\bar N)$.
+
+(2) \emph{$q$ is a focal point.} The null second fundamental form of $N$ at $y_0$ has eigenvalues $\pm\beta_0$, $\beta_0>0$, and $q$ is at the affine distance $1/\beta_0$. Replace $N$ near $y_0$ by the surface $N_\eta$ that one gets by moving $y$ by $\eta|y-y_0|^2$ along the other future null normal $l$. $N_\eta$ lies in $J^+(N)$ and is tangent to $N$ at $y_0$. The eigenvalues at $y_0$ are now $2\eta\pm\beta_0$. So for small $\eta>0$ the null hypersurface $\mathcal S_\eta$ of $N_\eta$ in the direction $k$ is smooth near $q$, and its expansion there,
+\[
+\sum_{\pm}\frac{2\eta\pm\beta_0}{1+(2\eta\pm\beta_0)/\beta_0},
+\]
+tends to $-\infty$ for $\eta\to0$. As in (1), $M'$ lies on or below $\mathcal S_\eta$ near $q$, and touches it at $q$. At $q$ we have $\varphi=0$, $\nabla\varphi=0$ and $\Delta\varphi\ge0$, so the expansion of $\mathcal S_\eta$ at $q$ is at least that of $M'$, which is 0. This is a contradiction.
+
+So the set of points of $M'$ in $J^\pm(\bar N)$ is open and closed in $M'$. It contains a component of $M'$. No point of $\partial X$ is a limit of this component, because $\partial X$ is spacelike to $\bar N$. So the component is compact without edge, a contradiction. Hence $\lambda_0=1$, and $M'$ lies in the closure of $\mathcal O_\lambda$ for all $\lambda<1$, so no point of $M'$ is in $I^\pm(M)$ or projects to the inner side of $M$.
+
+\emph{Expanding $M$.} For $\lambda>1$ use the inner side and let $\lambda$ decrease from infinity. The argument is the same, since both null directions have $\theta_k\le0$. So no point of $M'$ projects to the outer side of $M$. A point that projects to $M$ and is not in $I^\pm(M)$ lies on $M$. So $M'\subset M$. $M'$ is open in $M$ because both are smooth surfaces, and closed because $M'\cup\partial X$ is compact. $M$ is connected, so $M'=M$. This completes the proof of Theorem~\ref{thm:surfaces}. \qed
+
+%=====================================================================
+\section{Tests}\label{sec:tests}
+
+\paragraph{Numerical search for a violation.} We solved the equations of extremal surfaces with spectral elements for discs cut into five equal parts by a curve $(r,\varphi(r),t(r))$ and its four rotations, with random functions $\varphi$ and $t$. Because of the symmetry the inequality is $Q\ge0$ with $Q=5\,[S(A_1A_2A_3)-S(A_1A_2)]-S(A_1\cdots A_5)$. For straight cuts at one time $Q=1.667$, in agreement with Canli's value. The slope of a cut is here the largest ratio of the time difference and the distance of two points of its net. So if it is below 1, the net lies on a slice. Of 60 random cuts with slopes between 0.70 and 0.97 and $t'(0)=0$ the program solved 44, with $Q$ between 1.67 and 2.08. For at least 36 of the 60 all regions are conformally star-shaped; of these 29 were solved, with slopes up to 0.93. In four downhill searches seven cuts gave less than the straight ones on the grid of the search, 1.59 at the lowest. We computed these seven again on finer grids. Six of them give 1.69 to 1.76. The seventh gives 1.80, and the finest grids gave no solution for it. These are floating-point results without error bounds, and they do not test cuts without the symmetry.
+
+\paragraph{The rule and the letters.} The programs named here come with the paper, in the folder \texttt{code}. The program \texttt{check\_rule.py} checks Lemmas~\ref{lem:launch} to \ref{lem:cross} for $m=3,5,7,9$, and \texttt{check\_corners.py} checks Lemmas~\ref{lem:parties}, \ref{lem:arcs} and \ref{lem:corner} for $m=3,5,7$ (corners inside $U$: $m=3,5$ with up to four sectors), for all words and all lists of regions. Both find failures when a condition is left out on purpose. The program \texttt{check\_formulas.py} checks the main explicit formulas of Section~\ref{sec:surfaces} and Appendix~\ref{sec:app}, one of them numerically on an example.
+
+\paragraph{The method does not prove too much.} The inequality
+\begin{equation}\label{eq:canli}
+\begin{split}
+S(ABE)&+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\
+&\ge S(ABDE)+S(ACDE)+S(BCE)+S(AE)+S(DE)
+\end{split}
+\end{equation}
+holds in every static state and fails, according to \cite{CanliBreak} and \cite{RootBreak}, in empty AdS$_4$. This gives a test. If a rule like that of Section~\ref{sec:rule} existed for it, too, such rules would not tell true inequalities from false ones. We show that there is none that reads each term on a slice of its own, as the rule of Section~\ref{sec:rule} does. Call a \emph{local rule} any choice of outputs $W_k\in[0,1]$ that are functions of the word, with the right values for the parties and $O$, and of weights $w\ge0$ that are functions of the word and of the slices that are ahead, such that the weight drops at each slice by at least the sum of $|\Delta W_k|$ over the outputs read there, the sum of two weights does not grow at a crossing, and the four rays from a point have total weight at most $w_0$. The conditions are meant for all words and all positions of the slices, whether or not they occur for actual surfaces. The rule of Section~\ref{sec:rule} is a local rule with $w_0=1$, and the proof needs this value. For \eqref{eq:canli}, with $S(BCE)$ read on one slice and the other terms of the smaller side on another, every local rule has $w_0\ge\frac76$. The same then holds if the other terms are read on more slices, since such a rule gives one for coinciding slices. The file \texttt{false\_inequality\_certificates.json} lists 320 of the conditions with positive integer multipliers whose sum gives this bound, and \texttt{check\_false\_inequality.py} adds them up in integer arithmetic. This excludes local rules only. It does not exclude a proof that uses more about the surfaces.
+
+%=====================================================================
+\section{Relation to earlier work}\label{sec:others}
+
+\emph{Static states.} The cyclic inequalities and their static proof are due to Bao, Nezami, Ooguri, Stoica, Sully and Walter \cite{BNOSSW}. On words without signs our outputs are a contraction map in their sense: if one letter changes, exactly one output changes.
+
+\emph{Light rays and separate slices.} Wall moved extremal surfaces to a slice along light rays and proved strong subadditivity and monogamy \cite{Wall}. Rota and Weinberg showed that with one slice for all terms of the smaller side this method gives nothing new for five regions \cite{RW}. Bousso and Kaya used a separate slice for each region in a proof of monogamy \cite{BK}, and Mishra and Senthilkumar used separate slices for areas carried along light rays \cite{MS}. The rule of Section~\ref{sec:rule} is the one of our paper on regions that are whole boundaries \cite{Root}, where no edges occur.
+
+\emph{Canli's results on wedges.} In \cite{CanliWedges} Canli proves \eqref{eq:five}, with strict sign, for HRT entropies of five wedges with straight radii and the circle at one time, if an explicit condition on the slopes holds and no two neighbors have more than $180^\circ$ together. For equal wedges the condition holds for slopes up to 0.90. The five directions at the center need not lie in one plane, which we have to assume. The proof opens the angle of a wedge by a rotation and does not use light rays. For small slopes, without an explicit bound, \cite[Thm.~21]{CanliMap} covers arrangements that are star-shaped at one time. In \cite{CanliSmall} the inequality is proved for small wedges in general states, and it is shown to survive small changes of the edges: the cuts may then bend slightly, and the circle may leave its moment of time slightly. How small is not given. What Theorem~\ref{thm:main} adds are arrangements that are not close to these or to their conformal images: slopes that are not small together with cuts that bend by more than a small amount, a circle at different times, cuts without a common center, or neighbors with more than $180^\circ$ together, as long as all regions are conformally star-shaped.
+
+\emph{Existence of the surfaces.} Theorem V of \cite{CanliWedges} states that a star-shaped edge bounds an extremal disc, and that this disc has the least area among extremal surfaces with the usual behavior at the edge. It was the first public result of this kind that we know of. Theorem~\ref{thm:surfaces} overlaps with it. We obtained it independently. The path from a circle to the given edge is used there, too, with rounded corners. Theorem~\ref{thm:surfaces} adds the rate at the edges and uniqueness among all smooth extremal surfaces. The maximum principle for the system \eqref{eq:L} goes back to Engelhardt and Fischetti \cite{EF}. That a surface moved inward by a symmetry stays in the entanglement wedge is an argument of \cite{CanliMap}.
+
+Other time-dependent results are for three bulk dimensions \cite{CD,MS}, for large regions at late times \cite{BM}, or near a moment of time symmetry \cite{MS}. We compared with the versions of the preprints that were public on December 26, 2026.
+
+%=====================================================================
+\section{Discussion}
+
+Our argument rests on three steps that carry most of the weight. The first is the corner argument, Lemmas~\ref{lem:corner} and \ref{lem:cornerstrip}: a ray with weight cannot rise above a vertex, because after scaling up it would have to meet an output that jumps away from its own cone. It uses that all directions at a vertex lie in one spacelike plane. The second is the slope bound, Proposition~\ref{prop:slope}, on which the existence of the surfaces rests. The third is the crossing lemma, Lemma~\ref{lem:cross}, where separate slices could have led to double counting.
+
+The result is for the vacuum of a classical bulk with four dimensions. Three properties of the vacuum are used: the shifts in time and the scaling are symmetries, surfaces with a common edge agree up to $O(z^3)$, and the functions $f_b$ control the causal contact with the boundary.
+
+Open questions:
+\begin{enumerate}
+\item Does the inequality hold when the directions at a vertex do not lie in one plane? For straight radii that are not too steep it does \cite{CanliWedges}.
+\item Does it hold for regions that are not conformally star-shaped? The rule, the edges and the corners need only that each surface lies on a uniformly spacelike slice. The slices on which the $M_k$ have least area and the existence of the surfaces need more.
+\item Is the inequality strict when none of the $X_i$ and $D_i$ is empty? According to \cite{CanliSmall} a strict inequality for star-shaped edges in the vacuum carries over to small regions in general states.
+\item Does the argument extend to bulks with matter? One needs slices on which the surfaces of the smaller side have least area and that are uniformly spacelike near the edges.
+\item Do the edges and corners work in more than four bulk dimensions?
+\end{enumerate}
+
+\paragraph{Acknowledgments.} I thank Xin-Xiang Ju for pointing me to the question whether static and time-dependent holographic entropies obey the same inequalities, and for sharing his intuition about it.
+
+%=====================================================================
+\appendix
+\section{Three estimates for Section \ref{sec:surfaces}}\label{sec:app}
+
+\subsection{Interior regularity: proof of Lemma \ref{lem:interior}}\label{sec:appint}
+
+\emph{Rescaled functions.} We have $h/2\le\omega_z\le3h/2$ on the disc $|p|<\frac12$, because $\omega_z$ has Lipschitz constant 1 on the sphere. Put
+\[
+u(p)=\frac{\rho(\omega(p))-\rho(\omega_0)}h,\qquad v(p)=\frac{\tau(\omega(p))-\tau(\omega_0)}h .
+\]
+The round metric in the coordinates $p$ is $h^2$ times a metric $\gamma$ that is smooth in $p$, with bounds that do not depend on $\omega_0$, since $h\le1$. The components of $\nabla\rho$, $\nabla\tau$ in an orthonormal frame are those of $du$, $dv$ in an orthonormal frame of $\gamma$. So \eqref{eq:F} becomes a multiple of
+\[
+\int\mathsf L(p,v,Du,Dv)\,d^2p,\qquad \mathsf L=\sqrt{\det\gamma}\;\frac{h^2}{\omega_z^2}\;F\bigl(a,\ \tau(\omega_0)+hv,\ b\bigr),
+\]
+with $a$, $b$ linear in $Du$, $Dv$. The function $u$ itself does not occur. By assumption the arguments stay in the compact set $|a|\le K$, $\tau^2+|b|^2\le1-1/K$, where $F^2\ge1/K$. So all derivatives of $\mathsf L$ are bounded there by constants that depend on $K$ only. By Section~\ref{sec:polar} and compactness, there is $c>0$ with
+\begin{equation}\label{eq:elliptic}
+\mathsf L_{u_iu_j}\xi_i\xi_j\ge c|\xi|^2,\qquad -\mathsf L_{v_iv_j}\xi_i\xi_j\ge c|\xi|^2 .
+\end{equation}
+The functions $u$, $v$ are smooth, because $M$ is, and it is enough to bound their derivatives. $Du$ and $Dv$ are bounded, and so are $u$ and $v$, since $u(0)=v(0)=0$.
+
+\emph{Energy estimate.} The Euler--Lagrange equations are $\partial_i\mathsf L_{u_i}=0$ and $\partial_i\mathsf L_{v_i}=\mathsf L_v$. Apply $\partial_s$ and write $w=(w^1,w^2)=(\partial_su,\partial_sv)$:
+\begin{equation}\label{eq:dEL}
+\begin{aligned}
+\partial_i\bigl(\mathsf L_{u_iu_j}\partial_jw^1+\mathsf L_{u_iv_j}\partial_jw^2+b^1_i\bigr)&=0,\\
+\partial_i\bigl(\mathsf L_{v_iu_j}\partial_jw^1+\mathsf L_{v_iv_j}\partial_jw^2+b^2_i\bigr)&=0,
+\end{aligned}
+\end{equation}
+where $b^1_i=\mathsf L_{u_iv}w^2+\mathsf L_{u_ip_s}$ and $b^2_i=\mathsf L_{v_iv}w^2+\mathsf L_{v_ip_s}-\delta_{is}\mathsf L_v$ are bounded. Let $\chi$ be a cutoff function and $m^1,m^2$ constants. Multiply the first equation by $\chi^2(w^1-m^1)$ and the second by $-\chi^2(w^2-m^2)$, integrate by parts and add. The terms $\chi^2\mathsf L_{u_iv_j}\partial_jw^2\,\partial_iw^1$ and $-\chi^2\mathsf L_{v_iu_j}\partial_jw^1\,\partial_iw^2$ cancel. So \eqref{eq:elliptic} gives
+\begin{equation}\label{eq:cacc}
+\int\chi^2|Dw|^2\le C\int|D\chi|^2|w-m|^2+C\int_{\operatorname{supp}\chi}1 .
+\end{equation}
+
+\emph{Filling the hole.} Let $B_R$ be the disc of radius $R$ around a point with $|p|\le\frac38$, and $2R\le\frac1{16}$. Take $\chi=1$ on $B_R$, $\chi=0$ outside $B_{2R}$ and $|D\chi|\le2/R$, and let $m$ be the mean of $w$ over $B_{2R}\setminus B_R$. By Poincar\'e's inequality on this ring, \eqref{eq:cacc} gives
+\[
+\int_{B_R}|Dw|^2\le C_0\int_{B_{2R}\setminus B_R}|Dw|^2+CR^2 .
+\]
+Add $C_0$ times the left side: $\int_{B_R}|Dw|^2\le\vartheta\int_{B_{2R}}|Dw|^2+CR^2$ with $\vartheta=C_0/(1+C_0)<1$. By \eqref{eq:cacc} with $m=0$ the integral over a disc of radius $\frac1{16}$ is at most $C$. Iterating, $\int_{B_R}|Dw|^2\le CR^{2\delta}$ for some $\delta\in(0,1)$ that depends on $K$ only. So $\int_{B_R}|Dw|\le CR^{1+\delta}$, and by Morrey's lemma \cite[Thm.~7.19]{GT} $w$ is H\"older continuous with exponent $\delta$ and a bound that depends on $K$ only. This step needs that the dimension is two.
+
+\emph{Higher derivatives.} Now $Du$, $Dv$ are bounded in $C^{0,\delta}$, so the coefficients and the $b_i$ in \eqref{eq:dEL} are, too. Multiply the second equation by $-1$. By the cancellation above the quadratic form of its leading terms is then positive (the Legendre condition), with the constant $c$ of \eqref{eq:elliptic}. The Schauder estimates for systems in divergence form \cite[Ch.~5]{GM} bound $w$ in $C^{1,\delta}$ on a smaller disc. Then the coefficients are bounded in $C^{1,\delta}$, and so on. This bounds all derivatives of $u$, $v$ for $|p|\le\frac14$.
+
+\emph{Back to $M$.} Since $q=e^{\rho(\omega_0)}(\omega_0,\tau(\omega_0))$ has height $e^{\rho(\omega_0)}h$, the standard chart is
+\[
+Y(p)=\frac1h\Bigl(e^{hu(p)}\bigl(\omega(p),\ \tau(\omega_0)+hv(p)\bigr)-\bigl(\omega_0,\ \tau(\omega_0)\bigr)\Bigr)+(\text{unit vector along }z).
+\]
+All its derivatives are bounded, uniformly for $0<h\le1$. Its height is $e^{hu}\omega_z/h\ge c$. The determinant of the metric that it induces is $F^2$, up to factors that are bounded above and below, so it is bounded below, and the metric is bounded above. \qed
+
+\subsection{Graphs over nearly extremal surfaces}\label{sec:appgraph}
+
+Let $S$ be a spacelike surface with charts $Y(p)$, $|p|\le\frac14$, around each point, normalized by a translation and a scaling, that have the bounds of Lemma~\ref{lem:interior} with fixed constants. We use this for $M\in\GG(X_\mu)$, for $\Psi(M)$ with small $|\eta|$, and for the model surface $M_0$ near an arc. Let $E_1=\partial_t^\perp/|\partial_t^\perp|$ and let $E_2$ be a unit normal orthogonal to it that depends continuously on the point. For $\Psi(M)$ we choose the sign of $E_2$ such that it is close to that of $M$. For a pair $W=(W^1,W^2)$ of functions on $S$ let
+\[
+S_W=\{\mathsf X+W^AE_A(\mathsf X):\mathsf X\in S\},
+\]
+with the addition of vectors in the flat coordinates $(x,t,z)$. Translations and scalings are affine isometries, so this construction commutes with them, and we may take each point of $S$ to $(0,0,1)$. Let $H_W$ be the mean curvature vector of $S_W$ in the metric $g$, and
+\[
+P_S(W)=\bigl(\br{H_W,E_1},\ \br{H_W,E_2}\bigr),
+\]
+where the $E_A$ are moved to the points of $S_W$ with the same flat components. Norms are as in Section~\ref{sec:surfaces}: the supremum over all charts of the H\"older norm on $|p|\le\frac14$.
+
+\begin{lemma}[Graphs]\label{lem:graph}
+There are constants $\varepsilon_0>0$ and $C$ that depend only on the bounds of the charts, such that the following holds for all $W$, $V$ with $C^{2,\alpha}$ norm at most $\varepsilon_0$.
+\begin{itemize}
+\item[(a)] $S_W$ is an immersed spacelike surface, and it is extremal exactly if $P_S(W)=0$.
+\item[(b)] $\|P_S(W)-P_S(V)-P_S'(0)(W-V)\|_{0,\alpha}\le C\bigl(\|W\|_{2,\alpha}+\|V\|_{2,\alpha}\bigr)\|W-V\|_{2,\alpha}$.
+\item[(c)] Let $M\in\GG(X_\mu)$ and $S=\Psi(M)$ as in the proof of Proposition~\ref{prop:exist}, and identify functions on $S$ and on $M$ by $\Psi$, that is, compare their values at $\Psi(\mathsf X)$ and $\mathsf X$. Then $\|P_S(0)\|_{0,\alpha}\le C|\eta|$, and $P_S'(W)$ differs from $P_M'(0)$ by at most $C(|\eta|+\|W\|_{2,\alpha})$ as an operator from $C^{2,\alpha}$ to $C^{0,\alpha}$. Here $C$ and $\varepsilon_0$ depend on $X$ only.
+\item[(d)] If $S_W$ is extremal, then $P_S'(W)V=-\bigl(\br{\LL V^\perp,E_1},\ \br{\LL V^\perp,E_2}\bigr)$, where $\LL$ is the operator of $S_W$ and $V^\perp$ the part of $V^AE_A$ that is normal to $S_W$. In particular $P_M'(0)V=\bigl((\LL V)^1,-(\LL V)^2\bigr)$, where $\LL V=(\LL V)^AE_A$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+In a normalized chart $S_W$ is $Y_W(p)=Y(p)+W^A(p)E_A(p)$. The $E_A$ are smooth functions of $Y$ and $DY$ and have bounded derivatives of all orders, because $|\partial_t^\perp|$ is bounded below on a uniformly spacelike surface. The metric that $Y_W$ induces is a smooth function of $p$, $W$ and $DW$, and it is bounded below for $W=0$. So there is one $\varepsilon_0$ for all points of $S$ such that it stays bounded below for $|W|+|DW|\le C\varepsilon_0$. The normal plane of $S_W$ is then close to the span of $E_1$ and $E_2$, so a normal vector is zero exactly if its products with $E_1$ and $E_2$ vanish. This proves (a).
+
+The mean curvature vector is a smooth function of the derivatives of $Y_W$ up to order two. So
+\[
+P_S(W)(p)=\mathcal P\bigl(p,W(p),DW(p),D^2W(p)\bigr),
+\]
+where $\mathcal P$ is smooth, with derivatives of each order that are bounded on $|W|+|DW|+|D^2W|\le C\varepsilon_0$ by constants that depend only on the bounds of the chart. For such $\mathcal P$ the map $W\mapsto P_S(W)$ from the $\varepsilon_0$-ball of $C^{2,\alpha}$ to $C^{0,\alpha}$ is twice continuously differentiable, and $\|P_S'(W)-P_S'(V)\|\le C\|W-V\|_{2,\alpha}$. This holds in each chart with the same constants, so it holds for the suprema. Integrating $P_S'(V+\theta(W-V))-P_S'(0)$ over $\theta\in[0,1]$ gives (b).
+
+(c) By the proof of Proposition~\ref{prop:exist} the normalized charts of $\Psi(M)$ and of $M$ differ by at most $C_j|\eta|$ in $C^j$. So the frames differ by as much, and the functions $\mathcal P$ for $\Psi(M)$ and for $M$ differ by at most $C|\eta|$, with their derivatives. Since $P_M(0)=0$, this gives both claims. The bounds of the charts depend on $X$ only, by Proposition~\ref{prop:slope} and Lemma~\ref{lem:interior}.
+
+(d) The mean curvature vector of $S_W$ vanishes. So its first variation has no contribution from the change of the $E_A$, nor from the part of $V^AE_A$ that is tangential to $S_W$. For the normal part it is $-\LL V^\perp$, by the definition of the normal Jacobi operator. For $W=0$, $\br{E_1,E_1}=-1$ and $\br{E_2,E_2}=1$.
+\end{proof}
+
+\subsection{The model operator with weights}\label{sec:appweights}
+
+On the hyperbolic plane $\mathbb H$ let $L=-\Delta+2$, let $d$ be the signed distance from a geodesic, and $\beta_a=(\cosh d)^{-a}$. The norm of $C^{k,\alpha}_a$ is the supremum over $q\in\mathbb H$ of $\beta_a(q)^{-1}$ times the norm in $C^{k,\alpha}(B_1(q))$. For $a=0$ this is $C^{k,\alpha}$.
+
+\begin{lemma}[Weights]\label{lem:weights}
+\begin{itemize}
+\item[(a)] If $u\in C^2(\mathbb H)$ is bounded below and $Lu\ge0$, then $u\ge0$.
+\item[(b)] For $0\le a<2$ the operator $L:C^{2,\alpha}_a\to C^{0,\alpha}_a$ is an isomorphism.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $\varrho$ be the distance from a fixed point. Then $\Delta\cosh\varrho=2\cosh\varrho$, so $L\cosh\varrho=0$. For $\epsilon>0$ the function $u_\epsilon=u+\epsilon\cosh\varrho$ tends to infinity, so it has a minimum. If the minimum were negative, then $Lu_\epsilon=-\Delta u_\epsilon+2u_\epsilon<0$ there, a contradiction. So $u_\epsilon\ge0$ for all $\epsilon>0$.
+
+(b) $L$ is bounded between these spaces, and by (a) it is one-to-one, since the functions in $C^{2,\alpha}_a$ are bounded. Let $f\in C^{0,\alpha}_a$, with $|f|\le A\beta_a$. By the formula for $L\beta_a$ in Section~\ref{sec:rate}, $L\beta_a\ge c_a\beta_a$ with $c_a=2-\max(0,a(a-1))>0$. Let $\mathbb D_n$ be the disc of radius $n$ around a fixed point, and let $u_n$ solve $Lu_n=f$ in $\mathbb D_n$ and $u_n=0$ on its boundary. By the maximum principle for $(A/c_a)\beta_a\pm u_n$ we have $|u_n|\le(A/c_a)\beta_a$ on $\mathbb D_n$. This bound does not depend on $n$. By the interior Schauder estimates \cite[Ch.~6]{GT} the $u_n$ are bounded in $C^{2,\alpha}$ on each compact set. So a subsequence converges in $C^2$ on compact sets to a function $u$ with $Lu=f$ and $|u|\le(A/c_a)\beta_a$. Since $d$ has Lipschitz constant 1, $\beta_a$ changes at most by a factor $e^{2a}$ in a ball of radius 2. So the Schauder estimates on such balls give $\|u\|_{C^{2,\alpha}_a}\le C\|f\|_{C^{0,\alpha}_a}$.
+\end{proof}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{RT} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, \href{https://arxiv.org/abs/hep-th/0603001}{arXiv:hep-th/0603001}.
+\bibitem{HHM} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, \ax{1107.2940}.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, \ax{1505.07839}.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani and T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, \ax{0705.0016}.
+\bibitem{Wall} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, \ax{1211.3494}.
+\bibitem{GH} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities \& typical states, \ax{2610.33905} (2026).
+\bibitem{CanliBreak} A.~Canli, Holographic entropies of regions near a null plane violate a static entropy inequality, preprint, version 1.2, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}{github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.
+\bibitem{CanliWedges} A.~Canli, The cyclic entropy inequality for five wedges of a disc at different times, preprint, version 4.0, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-five-wedges}{github.com/arhancanli/quantavane-hrt-five-wedges}.
+\bibitem{CanliMap} A.~Canli, Which static entropy inequalities fail for holographic entropies near a null plane?, preprint, version 1.4, December 2026, \href{https://github.com/arhancanli/quantavane-hrt-inequality-map}{github.com/arhancanli/quantavane-hrt-inequality-map}.
+\bibitem{RW} M.~Rota and S.~J.~Weinberg, New constraints for holographic entropy from maximin: a no-go theorem, Phys.\ Rev.\ D 97 (2018) 086013, \ax{1712.10004}.
+\bibitem{Federer} H.~Federer, Geometric measure theory, Springer, 1969.
+\bibitem{GT} D.~Gilbarg and N.~S.~Trudinger, Elliptic partial differential equations of second order, Springer, 2001.
+\bibitem{GM} M.~Giaquinta and L.~Martinazzi, An introduction to the regularity theory for elliptic systems, harmonic maps and minimal graphs, second edition, Edizioni della Normale, 2012.
+\bibitem{DN} A.~Douglis and L.~Nirenberg, Interior estimates for elliptic systems of partial differential equations, Comm.\ Pure Appl.\ Math.\ 8 (1955) 503--538.
+\bibitem{EF} N.~Engelhardt and S.~Fischetti, Surface theory: the classical, the quantum, and the holographic, Class.\ Quantum Grav.\ 36 (2019) 205002, \ax{1904.08423}.
+\bibitem{BK} R.~Bousso and S.~Kaya, Geometric quantum states beyond the AdS/CFT correspondence, Phys.\ Rev.\ D 110 (2024) 066017, \ax{2404.11644}.
+\bibitem{MS} A.~Mishra and A.~Senthilkumar, Time dependence does not enlarge the holographic entropy cone in three-dimensional vacuum gravity, draft and research notes of November 28, 2026, \href{https://github.com/anshM123/MAJOR}{github.com/anshM123/MAJOR}.
+\bibitem{Root} E.~Root, Cyclic holographic entropy inequalities for whole boundaries in time-dependent spacetimes, version 1.4, December 2026, \href{https://github.com/eli-root/rt-hrt-cyclic-inequality}{github.com/eli-root/rt-hrt-cyclic-inequality}.
+\bibitem{RootBreak} E.~Root, HRT breaks an RT inequality in AdS$_4$, version 9, December 2026, \href{https://github.com/eli-root/rt-hrt-4d-counterexample}{github.com/eli-root/rt-hrt-4d-counterexample}.
+\bibitem{CD} B.~Czech and X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, \ax{1905.03787}.
+\bibitem{BM} N.~Bao and M.~Mezei, On the entropy cone for large regions at late times, \ax{1811.00019} (2018).
+\bibitem{CanliSmall} A.~Canli, The cyclic entropy inequality for small wedges at different times in general holographic states, preprint, version 1.0, December 2026, \href{https://github.com/arhancanli/quantavane-entropy-inequality-small-regions}{github.com/arhancanli/quantavane-entropy-inequality-small-regions}.
+\end{thebibliography}
+
+\end{document}

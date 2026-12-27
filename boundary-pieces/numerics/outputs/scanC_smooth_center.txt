@@ -1,0 +1,60 @@
+1 slope 0.903 rawQ(.01) 1.6903 rawQ(.003) 1.6880 finite-part 1.6258 O -6.2832 mism 7.2e-03 13s
+0 slope 0.920 FAIL not spacelike 20s
+2 slope 0.852 rawQ(.01) 1.7072 rawQ(.003) 1.7045 finite-part 2.2442 O -6.2832 mism 2.3e-02 25s
+6 slope 0.702 rawQ(.01) 1.6937 rawQ(.003) 1.6918 finite-part 1.9861 O -5.1129 mism 1.4e-02 9s
+3 slope 0.806 rawQ(.01) 1.8033 rawQ(.003) 1.7968 finite-part 4.5784 O -6.2832 mism 8.3e-02 38s
+4 slope 0.944 FAIL not spacelike 27s
+10 slope 0.923 FAIL not spacelike 12s
+8 slope 0.765 rawQ(.01) 1.6816 rawQ(.003) 1.6798 finite-part 1.9100 O -6.2688 mism 1.2e-02 7s
+14 slope 0.902 rawQ(.01) 1.8666 rawQ(.003) 1.8651 finite-part 2.3661 O -3.7045 mism 1.9e-02 10s
+12 slope 0.701 rawQ(.01) 1.6812 rawQ(.003) 1.6797 finite-part 1.6069 O -6.2832 mism 1.9e-03 6s
+18 slope 0.785 rawQ(.01) 1.6734 rawQ(.003) 1.6716 finite-part 1.4299 O -6.2510 mism 4.6e-03 7s
+5 slope 0.876 FAIL not spacelike 54s
+16 slope 0.742 rawQ(.01) 1.6931 rawQ(.003) 1.6880 finite-part 3.0893 O -6.1413 mism 4.6e-02 13s
+9 slope 0.831 rawQ(.01) 1.7324 rawQ(.003) 1.7302 finite-part 2.2976 O -6.1727 mism 2.1e-02 9s
+20 slope 0.873 FAIL not spacelike 30s
+7 slope 0.782 rawQ(.01) 1.8146 rawQ(.003) 1.8315 finite-part 9.8369 O -6.2832 mism 2.4e-01 67s
+24 slope 0.811 rawQ(.01) 1.7042 rawQ(.003) 1.7017 finite-part 2.5040 O -6.2832 mism 2.7e-02 11s
+11 slope 0.800 rawQ(.01) 1.7366 rawQ(.003) 1.7314 finite-part 2.6617 O -5.6312 mism 3.0e-02 14s
+15 slope 0.911 FAIL not spacelike 15s
+13 slope 0.777 rawQ(.01) 1.9514 rawQ(.003) 1.9558 finite-part 12.9321 O -6.2832 mism 3.2e-01 65s
+22 slope 0.864 FAIL no descent, step 1.10e-04 87s
+17 slope 0.863 rawQ(.01) 1.6959 rawQ(.003) 1.6939 finite-part 1.2698 O -6.2711 mism 8.3e-03 13s
+19 slope 0.951 FAIL not spacelike 21s
+23 slope 0.812 rawQ(.01) 1.7132 rawQ(.003) 1.7115 finite-part 1.6024 O -5.1328 mism 3.5e-03 7s
+27 slope 0.809 rawQ(.01) 1.6893 rawQ(.003) 1.6849 finite-part 3.1629 O -5.6221 mism 4.9e-02 14s
+21 slope 0.753 rawQ(.01) 1.7831 rawQ(.003) 1.7799 finite-part 1.4499 O -4.3686 mism 5.2e-03 28s
+28 slope 0.789 rawQ(.01) 1.9354 rawQ(.003) 1.9643 finite-part 17.3397 O -5.4970 mism 4.4e-01 72s
+26 slope 0.837 rawQ(.01) 1.7592 rawQ(.003) 1.7745 finite-part 7.9636 O -6.2832 mism 1.8e-01 41s
+31 slope 0.859 rawQ(.01) 1.6924 rawQ(.003) 1.6900 finite-part 1.7351 O -6.1691 mism 5.7e-03 26s
+32 slope 0.786 rawQ(.01) 1.7362 rawQ(.003) 1.7340 finite-part 0.8113 O -3.8085 mism 2.2e-02 21s
+35 slope 0.744 rawQ(.01) 1.6792 rawQ(.003) 1.6775 finite-part 2.0002 O -6.2424 mism 1.6e-02 8s
+36 slope 0.789 rawQ(.01) 1.7044 rawQ(.003) 1.7025 finite-part 1.5063 O -6.2832 mism 4.3e-03 13s
+30 slope 0.768 rawQ(.01) 1.7394 rawQ(.003) 1.7327 finite-part 7.5842 O -2.2611 mism 1.7e-01 35s
+39 slope 0.906 rawQ(.01) 1.6982 rawQ(.003) 1.6886 finite-part 5.2690 O -6.0979 mism 1.1e-01 35s
+25 slope 0.907 rawQ(.01) 2.0644 rawQ(.003) 2.0774 finite-part 4.0486 O -6.2832 mism 6.0e-02 66s
+34 slope 0.946 FAIL not spacelike 24s
+38 slope 0.736 rawQ(.01) 1.6959 rawQ(.003) 1.6946 finite-part 1.6015 O -2.1254 mism 9.6e-04 10s
+43 slope 0.958 FAIL not spacelike 21s
+40 slope 0.730 rawQ(.01) 1.7995 rawQ(.003) 1.8227 finite-part 15.8349 O -5.9930 mism 4.1e-01 62s
+42 slope 0.800 rawQ(.01) 1.7461 rawQ(.003) 1.7446 finite-part 6.0227 O -6.2704 mism 1.3e-01 38s
+44 slope 0.958 FAIL not spacelike 18s
+29 slope 0.913 rawQ(.01) 1.8373 rawQ(.003) 1.8486 finite-part 6.4973 O -6.2832 mism 1.4e-01 56s
+47 slope 0.903 rawQ(.01) 1.7706 rawQ(.003) 1.7830 finite-part 9.9823 O -6.2768 mism 2.4e-01 40s
+48 slope 0.728 rawQ(.01) 1.6932 rawQ(.003) 1.6918 finite-part 1.6851 O -5.0657 mism 1.0e-03 7s
+51 slope 0.945 FAIL not spacelike 8s
+33 slope 0.765 rawQ(.01) 1.7099 rawQ(.003) 1.7082 finite-part 2.1235 O -3.5629 mism 2.2e-02 12s
+46 slope 0.938 FAIL not spacelike 18s
+55 slope 0.791 rawQ(.01) 1.8113 rawQ(.003) 1.8090 finite-part 1.7557 O -5.1108 mism 3.2e-03 17s
+37 slope 0.929 rawQ(.01) 1.6912 rawQ(.003) 1.6894 finite-part 0.6381 O -6.1053 mism 2.2e-02 26s
+59 slope 0.815 rawQ(.01) 1.7058 rawQ(.003) 1.7043 finite-part 1.4128 O -1.8776 mism 4.5e-03 18s
+52 slope 0.942 FAIL no descent, step 2.43e-01 52s
+50 slope 0.966 FAIL not spacelike 46s
+56 slope 0.708 rawQ(.01) 1.7066 rawQ(.003) 1.7053 finite-part 1.6817 O -1.5047 mism 3.2e-03 8s
+41 slope 0.898 rawQ(.01) 1.8025 rawQ(.003) 1.8127 finite-part 6.6970 O -6.2122 mism 1.4e-01 64s
+54 slope 0.828 rawQ(.01) 1.7625 rawQ(.003) 1.7828 finite-part 8.8079 O -6.0147 mism 2.1e-01 51s
+58 slope 0.844 rawQ(.01) 1.6948 rawQ(.003) 1.6932 finite-part 1.4739 O -6.1001 mism 3.5e-03 9s
+45 slope 0.869 FAIL not spacelike 32s
+49 slope 0.941 rawQ(.01) 1.7443 rawQ(.003) 1.7342 finite-part 1.7057 O -6.2832 mism 2.5e-03 8s
+53 slope 0.779 rawQ(.01) 1.7604 rawQ(.003) 1.7506 finite-part 5.1840 O -5.8399 mism 1.0e-01 31s
+57 slope 0.751 rawQ(.01) 1.7763 rawQ(.003) 1.7742 finite-part 1.9722 O -6.2832 mism 1.1e-02 11s

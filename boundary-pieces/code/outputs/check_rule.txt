@@ -1,0 +1,10 @@
+  m  slice positions   ends  launch   payment   crossing   failures   crossings where one ray gains weight
+  3               16      5      16       256        128          0           28
+  5               64     12     256      6144       4096          0          456
+  7              256     30    4096    131072      98304          0         7284
+  9             1024     77   65536   2621440    2097152          0       116512
+Controls (each must fail somewhere):
+  a ray that meets an opposite sign keeps no reserve   failures: {'launch': 136, 'crossing': 368}
+  any run counts, not only odd ones                    failures: {'payment': 86}
+  an even number of surfaces                           failures: {'payment': 2}
+RESULT check_rule: passed

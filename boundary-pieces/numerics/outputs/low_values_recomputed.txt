@@ -1,0 +1,15 @@
+Cuts of the downhill search with a coarse value below 1.667, computed again (recompute_low.py ITERATION p n sig hmax outputs/scanB_downhill.txt). it -1 is the start of search 2.
+Coarse grid (as in the search):
+it -1 1.6508 | it 3 1.6434 | it 4 1.5923 | it 7 1.6398 | it 13 1.6612 | it 17 1.6060 | it 19 1.6458
+Finer grids, raw Q at cutoffs .01 and .003:
+it -1 slope 0.930 p5 n7 sig0.25 hmax0.35 raw Q [1.68789104 1.68669958] mism 2.1e-03 16s
+it 3 slope 0.950 p5 n7 sig0.25 hmax0.35 raw Q [1.69111878 1.68998996] mism 1.3e-02 35s
+it 7 slope 0.925 p5 n7 sig0.25 hmax0.35 raw Q [1.70065324 1.6996712 ] mism 7.7e-03 27s
+it 4 slope 0.950 p5 n7 sig0.25 hmax0.35 raw Q [1.7441766  1.74278755] mism 1.9e-02 46s
+it 17 slope 0.946 p5 n7 sig0.25 hmax0.35 raw Q [1.76221227 1.76097964] mism 1.1e-02 18s
+it 13 slope 0.950 5 7 0.35 FAIL not spacelike 31s
+it 19 slope 0.937 p5 n7 sig0.25 hmax0.35 raw Q [1.75873846 1.75756534] mism 1.6e-02 49s
+it 13 slope 0.950 p4 n7 sig0.25 hmax9.00 raw Q [1.66124513 1.64847895] mism 4.6e-02 11s
+it 13 slope 0.950 p4 n9 sig0.30 hmax9.00 raw Q [1.80255396 1.79771864] mism 1.1e-02 15s
+it 13 slope 0.950 5 8 0.35 FAIL not spacelike 37s
+it 13 slope 0.950 5 9 0.3 FAIL not spacelike 50s

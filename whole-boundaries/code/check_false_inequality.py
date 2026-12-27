@@ -47,6 +47,7 @@ REPORTED = {
            ["ADE"], Fraction(9, 8))}
 # five-region cyclic inequality; each region on the larger side is replaced by its complement, which has the same entropy
 CYCLIC = (["ABO", "CDO", "EAO", "BCO", "DEO"], ["AB", "CD", "EA", "BC", "DE", "ABCDE"])
+NUMBER_OF_CONDITIONS = {"I": 320, "II": 356}
 
 
 def has_contraction_map(larger, smaller):
@@ -99,6 +100,12 @@ def nesting_allows(word, pairs):
     return all((other[word[j]] if g else word[j]) in follows[other[word[i]] if f else word[i]] for i, j, f, g in pairs)
 
 
+def need(true, what):
+    """Stop with an error if the certificate file is not what it should be. (No assert: python -O would skip it.)"""
+    if not true:
+        raise ValueError("bad certificate: " + what)
+
+
 class Conditions:
     """Each condition is a linear form  K kappa + sum W[ray] w(ray) + sum F[output, word] F(output, word)  >= 0."""
 
@@ -111,8 +118,8 @@ class Conditions:
     def word(self, text, **at):
         w = list(text)
         places = sorted(int(k[1:]) for k in at)
-        assert len(w) == len(self.larger) and [i for i, c in enumerate(w) if c == "."] == places
-        assert all(c in "01+-." for c in w)
+        need(len(w) == len(self.larger) and [i for i, c in enumerate(w) if c == "."] == places, "word %r" % text)
+        need(all(c in ("0", "1", "+", "-", ".") for c in w), "letters of the word %r" % text)
         for k, c in at.items():
             w[int(k[1:])] = c
         return "".join(w)
@@ -124,12 +131,13 @@ class Conditions:
 
     def add(self, c):
         mult, kind = c[0], c[1]
-        assert isinstance(mult, int) and mult > 0
+        need(type(mult) is int and mult > 0, "multiplier %r" % (mult,))
+        need(c[2] in self.larger, "source %r" % (c[2],))
         i = self.larger.index(c[2])
         W, F = self.W, self.F
         if kind == "launch":
             rest, above = c[3:]
-            assert above in range(4)
+            need(above in range(4), "position of the slices")
             self.words(rest, i, "01+-")
             self.K += mult
             for b in "01":
@@ -137,21 +145,23 @@ class Conditions:
                     W[i, b, s, rest, above] -= mult
         elif kind == "pay":
             b, s, rest, g, above, jumps = c[3:]
-            assert b in "01" and s in "+-" and g in (0, 1) and above in range(4) and above >> g & 1
+            need(b in ("0", "1") and s in ("+", "-") and g in (0, 1) and above in range(4) and above >> g & 1, "payment %r" % (c,))
             self.words(rest, i, b + s)
             below = above ^ (1 << g)
             W[i, b, s, rest, above if s == "+" else below] += mult
             W[i, b, s, rest, below if s == "+" else above] -= mult
-            assert len({Y for Y, _ in jumps}) == len(jumps)
+            need(len({Y for Y, _ in jumps}) == len(jumps), "an output occurs twice in %r" % (c,))
             for Y, sign in jumps:                  # |jump| >= sign * jump
-                assert self.slice_of[Y] == g and sign in (-1, 1)
+                need(self.slice_of.get(Y) == g and sign in (-1, 1), "output %r" % (Y,))
                 F[Y, self.word(rest, **{"_%d" % i: b})] -= mult * sign
                 F[Y, self.word(rest, **{"_%d" % i: s})] += mult * sign
         else:
-            assert kind == "cross"
+            need(kind == "cross", "kind %r" % (kind,))
             b, s, Z, d, t, rest, above = c[3:]
+            need(Z in self.larger, "source %r" % (Z,))
             j = self.larger.index(Z)
-            assert i != j and b in "01" and d in "01" and s in "+-" and t in "+-" and above in range(4)
+            need(i != j and b in ("0", "1") and d in ("0", "1") and s in ("+", "-") and t in ("+", "-") and above in range(4),
+                 "crossing %r" % (c,))
             for e in d + t:
                 self.words(self.word(rest, **{"_%d" % i: ".", "_%d" % j: e}), i, b + s)
             sign = 1 if s == t else -1             # a ray enters the signed region of a front of like sign, else leaves it
@@ -163,7 +173,7 @@ class Conditions:
 
     def bound(self):
         """Smallest kappa allowed by the sum of all added conditions, from w >= 0, 0 <= F <= 1 and the values at the ends."""
-        if any(v > 0 for v in self.W.values()):
+        if self.K <= 0 or any(v > 0 for v in self.W.values()):
             return None                            # the sum gives no bound
         ends = {"".join(str(int(p in X)) for X in self.larger): p for p in PARTIES}
         top = sum(v * int(ends[w] in Y) if w in ends else max(v, 0) for (Y, w), v in self.F.items())
@@ -232,9 +242,25 @@ def main():
     print("Part 2. Rule of the paper, five regions, AB and ABCDE on one slice and the rest on another, kappa = 1:")
     print("        values at the ends %s, %d conditions, %d fail" % ("right" if ends_right else "WRONG", checked, failed))
 
+    try:
+        ok &= certificates_hold()
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
+        ok = False
+        print("Part 3. FAILED, the certificates could not be checked: %s: %s" % (type(e).__name__, e))
+    print("RESULT check_false_inequality:", "passed" if ok else "FAILED")
+    return ok
+
+
+def certificates_hold():
+    """Part 3: both certificates must be in the file, complete, and give the bounds in the paper."""
+    ok = True
     certificates = json.load(open(os.path.join(HERE, "false_inequality_certificates.json")))["certificates"]
+    need(isinstance(certificates, list) and len(certificates) == len(REPORTED), "the file must hold %d certificates" % len(REPORTED))
     for (name, (larger, smaller, own_slice, expected)), data in zip(REPORTED.items(), certificates):
-        assert data["inequality"] == "+".join(larger) + ">=" + "+".join(smaller) and data["own_slice"] == own_slice
+        need(data["inequality"] == "+".join(larger) + ">=" + "+".join(smaller) and data["own_slice"] == own_slice,
+             "certificate %s is for another inequality" % name)
+        need(len(data["conditions"]) == NUMBER_OF_CONDITIONS[name], "certificate %s has %d conditions, not %d"
+             % (name, len(data["conditions"]), NUMBER_OF_CONDITIONS[name]))
         total = Conditions(larger, smaller, own_slice)
         for c in data["conditions"]:
             total.add(c)
@@ -242,7 +268,6 @@ def main():
         ok &= value == expected and total.respects_nesting
         print("Part 3. (%s) with %s on its own slice: %d conditions add up to kappa >= %s; their words respect nesting: %s"
               % (name, own_slice[0], len(data["conditions"]), value, total.respects_nesting))
-    print("RESULT check_false_inequality:", "passed" if ok else "FAILED")
     return ok
 
 

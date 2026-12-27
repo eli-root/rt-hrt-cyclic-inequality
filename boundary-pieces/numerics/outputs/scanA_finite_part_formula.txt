@@ -1,0 +1,60 @@
+1 slope 0.903 Q 1.5642 O -6.2832 mism 5.6e-03 16s
+0 slope 0.920 FAIL not spacelike 28s
+2 slope 0.852 Q 2.2314 O -6.2832 mism 2.2e-02 29s
+6 slope 0.702 Q 1.9862 O -5.1676 mism 1.4e-02 7s
+3 slope 0.806 Q 4.3816 O -6.2832 mism 7.8e-02 42s
+5 slope 0.876 FAIL not spacelike 32s
+9 slope 0.831 Q 2.2983 O -6.1755 mism 2.1e-02 8s
+4 slope 0.944 FAIL not spacelike 34s
+8 slope 0.765 Q 1.9097 O -6.2691 mism 1.1e-02 5s
+10 slope 0.923 FAIL not spacelike 32s
+12 slope 0.701 Q 1.6067 O -6.2832 mism 1.9e-03 4s
+14 slope 0.902 Q 2.3688 O -3.7008 mism 1.9e-02 14s
+18 slope 0.785 Q 1.4288 O -6.2506 mism 4.6e-03 7s
+16 slope 0.742 Q 3.0863 O -6.1431 mism 4.6e-02 24s
+7 slope 0.782 Q 9.8556 O -6.2832 mism 2.4e-01 58s
+11 slope 0.800 Q 2.6603 O -5.5972 mism 3.0e-02 14s
+15 slope 0.911 FAIL not spacelike 15s
+20 slope 0.873 FAIL not spacelike 36s
+13 slope 0.777 Q 12.7227 O -6.2832 mism 3.1e-01 82s
+24 slope 0.811 Q 2.5207 O -6.2832 mism 2.8e-02 9s
+17 slope 0.863 Q 1.2729 O -6.2714 mism 8.2e-03 8s
+19 slope 0.951 FAIL not spacelike 35s
+23 slope 0.812 Q 1.5917 O -5.0577 mism 3.8e-03 4s
+21 slope 0.753 Q 1.4199 O -4.4979 mism 6.0e-03 24s
+27 slope 0.809 Q 3.1621 O -5.6148 mism 4.9e-02 10s
+22 slope 0.864 FAIL no descent, step 9.90e-05 96s
+31 slope 0.859 Q 1.7427 O -6.1758 mism 5.9e-03 19s
+35 slope 0.744 Q 2.0024 O -6.2400 mism 1.6e-02 6s
+28 slope 0.789 Q 17.3037 O -5.4975 mism 4.4e-01 80s
+39 slope 0.906 Q 5.2800 O -6.0932 mism 1.1e-01 20s
+26 slope 0.837 Q 7.9656 O -6.2832 mism 1.8e-01 40s
+32 slope 0.786 Q 0.8230 O -4.0282 mism 2.2e-02 11s
+25 slope 0.907 Q 4.4540 O -6.2832 mism 7.1e-02 64s
+36 slope 0.789 Q 1.5072 O -6.2832 mism 4.3e-03 7s
+43 slope 0.958 FAIL not spacelike 28s
+30 slope 0.768 FAIL no descent, step 1.37e-01 69s
+29 slope 0.913 Q 6.7761 O -6.2832 mism 1.5e-01 71s
+40 slope 0.730 Q 15.7534 O -5.9966 mism 4.0e-01 71s
+34 slope 0.946 FAIL not spacelike 18s
+33 slope 0.765 Q 2.1270 O -3.5789 mism 2.2e-02 9s
+38 slope 0.736 Q 1.6006 O -2.2157 mism 9.6e-04 5s
+37 slope 0.929 Q 0.5810 O -6.0708 mism 2.3e-02 19s
+44 slope 0.958 FAIL not spacelike 26s
+47 slope 0.903 Q 9.9355 O -6.2770 mism 2.4e-01 90s
+48 slope 0.728 Q 1.6881 O -5.1736 mism 1.1e-03 9s
+51 slope 0.945 FAIL not spacelike 15s
+42 slope 0.800 Q 6.0272 O -6.2704 mism 1.3e-01 42s
+55 slope 0.791 Q 1.7321 O -5.0163 mism 3.1e-03 21s
+46 slope 0.938 FAIL not spacelike 31s
+59 slope 0.815 Q 1.4119 O -1.8963 mism 4.5e-03 25s
+52 slope 0.942 FAIL no descent, step 3.28e-02 76s
+56 slope 0.708 Q 1.6796 O -1.5047 mism 3.1e-03 7s
+50 slope 0.966 FAIL not spacelike 56s
+41 slope 0.898 Q 6.6949 O -6.2119 mism 1.4e-01 123s
+45 slope 0.869 FAIL not spacelike 15s
+49 slope 0.941 Q 1.7112 O -6.2832 mism 2.4e-03 6s
+54 slope 0.828 Q 8.7735 O -6.0208 mism 2.1e-01 46s
+58 slope 0.844 Q 1.4721 O -6.0884 mism 3.5e-03 6s
+53 slope 0.779 Q 5.1950 O -5.8221 mism 1.0e-01 35s
+57 slope 0.751 Q 1.9567 O -6.2832 mism 1.0e-02 8s

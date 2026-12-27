@@ -1,0 +1,7 @@
+Part 1. (I) has a contraction map, so it holds in every static state: True
+Part 1. (II) has a contraction map, so it holds in every static state: True
+Part 2. Rule of the paper, five regions, AB and ABCDE on one slice and the rest on another, kappa = 1:
+        values at the ends right, 66560 conditions, 0 fail
+Part 3. (I) with BCE on its own slice: 320 conditions add up to kappa >= 7/6; their words respect nesting: True
+Part 3. (II) with ADE on its own slice: 356 conditions add up to kappa >= 9/8; their words respect nesting: True
+RESULT check_false_inequality: passed

@@ -1,0 +1,84 @@
+w2 start Q 1.6508 mism 2.3e-03 slope 0.930
+w1 start Q 1.6960 mism 8.2e-03 slope 0.863
+w0 start Q 1.7221 mism 5.5e-03 slope 0.565
+w2 it0 Q 1.6963 mism 9.6e-04 slope 0.950 
+w1 it0 Q 1.6953 mism 4.5e-02 slope 0.950 *
+w2 it1 Q 99.0000 mism 9.0e+00 slope 0.950 
+w0 it0 Q 1.7031 mism 9.1e-03 slope 0.948 *
+w2 it2 Q 1.6934 mism 2.3e-02 slope 0.950 
+w1 it1 Q 99.0000 mism 9.0e+00 slope 0.950 
+w0 it1 Q 99.0000 mism 9.0e+00 slope 0.950 
+w2 it3 Q 1.6434 mism 1.2e-02 slope 0.950 *
+w0 it2 Q 1.8118 mism 2.4e-02 slope 0.950 
+w2 it4 Q 1.5923 mism 1.9e-02 slope 0.950 *
+w1 it2 Q 1.6976 mism 3.4e-02 slope 0.836 
+w1 it3 Q 1.6969 mism 1.4e-02 slope 0.633 
+w2 it5 Q 1.8015 mism 9.9e-03 slope 0.772 
+w1 it4 Q 1.6901 mism 3.8e-03 slope 0.498 *
+w0 it3 Q 1.7770 mism 1.3e-02 slope 0.950 
+w1 it5 Q 1.7109 mism 6.8e-03 slope 0.775 
+w0 it4 Q 99.0000 mism 9.0e+00 slope 0.938 
+w1 it6 Q 1.7358 mism 2.9e-03 slope 0.354 
+w1 it7 Q 1.7209 mism 2.2e-03 slope 0.510 
+w1 it8 Q 1.6929 mism 3.7e-03 slope 0.489 
+w0 it5 Q 99.0000 mism 9.0e+00 slope 0.950 
+w1 it9 Q 1.6807 mism 1.9e-03 slope 0.385 *
+w1 it10 Q 1.6804 mism 2.7e-03 slope 0.361 *
+w1 it11 Q 1.6959 mism 1.9e-03 slope 0.482 
+w2 it6 Q 1.7718 mism 2.1e-01 slope 0.936 
+w0 it6 Q 1.7520 mism 1.2e-02 slope 0.950 
+w2 it7 Q 1.6398 mism 7.8e-03 slope 0.925 
+w1 it12 Q 1.7545 mism 6.1e-03 slope 0.592 
+w1 it13 Q 1.6966 mism 4.8e-03 slope 0.771 
+w0 it7 Q 1.7637 mism 1.1e-02 slope 0.950 
+w0 it8 Q 99.0000 mism 9.0e+00 slope 0.946 
+w1 it14 Q 99.0000 mism 9.0e+00 slope 0.950 
+w1 it15 Q 1.6758 mism 1.7e-03 slope 0.363 *
+w0 it9 Q 99.0000 mism 9.0e+00 slope 0.950 
+w1 it16 Q 1.6820 mism 1.4e-02 slope 0.712 
+w2 it8 Q 99.0000 mism 9.0e+00 slope 0.950 
+w1 it17 Q 1.6822 mism 2.2e-03 slope 0.505 
+w1 it18 Q 1.6831 mism 9.7e-04 slope 0.486 
+w0 it10 Q 1.8726 mism 1.7e-02 slope 0.950 
+w1 it19 Q 1.6878 mism 5.0e-03 slope 0.475 
+w2 it9 Q 1.6960 mism 4.4e-02 slope 0.950 
+w0 it11 Q 1.8610 mism 1.6e-02 slope 0.950 
+w2 it10 Q 1.6953 mism 8.3e-02 slope 0.950 
+w0 it12 Q 1.7352 mism 3.0e-02 slope 0.843 
+w2 it11 Q 1.7191 mism 9.2e-03 slope 0.950 
+w0 it13 Q 1.7692 mism 1.1e-02 slope 0.950 
+w2 it12 Q 1.7401 mism 3.2e-02 slope 0.950 
+w2 it13 Q 1.6612 mism 4.6e-02 slope 0.950 
+w0 it14 Q 1.7508 mism 9.1e-03 slope 0.950 
+w2 it14 Q 1.7395 mism 8.4e-02 slope 0.950 
+w0 it15 Q 1.7257 mism 8.8e-03 slope 0.950 
+w2 it15 Q 1.6821 mism 1.0e-02 slope 0.923 
+w2 it16 Q 1.7167 mism 6.2e-02 slope 0.950 
+w2 it17 Q 1.6060 mism 1.2e-02 slope 0.946 
+w0 it16 Q 1.7253 mism 9.5e-03 slope 0.935 
+w2 it18 Q 1.6962 mism 4.0e-02 slope 0.950 
+w2 it19 Q 1.6458 mism 1.7e-02 slope 0.937 
+w0 it17 Q 1.7208 mism 1.7e-02 slope 0.942 
+w0 it18 Q 1.7064 mism 8.7e-03 slope 0.950 
+w0 it19 Q 1.7175 mism 8.9e-03 slope 0.950 
+w3 start Q 1.7221 mism 5.5e-03 slope 0.565
+w3 it0 Q 1.8364 mism 1.5e-02 slope 0.635 
+w3 it1 Q 1.7159 mism 4.6e-03 slope 0.950 *
+w3 it2 Q 1.8737 mism 1.5e-02 slope 0.706 
+w3 it3 Q 1.7114 mism 1.2e-02 slope 0.950 *
+w3 it4 Q 99.0000 mism 9.0e+00 slope 0.950 
+w3 it5 Q 99.0000 mism 9.0e+00 slope 0.950 
+w3 it6 Q 99.0000 mism 9.0e+00 slope 0.950 
+w3 it7 Q 99.0000 mism 9.0e+00 slope 0.950 
+w3 it8 Q 1.6778 mism 2.2e-03 slope 0.543 *
+w3 it9 Q 1.6744 mism 2.5e-03 slope 0.419 *
+w3 it10 Q 1.6807 mism 2.6e-03 slope 0.630 
+w3 it11 Q 1.6773 mism 9.6e-04 slope 0.498 
+w3 it12 Q 1.6765 mism 1.5e-03 slope 0.482 
+w3 it13 Q 1.6912 mism 3.9e-03 slope 0.769 
+w3 it14 Q 1.6823 mism 1.9e-02 slope 0.866 
+w3 it15 Q 1.6962 mism 4.6e-03 slope 0.423 
+w3 it16 Q 1.6781 mism 2.0e-03 slope 0.409 
+w3 it17 Q 1.6769 mism 1.6e-03 slope 0.347 
+w3 it18 Q 1.6748 mism 9.5e-04 slope 0.388 
+w3 it19 Q 1.6752 mism 1.7e-03 slope 0.429 

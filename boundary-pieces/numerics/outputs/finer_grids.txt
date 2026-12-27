@@ -1,0 +1,5 @@
+scanB.txt.best2 p4 n9 sig0.30 hmax9.00 raw Q(.01,.003,.001) [1.9029183  1.87771054 1.87191607] finite-part 1.9572 mism 4.0e-03 slope 0.950 47s
+scanB.txt.best2 p5 n7 sig0.25 hmax0.35 raw Q(.01,.003,.001) [1.7441766  1.74278755 1.74249412] finite-part 2.0490 mism 1.9e-02 slope 0.950 74s
+scanB.txt.best2 p5 n9 sig0.30 hmax0.30 raw Q(.01,.003,.001) [1.74644279 1.74766263 1.74805996] finite-part 1.8680 mism 4.5e-03 slope 0.950 128s
+sin p5 n8 sig0.25 hmax0.30 raw Q(.01,.003,.001) [1.6891323  1.68714336 1.68718427] finite-part 1.6076 mism 7.8e-04 slope 0.950 51s
+scanB.txt.best2 p6 n8 sig0.25 hmax0.40 raw Q(.01,.003,.001) [1.74453248 1.74362759 1.74365439] finite-part 1.8700 mism 5.4e-03 slope 0.950 85s

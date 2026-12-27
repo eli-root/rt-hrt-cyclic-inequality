@@ -1,0 +1,61 @@
+flat: pair 0.708 triple 0.688 disc 1.000
+0 pair -0.121 triple -0.225 disc 0.944 - outputs contracting max slope 0.920 T1(0) 0.00e+00
+1 pair 0.069 triple 0.072 disc 1.000 all outputs contracting max slope 0.903 T1(0) 0.00e+00
+2 pair 0.100 triple 0.105 disc 1.000 all outputs contracting max slope 0.852 T1(0) 0.00e+00
+3 pair 0.050 triple 0.049 disc 1.000 all outputs contracting max slope 0.806 T1(0) 0.00e+00
+4 pair 0.004 triple -0.149 disc 1.000 - outputs contracting max slope 0.944 T1(0) 0.00e+00
+5 pair 0.020 triple 0.027 disc 1.000 all outputs contracting max slope 0.876 T1(0) 0.00e+00
+6 pair -0.006 triple -0.101 disc 0.923 - outputs contracting max slope 0.702 T1(0) 0.00e+00
+7 pair 0.035 triple 0.029 disc 1.000 all outputs contracting max slope 0.782 T1(0) 0.00e+00
+8 pair 0.142 triple 0.141 disc 0.991 all outputs contracting max slope 0.765 T1(0) 0.00e+00
+9 pair -0.037 triple 0.091 disc 0.976 - outputs contracting max slope 0.831 T1(0) 0.00e+00
+10 pair -0.448 triple -0.422 disc 0.879 - outputs contracting max slope 0.923 T1(0) 0.00e+00
+11 pair 0.070 triple 0.070 disc 0.942 all outputs contracting max slope 0.800 T1(0) 0.00e+00
+12 pair 0.324 triple 0.323 disc 1.000 all outputs contracting max slope 0.701 T1(0) 0.00e+00
+13 pair 0.025 triple 0.026 disc 1.000 all outputs contracting max slope 0.777 T1(0) 0.00e+00
+14 pair -0.418 triple -0.644 disc 0.887 - outputs contracting max slope 0.902 T1(0) 0.00e+00
+15 pair 0.024 triple 0.031 disc 1.000 all outputs contracting max slope 0.911 T1(0) 0.00e+00
+16 pair 0.081 triple 0.082 disc 0.973 all outputs contracting max slope 0.742 T1(0) 0.00e+00
+17 pair 0.187 triple 0.163 disc 0.992 all outputs contracting max slope 0.863 T1(0) 0.00e+00
+18 pair 0.256 triple 0.313 disc 0.987 all outputs contracting max slope 0.785 T1(0) 0.00e+00
+19 pair 0.039 triple 0.058 disc 0.979 all outputs contracting max slope 0.951 T1(0) 0.00e+00
+20 pair 0.016 triple -0.024 disc 0.938 - outputs contracting max slope 0.873 T1(0) 0.00e+00
+21 pair -0.091 triple -0.097 disc 0.902 - outputs contracting max slope 0.753 T1(0) 0.00e+00
+22 pair 0.018 triple 0.015 disc 1.000 all outputs contracting max slope 0.864 T1(0) 0.00e+00
+23 pair 0.294 triple 0.078 disc 0.924 all outputs contracting max slope 0.812 T1(0) 0.00e+00
+24 pair 0.109 triple 0.108 disc 1.000 all outputs contracting max slope 0.811 T1(0) 0.00e+00
+25 pair -0.138 triple -0.728 disc 1.000 - outputs not contracting max slope 0.907 T1(0) 0.00e+00
+26 pair 0.029 triple 0.027 disc 1.000 all outputs contracting max slope 0.837 T1(0) 0.00e+00
+27 pair -0.027 triple 0.019 disc 0.942 - outputs contracting max slope 0.809 T1(0) 0.00e+00
+28 pair -0.039 triple -0.081 disc 0.936 - outputs not contracting max slope 0.789 T1(0) 0.00e+00
+29 pair -0.123 triple -0.101 disc 1.000 - outputs contracting max slope 0.913 T1(0) 0.00e+00
+30 pair -0.176 triple -0.356 disc 0.864 - outputs not contracting max slope 0.768 T1(0) 0.00e+00
+31 pair 0.108 triple 0.117 disc 0.976 all outputs contracting max slope 0.859 T1(0) 0.00e+00
+32 pair -0.041 triple -0.120 disc 0.889 - outputs contracting max slope 0.786 T1(0) 0.00e+00
+33 pair -0.484 triple -0.468 disc 0.885 - outputs contracting max slope 0.765 T1(0) 0.00e+00
+34 pair 0.017 triple -0.005 disc 0.989 - outputs contracting max slope 0.946 T1(0) 0.00e+00
+35 pair 0.152 triple 0.153 disc 0.986 all outputs contracting max slope 0.744 T1(0) 0.00e+00
+36 pair 0.215 triple 0.213 disc 1.000 all outputs contracting max slope 0.789 T1(0) 0.00e+00
+37 pair 0.186 triple 0.236 disc 0.970 all outputs contracting max slope 0.929 T1(0) 0.00e+00
+38 pair 0.098 triple 0.104 disc 0.862 all outputs contracting max slope 0.736 T1(0) 0.00e+00
+39 pair 0.001 triple 0.063 disc 0.969 all outputs contracting max slope 0.906 T1(0) 0.00e+00
+40 pair 0.044 triple 0.053 disc 0.961 all outputs contracting max slope 0.730 T1(0) 0.00e+00
+41 pair 0.028 triple 0.031 disc 0.981 all outputs contracting max slope 0.898 T1(0) 0.00e+00
+42 pair 0.047 triple 0.056 disc 0.992 all outputs contracting max slope 0.800 T1(0) 0.00e+00
+43 pair 0.006 triple -0.043 disc 0.992 - outputs contracting max slope 0.958 T1(0) 0.00e+00
+44 pair -0.737 triple -0.903 disc 0.817 - outputs not contracting max slope 0.958 T1(0) 0.00e+00
+45 pair 0.050 triple 0.015 disc 0.930 all outputs contracting max slope 0.869 T1(0) 0.00e+00
+46 pair 0.049 triple 0.066 disc 0.993 all outputs contracting max slope 0.938 T1(0) 0.00e+00
+47 pair 0.025 triple 0.036 disc 0.994 all outputs contracting max slope 0.903 T1(0) 0.00e+00
+48 pair 0.283 triple 0.174 disc 0.921 all outputs contracting max slope 0.728 T1(0) 0.00e+00
+49 pair 0.060 triple -0.072 disc 1.000 - outputs contracting max slope 0.941 T1(0) 0.00e+00
+50 pair 0.007 triple 0.010 disc 0.991 all outputs contracting max slope 0.966 T1(0) 0.00e+00
+51 pair 0.088 triple -0.099 disc 1.000 - outputs contracting max slope 0.945 T1(0) 0.00e+00
+52 pair -0.680 triple -0.707 disc 0.802 - outputs contracting max slope 0.942 T1(0) 0.00e+00
+53 pair 0.054 triple 0.015 disc 0.952 all outputs contracting max slope 0.779 T1(0) 0.00e+00
+54 pair 0.034 triple 0.031 disc 0.963 all outputs contracting max slope 0.828 T1(0) 0.00e+00
+55 pair -0.094 triple -0.093 disc 0.923 - outputs contracting max slope 0.791 T1(0) 0.00e+00
+56 pair 0.055 triple -0.050 disc 0.853 - outputs contracting max slope 0.708 T1(0) 0.00e+00
+57 pair 0.139 triple 0.133 disc 1.000 all outputs contracting max slope 0.751 T1(0) 0.00e+00
+58 pair 0.311 triple 0.262 disc 0.969 all outputs contracting max slope 0.844 T1(0) 0.00e+00
+59 pair -0.231 triple -0.310 disc 0.858 - outputs contracting max slope 0.815 T1(0) 0.00e+00

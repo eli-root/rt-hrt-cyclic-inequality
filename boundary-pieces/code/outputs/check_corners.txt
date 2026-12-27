@@ -1,0 +1,20 @@
+m=3  parties                          lists      5   failures 0
+m=3  edges                            lists     19   failures 0
+m=3  corner at O, parties P and R     lists      9   failures 0
+m=3  corner at O, one party           lists      3   failures 0
+m=5  parties                          lists     12   failures 0
+m=5  edges                            lists    126   failures 0
+m=5  corner at O, parties P and R     lists     25   failures 0
+m=5  corner at O, one party           lists      5   failures 0
+m=7  parties                          lists     30   failures 0
+m=7  edges                            lists    848   failures 0
+m=7  corner at O, parties P and R     lists     49   failures 0
+m=7  corner at O, one party           lists      7   failures 0
+m=3  corner away from O, 2 sectors   lists     16   failures 0
+m=3  corner away from O, 3 sectors   lists     64   failures 0
+m=3  corner away from O, 4 sectors   lists    208   failures 0
+m=5  corner away from O, 2 sectors   lists    121   failures 0
+m=5  corner away from O, 3 sectors   lists   1331   failures 0
+m=5  corner away from O, 4 sectors   lists  10051   failures 0
+controls, each must fail:  unbalanced edge 20,  unbalanced corner 380,  no nesting 80
+RESULT passed

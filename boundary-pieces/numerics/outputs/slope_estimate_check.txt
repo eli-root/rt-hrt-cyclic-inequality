@@ -1,0 +1,24 @@
+seed 12 k 2 margin 0.324 extremal one sign each: True opposite: True | least |Z.l| at edge layer 0.1273 0.0720, over the rest 0.1273 0.1337
+seed 12 k 2 margin 0.324 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.1273 0.0720, over the rest 0.1273 0.1337
+seed 12 k 3 margin 0.323 extremal one sign each: True opposite: True | least |Z.l| at edge layer 0.1568 0.0780, over the rest 0.1668 0.1320
+seed 12 k 3 margin 0.323 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.1568 0.0780, over the rest 0.0080 0.0023
+seed 48 k 2 margin 0.309 extremal one sign each: True opposite: True | least |Z.l| at edge layer 0.1247 0.0776, over the rest 0.1247 0.0776
+seed 48 k 2 margin 0.309 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.1247 0.0776, over the rest 0.1247 0.0776
+seed 48 k 3 margin 0.203 extremal one sign each: True opposite: True | least |Z.l| at edge layer 0.0887 0.0471, over the rest 0.0916 0.0471
+seed 48 k 3 margin 0.203 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.0887 0.0471, over the rest 0.0041 0.0471
+seed 17 k 2 margin 0.185 extremal one sign each: False opposite: True | least |Z.l| at edge layer 0.0000 0.0889, over the rest 0.0427 0.0909
+seed 17 k 2 margin 0.185 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.0000 0.0889, over the rest 0.0427 0.0909
+seed 17 k 3 margin 0.164 extremal one sign each: False opposite: True | least |Z.l| at edge layer 0.0019 0.0333, over the rest 0.0146 0.0333
+seed 17 k 3 margin 0.164 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.0019 0.0333, over the rest 0.0069 0.0009
+seed 37 k 2 margin 0.242 extremal one sign each: False opposite: True | least |Z.l| at edge layer 0.0852 0.0000, over the rest 0.0886 0.0017
+seed 37 k 2 margin 0.242 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.0852 0.0000, over the rest 0.0886 0.0017
+seed 37 k 3 margin 0.264 extremal one sign each: False opposite: True | least |Z.l| at edge layer 0.0512 0.0041, over the rest 0.0561 0.0043
+seed 37 k 3 margin 0.264 planted one sign each: False opposite: True | least |Z.l| at edge layer 0.0512 0.0041, over the rest 0.0143 0.0043
+17 2 p4 n7 normal 0 wrong-sign points 4 of 20160 | farthest from a corner 5.1e-05 | least value at distance >1e-3: edge layer 0.0749 rest 0.0749
+17 2 p4 n7 normal 1 wrong-sign points 0 of 20160 | farthest from a corner 0.0e+00 | least value at distance >1e-3: edge layer 0.0909 rest 0.0909
+37 2 p4 n7 normal 0 wrong-sign points 0 of 20160 | farthest from a corner 0.0e+00 | least value at distance >1e-3: edge layer 0.0890 rest 0.0890
+37 2 p4 n7 normal 1 wrong-sign points 32 of 20160 | farthest from a corner 1.8e-04 | least value at distance >1e-3: edge layer 0.0230 rest 0.0230
+17 2 p5 n9 normal 0 wrong-sign points 8 of 39984 | farthest from a corner 2.0e-05 | least value at distance >1e-3: edge layer 0.0765 rest 0.0765
+17 2 p5 n9 normal 1 wrong-sign points 0 of 39984 | farthest from a corner 0.0e+00 | least value at distance >1e-3: edge layer 0.0909 rest 0.0909
+37 3 p5 n8 normal 0 wrong-sign points 0 of 31262 | farthest from a corner 0.0e+00 | least value at distance >1e-3: edge layer 0.0562 rest 0.0562
+37 3 p5 n8 normal 1 wrong-sign points 20 of 31262 | farthest from a corner 6.7e-05 | least value at distance >1e-3: edge layer 0.0299 rest 0.0299
