@@ -1,7 +1,12 @@
 # HRT obeys the cyclic RT inequalities in two settings
 
 Eli Root, December 26, 2026\
-We prove that HRT entropies obey the five-region cyclic inequality, which every static (RT) entropy obeys, for adjoining regions at different times in empty AdS₄, such as a disc cut into five wedges, if every region in the inequality is star-shaped in spacetime and at most two of the five regions meet at any point of the outer edge. We also prove it for whole boundaries of time-dependent bulks of any dimension from three up, given the maximin formula. The same holds for every odd number of regions.
+We prove that HRT entropies obey the five-region cyclic inequality, which every static (RT) entropy obeys, in two settings:
+
+- **Adjoining regions at different times in empty AdS₄**, such as a disc cut into five wedges, if every region in the inequality is star-shaped in spacetime and at most two of the five regions meet at any point of the outer edge ([one-page summary](boundary-pieces/RT-HRT-5R_Boundary-Pieces_One-Pager_2026-12-26_v7.pdf)).
+- **Whole boundaries of time-dependent bulks** of any dimension from three up, given the maximin formula.
+
+The same holds for every odd number of regions.
 
 **Why it matters.** RT entropies obey this inequality (Bao et al. 2015). For HRT in every dimension, only strong subadditivity and monogamy were known to survive in general (Wall 2012). Not every static inequality survives: in empty AdS₄ one fails for regions at different times ([Canli](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation), who posted it first, and independently [our post](https://github.com/eli-root/rt-hrt-4d-counterexample)).
 
@@ -16,7 +21,9 @@ The regions lie on one smooth spacelike slice of the boundary, which need not be
 
 ![Two drawings. Panel a shows a disc cut into five wedges by curved lines, with sight lines from one point to the edge of region 12. Panel b shows light rays that carry area from two extremal surfaces to two different time slices.](boundary-pieces/figures/idea.png)
 
-**What is new.** As far as we know, at slopes that are not small: cuts that bend by more than a small amount, and circles that are clearly not at one time, apart from conformal images of the cases below. For straight cuts and a circle at one time, [Arhan Canli](https://github.com/arhancanli/quantavane-hrt-five-wedges) (December 2026) posted a proof first, with strict sign, and for five equal wedges up to slope 0.90. [Canli's paper on small regions](https://github.com/arhancanli/quantavane-entropy-inequality-small-regions) allows slight changes of both, and for small slopes [Canli's map of the inequalities](https://github.com/arhancanli/quantavane-hrt-inequality-map) (Theorem 21) covers bent cuts and moved circles if the regions are star-shaped as seen from above. Some steps of our proof come from Canli's papers, and the text says which. The first version of ours is from December 25, 2026.
+**What is new.** Our proof covers star-shaped regions at slopes that are not small, even when the cuts bend by more than a small amount or the circle is clearly not at one time. As far as we know, it is the first proof for such cuts and circles at such slopes, apart from Canli's results below and their conformal images. Our first draft is from December 25, 2026.
+
+**Canli's results.** For straight cuts and a circle at one time, [Arhan Canli](https://github.com/arhancanli/quantavane-hrt-five-wedges) (December 2026) posted a proof first, with strict sign, and for five equal wedges up to slope 0.90. [Canli's paper on small regions](https://github.com/arhancanli/quantavane-entropy-inequality-small-regions) allows slight changes of both, and for small slopes [Canli's map of the inequalities](https://github.com/arhancanli/quantavane-hrt-inequality-map) (Theorem 21) covers bent cuts and moved circles if the regions are star-shaped as seen from above. Some steps of our proof come from Canli's papers, and the text says which.
 
 **Why believe it.** Of 60 random bent cuts with fivefold symmetry and slopes from 0.70 to 0.97 our solver handled 44, and all 44 obey the inequality, without certified error bounds. By a numerical test, at least 29 of them have only star-shaped regions.
 
